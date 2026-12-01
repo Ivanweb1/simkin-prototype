@@ -102,11 +102,12 @@
 /* ========= СБАЛАНСИРОВАННЫЕ ШАПКИ СЕКЦИЙ (.dhead--split) ========= */
 @media (min-width:901px){
   .dco .dhead--split{
-    grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
-    gap:clamp(28px,4vw,64px);
+    grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+    gap:clamp(24px,3vw,48px);
     align-items:end;
   }
   .dco .dhead--split > :first-child{grid-column:auto}
+  .dco .dhead--split .dh2{font-size:clamp(32px,3.1vw,48px);max-width:none}
   .dco .dhead--split .dhead__note{max-width:none;padding-bottom:4px}
   .dco .dhead--split .dhead__note p{margin:0;font-size:16px;line-height:1.55}
 }
