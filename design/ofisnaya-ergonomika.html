@@ -423,11 +423,17 @@
 .dofexpert{
   margin-top:clamp(32px,3.4vw,48px);background:#fff;border:1px solid var(--d-line);
   border-radius:30px;padding:clamp(28px,3.4vw,44px);
-  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center;
+  display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:28px clamp(32px,4vw,56px);align-items:center;
 }
-.dofexpert h3{font-size:clamp(24px,2.2vw,30px);font-weight:600;color:var(--navy);margin:10px 0 14px;letter-spacing:-.02em}
-.dofexpert p{font-size:16px;line-height:1.6;color:var(--navy-2);margin:0;max-width:44em}
-.dofexpert p + p{margin-top:10px}
+.dofexpert__head{display:flex;flex-direction:column;align-items:flex-start}
+.dofexpert h3{font-size:clamp(26px,2.4vw,34px);font-weight:600;color:var(--navy);margin:12px 0 8px;letter-spacing:-.025em;line-height:1.12}
+.dofexpert__role{font-size:16px;line-height:1.5;color:var(--navy-2);margin:0 0 24px}
+.dofexpert .dfacts{margin:0}
+.dofexpert .dfacts li{padding:14px 0;gap:16px}
+.dofexpert .dfacts li:first-child{padding-top:0}
+.dofexpert .dfacts li:last-child{padding-bottom:0}
+.dofexpert .dfacts__y{min-width:128px;font-size:13px;background:var(--tint);color:var(--brand);font-weight:600}
+.dofexpert .dfacts__t{font-size:15.5px;line-height:1.5;color:var(--navy-2)}
 
 /* ========= БЛОК 9: ФИНАЛЬНЫЙ БЛОК ========= */
 .dband__sub--next{margin-top:14px}
@@ -496,6 +502,8 @@
   .dofflow-step__num{width:38px;height:38px;font-size:14px;border-radius:11px}
   .dofflow-step h3{font-size:17px}
   .dofexpert .dbtn{width:100%;justify-content:center}
+  .dofexpert .dfacts li{grid-template-columns:1fr;gap:8px;align-items:start}
+  .dofexpert .dfacts__y{justify-self:start;min-width:0;height:30px}
 }
 </style>
 </head>
@@ -1187,17 +1195,27 @@
 
     <!-- Эксперт программы -->
     <div class="dofexpert" data-rv>
-      <div>
+      <div class="dofexpert__head">
         <span class="deyebrow">Эксперт программы</span>
         <h3>Дмитрий Симкин</h3>
-        <p>Врач-остеопат, эксперт по&nbsp;эргономике. Корпоративное обучение и&nbsp;консультирование в&nbsp;области эргономики с&nbsp;2004 года.</p>
-        <p>Основатель и&nbsp;руководитель Клиники остеопатии Доктора Симкина.</p>
-        <p>Председатель Комитета по&nbsp;производительности труда и&nbsp;корпоративному здоровью Санкт-Петербургского регионального отделения «Деловой России».</p>
-      </div>
-      <div>
+        <p class="dofexpert__role">Врач-остеопат, эксперт по&nbsp;эргономике.</p>
         <a href="dmitriy-simkin.html" class="dbtn dbtn--light">Подробнее о&nbsp;Дмитрии Симкине
           <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
       </div>
+      <ul class="dfacts">
+        <li>
+          <span class="dfacts__y">С&nbsp;2004 года</span>
+          <span class="dfacts__t">Корпоративное обучение и&nbsp;консультирование в&nbsp;области эргономики с&nbsp;2004 года.</span>
+        </li>
+        <li>
+          <span class="dfacts__y">Клиника</span>
+          <span class="dfacts__t">Основатель и&nbsp;руководитель Клиники остеопатии Доктора Симкина.</span>
+        </li>
+        <li>
+          <span class="dfacts__y">Деловая Россия</span>
+          <span class="dfacts__t">Председатель Комитета по&nbsp;производительности труда и&nbsp;корпоративному здоровью Санкт-Петербургского регионального отделения «Деловой России».</span>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
