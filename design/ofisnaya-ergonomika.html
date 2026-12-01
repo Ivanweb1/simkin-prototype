@@ -37,12 +37,14 @@
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
 }
 .dofhero__point{
-  background:rgba(255,255,255,.86);border:1px solid var(--d-line);border-radius:18px;
-  padding:16px 18px;display:flex;flex-direction:column;gap:8px;
+  background:rgba(255,255,255,.88);border:1px solid var(--d-line);border-radius:18px;
+  padding:16px 18px;display:flex;flex-direction:column;gap:10px;
 }
-.dofhero__point::before{
-  content:"";display:block;width:24px;height:2.5px;border-radius:2px;background:var(--brand);opacity:.75;
+.dofhero__point-ico{
+  width:32px;height:32px;border-radius:10px;background:#edf3ff;color:var(--brand);
+  display:grid;place-items:center;flex:0 0 auto;
 }
+.dofhero__point-ico svg{width:18px;height:18px}
 .dofhero__more p{
   font-size:14.5px;line-height:1.52;color:var(--navy-2);margin:0;
 }
@@ -445,9 +447,15 @@
 
       <div class="dofhero__more" data-rv style="--d:.18s">
         <div class="dofhero__point">
+          <span class="dofhero__point-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3z"/><path d="m9.5 12 1.7 1.7 3.5-3.7"/></svg>
+          </span>
           <p>Помогаем компаниям выявлять и&nbsp;устранять причины избыточной утомляемости и&nbsp;боли, сохранять работоспособность сотрудников, повышать их&nbsp;удовлетворенность условиями работы и&nbsp;эффективнее использовать уже имеющееся оборудование.</p>
         </div>
         <div class="dofhero__point">
+          <span class="dofhero__point-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 9.5 1.5 1.5 3-3M8 15h8"/></svg>
+          </span>
           <p>Начинаем с&nbsp;аудита, обучаем сотрудников самостоятельно организовывать рабочие места, проверяем результаты и&nbsp;помогаем исправлять ошибки. Работаем с&nbsp;офисными, удаленными и&nbsp;гибридными командами.</p>
         </div>
       </div>
