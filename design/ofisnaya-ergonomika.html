@@ -99,10 +99,19 @@
   color:var(--navy-2);padding:12px 18px;border-radius:16px;background:var(--tint);
 }
 
+/* ========= СБАЛАНСИРОВАННЫЕ ШАПКИ СЕКЦИЙ (.dhead--split) ========= */
+@media (min-width:901px){
+  .dco .dhead--split{
+    grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+    gap:clamp(28px,4vw,64px);
+    align-items:end;
+  }
+  .dco .dhead--split > :first-child{grid-column:auto}
+  .dco .dhead--split .dhead__note{max-width:none;padding-bottom:4px}
+  .dco .dhead--split .dhead__note p{margin:0;font-size:16px;line-height:1.55}
+}
+
 /* ========= БЛОК 2: 4 СИТУАЦИИ (ИНТЕРАКТИВНЫЕ ВКЛАДКИ .dk-prog + АВТОПЕРЕКЛЮЧЕНИЕ 5с) ========= */
-#when .dhead--split{align-items:end}
-#when .dhead__note{padding-bottom:6px}
-#when .dhead__note p{margin:0}
 .dofwhen-tabs{margin-top:clamp(28px,3vw,42px)}
 .dofwhen-tabs .dk-mods{display:flex;flex-direction:column;gap:14px}
 .dofwhen-panel{
