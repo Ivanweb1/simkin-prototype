@@ -14,12 +14,12 @@
 <link rel="stylesheet" href="design.css?v=338">
 <style>
 /* ========= ПЕРВЫЙ ЭКРАН: ОФИСНАЯ ЭРГОНОМИКА ========= */
-.dofhero{padding:16px 16px clamp(28px,3.2vw,44px)}
+.dofhero{padding:14px 16px clamp(24px,2.8vw,38px)}
 .dofhero .dwrap{max-width:none;padding:0}
 .dofhero__card{
   position:relative;overflow:hidden;border-radius:36px;background:var(--tint);
   display:grid;
-  grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+  grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);
   grid-template-rows:auto auto 1fr;
   grid-template-areas:
     "top   media"
@@ -29,42 +29,49 @@
 }
 .dofhero__top{
   grid-area:top;
-  padding:clamp(40px,4.4vw,68px) clamp(32px,4vw,64px) 0;
+  padding:clamp(32px,3.4vw,52px) clamp(28px,3.6vw,56px) 0;
 }
 .dofhero__more{
   grid-area:more;
-  padding:16px clamp(32px,4vw,64px) 0;
+  padding:18px clamp(28px,3.6vw,56px) 0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+}
+.dofhero__point{
+  background:rgba(255,255,255,.86);border:1px solid var(--d-line);border-radius:18px;
+  padding:16px 18px;display:flex;flex-direction:column;gap:8px;
+}
+.dofhero__point::before{
+  content:"";display:block;width:24px;height:2.5px;border-radius:2px;background:var(--brand);opacity:.75;
+}
+.dofhero__more p{
+  font-size:14.5px;line-height:1.52;color:var(--navy-2);margin:0;
 }
 .dofhero__cta{
   grid-area:cta;
-  padding:clamp(24px,2.6vw,34px) clamp(32px,4vw,64px) clamp(40px,4.4vw,64px);
+  padding:22px clamp(28px,3.6vw,56px) clamp(32px,3.4vw,50px);
   display:flex;flex-wrap:wrap;gap:12px;align-items:center;
 }
 .dofhero__media{
   grid-area:media;
-  position:relative;align-self:stretch;min-height:540px;background:#e4eaf4;
+  position:relative;align-self:stretch;min-height:500px;background:#e4eaf4;
 }
 .dofhero__media picture,.dofhero__media img{display:block;width:100%;height:100%}
 .dofhero__media img{object-fit:cover;object-position:50% 14%}
 
 .dofhero h1{
-  margin-top:20px;font-size:clamp(32px,3.5vw,52px);font-weight:600;
-  line-height:1.08;letter-spacing:-.03em;color:var(--navy);max-width:14em;
+  margin-top:14px;font-size:clamp(30px,3.3vw,48px);font-weight:600;
+  line-height:1.08;letter-spacing:-.03em;color:var(--navy);max-width:15em;
 }
 .dofhero h1 em{font-style:normal;color:var(--accent)}
 .dofhero__thesis{
-  margin-top:16px;font-size:clamp(19px,1.65vw,24px);font-weight:600;
-  line-height:1.3;letter-spacing:-.02em;color:var(--navy);max-width:26em;
+  margin-top:12px;font-size:clamp(18px,1.45vw,22px);font-weight:600;
+  line-height:1.3;letter-spacing:-.02em;color:var(--navy);max-width:34em;text-wrap:balance;
 }
 .dofhero__brief{
-  margin-top:20px;font-size:clamp(16.5px,1.25vw,18px);font-weight:500;
-  line-height:1.55;color:var(--navy);max-width:34em;
+  margin-top:14px;font-size:15.5px;font-weight:500;
+  line-height:1.52;color:var(--navy);max-width:42em;
 }
-.dofhero__more p{
-  font-size:16.5px;line-height:1.6;color:var(--navy-2);max-width:35em;margin:0;
-}
-.dofhero__more p + p{margin-top:12px}
-.dofhero__cta .dbtn--brand{height:58px;font-size:16.5px}
+.dofhero__cta .dbtn--brand{height:54px;font-size:16px}
 
 /* Ключевые преимущества сразу под первым экраном */
 .dofben{margin-top:16px}
@@ -339,8 +346,9 @@
   .dofhero__cta{padding:18px 20px 22px}
   .dofhero__cta .dbtn--brand{width:100%;height:56px;justify-content:center}
   .dofhero__media{aspect-ratio:3/4;max-height:460px}
-  .dofhero__more{padding:20px 20px 26px}
-  .dofhero__more p{font-size:15.5px}
+  .dofhero__more{padding:20px 20px 26px;grid-template-columns:1fr;gap:10px}
+  .dofhero__point{padding:14px 16px;border-radius:16px}
+  .dofhero__more p{font-size:14.5px}
   .dofwhen-grid{grid-template-columns:1fr}
   .dofsrv-grid{grid-template-columns:1fr}
   .dofchain{grid-template-columns:1fr}
@@ -436,8 +444,12 @@
       </div>
 
       <div class="dofhero__more" data-rv style="--d:.18s">
-        <p>Помогаем компаниям выявлять и&nbsp;устранять причины избыточной утомляемости и&nbsp;боли, сохранять работоспособность сотрудников, повышать их&nbsp;удовлетворенность условиями работы и&nbsp;эффективнее использовать уже имеющееся оборудование.</p>
-        <p>Начинаем с&nbsp;аудита, обучаем сотрудников самостоятельно организовывать рабочие места, проверяем результаты и&nbsp;помогаем исправлять ошибки. Работаем с&nbsp;офисными, удаленными и&nbsp;гибридными командами.</p>
+        <div class="dofhero__point">
+          <p>Помогаем компаниям выявлять и&nbsp;устранять причины избыточной утомляемости и&nbsp;боли, сохранять работоспособность сотрудников, повышать их&nbsp;удовлетворенность условиями работы и&nbsp;эффективнее использовать уже имеющееся оборудование.</p>
+        </div>
+        <div class="dofhero__point">
+          <p>Начинаем с&nbsp;аудита, обучаем сотрудников самостоятельно организовывать рабочие места, проверяем результаты и&nbsp;помогаем исправлять ошибки. Работаем с&nbsp;офисными, удаленными и&nbsp;гибридными командами.</p>
+        </div>
       </div>
 
       <div class="dofhero__cta" data-rv style="--d:.22s">
