@@ -99,7 +99,10 @@
   color:var(--navy-2);padding:12px 18px;border-radius:16px;background:var(--tint);
 }
 
-/* ========= БЛОК 2: 4 СИТУАЦИИ (ИНТЕРАКТИВНЫЕ ВКЛАДКИ .dk-prog) ========= */
+/* ========= БЛОК 2: 4 СИТУАЦИИ (ИНТЕРАКТИВНЫЕ ВКЛАДКИ .dk-prog + АВТОПЕРЕКЛЮЧЕНИЕ 5с) ========= */
+#when .dhead--split{align-items:end}
+#when .dhead__note{padding-bottom:6px}
+#when .dhead__note p{margin:0}
 .dofwhen-tabs{margin-top:clamp(28px,3vw,42px)}
 .dofwhen-tabs .dk-mods{display:flex;flex-direction:column;gap:14px}
 .dofwhen-panel{
@@ -127,15 +130,23 @@
     grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:18px;align-items:stretch;
     margin-top:clamp(28px,3vw,42px);
   }
-  .dofwhen-tabs .dk-prog__nav button{min-height:68px;padding:14px 20px;gap:14px}
+  .dofwhen-tabs .dk-prog__nav button{min-height:68px;padding:14px 20px;gap:14px;overflow:hidden}
+  .dofwhen-tabs .dk-prog__nav button.is-on{border-color:rgba(26,95,224,.22)}
   .dofwhen-tabs .dk-prog__n{width:38px;height:38px;font-size:13px}
   .dofwhen-tabs .dk-prog__t{font-size:16.5px}
+  .dofwhen-tabs.is-auto .dk-prog__nav button.is-on::after{
+    content:"";position:absolute;left:18px;right:18px;bottom:0;height:2.5px;border-radius:2px;
+    background:var(--brand);opacity:.65;transform-origin:left;
+    animation:dofTabBar 5s linear forwards;
+  }
   .dofwhen-tabs.dk-prog--live .dofwhen-panel{display:none;height:100%;justify-content:center}
   .dofwhen-tabs.dk-prog--live .dofwhen-panel.is-on{
     display:flex;box-shadow:0 16px 44px rgba(35,43,62,.06);
     animation:dkFade .32s var(--ease);
   }
 }
+@keyframes dofTabBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.dofwhen-tabs.is-auto .dk-prog__nav button.is-on::after{display:none}}
 
 /* ========= БЛОК 3: 7 НАПРАВЛЕНИЙ (ПОШАГОВОЕ ЧТЕНИЕ ПО СКРОЛЛУ .dflow) + С ЧЕГО НАЧАТЬ ========= */
 #services{--split:26%;--gap-flow:clamp(32px,4vw,72px);--meta:clamp(120px,13vw,230px)}
@@ -1185,5 +1196,56 @@
 </div>
 
 <script src="../script.js?v=41"></script>
+<script>
+// Автопереключение вкладок в блоке «Когда нужна офисная эргономика» каждые 5 секунд;
+// при первом клике/касании пользователя переходит в ручной режим.
+(function(){
+  var box = document.querySelector('#when .dofwhen-tabs');
+  if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var buttons = [].slice.call(box.querySelectorAll('.dk-prog__nav button'));
+  if (buttons.length < 2) return;
+
+  var timer = null;
+  var manual = false;
+  var inView = false;
+
+  function stopAuto(){
+    manual = true;
+    box.classList.remove('is-auto');
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  function startAuto(){
+    if (manual || timer || !inView) return;
+    box.classList.add('is-auto');
+    timer = setInterval(function(){
+      if (manual || !inView) return;
+      var cur = buttons.findIndex(function(b){ return b.classList.contains('is-on'); });
+      var next = (cur + 1) % buttons.length;
+      buttons[next].dispatchEvent(new MouseEvent('click', { bubbles: false }));
+    }, 5000);
+  }
+
+  function pauseAuto(){
+    box.classList.remove('is-auto');
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  buttons.forEach(function(btn){
+    btn.addEventListener('pointerdown', stopAuto);
+    btn.addEventListener('keydown', stopAuto);
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries){
+      inView = entries[0].isIntersecting;
+      if (inView) startAuto(); else pauseAuto();
+    }, { threshold: 0.25 }).observe(box);
+  } else {
+    inView = true;
+    startAuto();
+  }
+})();
+</script>
 </body>
 </html>
