@@ -445,11 +445,18 @@
   gap:clamp(28px,4vw,56px);align-items:stretch;margin-top:clamp(24px,2.8vw,36px);
 }
 .dofband__left{display:flex;flex-direction:column}
-.dofband__left .dband__sub{
-  margin-top:0;font-size:15.5px;line-height:1.58;max-width:none;color:var(--navy-2);
+.dofband__points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.dofband__points li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start}
+.dofband__ico{
+  width:36px;height:36px;border-radius:11px;background:#fff;color:var(--brand);
+  border:1px solid rgba(26,95,224,.14);box-shadow:0 4px 12px rgba(35,43,62,.04);
+  display:grid;place-items:center;margin-top:2px;
 }
-.dofband__left .dband__sub:first-child{color:var(--navy);font-weight:500}
-.dofband__left .dband__sub + .dband__sub{margin-top:12px}
+.dofband__ico svg{width:18px;height:18px}
+.dofband__points p{
+  margin:0;font-size:15.5px;line-height:1.58;color:var(--navy-2);
+}
+.dofband__points li:first-child p{color:var(--navy);font-weight:500}
 .dofband__left .ddirect{margin-top:auto;padding-top:20px;border-top:1px solid rgba(35,43,62,.1)}
 .dofband .dform{height:100%;display:flex;flex-direction:column}
 .dofband .dform__row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
@@ -1253,9 +1260,26 @@
       <h2 class="dh2 dband__h2">Сделайте офисную работу <span class="dband__soft">менее утомительной и&nbsp;более эффективной</span></h2>
       <div class="dofband__cols">
         <div class="dofband__left">
-          <p class="dband__sub">Хорошо организованное рабочее место помогает сотруднику чувствовать себя комфортнее, меньше уставать и&nbsp;сохранять работоспособность в&nbsp;течение дня.</p>
-          <p class="dband__sub">Начнем с&nbsp;аудита, чтобы выявить основные проблемы и&nbsp;резервы улучшения. Затем обучим сотрудников самостоятельно организовывать рабочие места, проверим результаты и&nbsp;поможем закрепить изменения.</p>
-          <p class="dband__sub">Комплексный подход позволяет не&nbsp;просто устранить отдельные недостатки, а&nbsp;создать условия для устойчивого улучшения рабочих мест и&nbsp;повседневных привычек сотрудников.</p>
+          <ul class="dofband__points">
+            <li>
+              <span class="dofband__ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </span>
+              <p>Хорошо организованное рабочее место помогает сотруднику чувствовать себя комфортнее, меньше уставать и&nbsp;сохранять работоспособность в&nbsp;течение дня.</p>
+            </li>
+            <li>
+              <span class="dofband__ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 9.5 1.5 1.5 3-3M8 15h8"/></svg>
+              </span>
+              <p>Начнем с&nbsp;аудита, чтобы выявить основные проблемы и&nbsp;резервы улучшения. Затем обучим сотрудников самостоятельно организовывать рабочие места, проверим результаты и&nbsp;поможем закрепить изменения.</p>
+            </li>
+            <li>
+              <span class="dofband__ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <p>Комплексный подход позволяет не&nbsp;просто устранить отдельные недостатки, а&nbsp;создать условия для устойчивого улучшения рабочих мест и&nbsp;повседневных привычек сотрудников.</p>
+            </li>
+          </ul>
           <div class="ddirect">
             <span class="ddirect__t">Или напишите сразу</span>
             <div class="ddirect__links">
