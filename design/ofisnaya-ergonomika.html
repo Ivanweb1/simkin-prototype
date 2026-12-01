@@ -111,6 +111,18 @@
   .dco .dhead--split .dhead__note{max-width:none;padding-bottom:4px}
   .dco .dhead--split .dhead__note p{margin:0;font-size:16px;line-height:1.55}
 }
+/* Шапка с заголовком на всю ширину и 2–3 ровными колонками вводного текста под ним */
+#approach .dhead,#complex .dhead,#results .dhead,#experience .dhead{max-width:none}
+.dofhead-cols{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px;
+  margin-top:20px;padding-top:18px;border-top:1px solid var(--d-line);
+}
+.dofhead-cols--3{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px}
+.dofhead-cols p{margin:0;font-size:16px;line-height:1.58;color:var(--navy-2)}
+.dofhead-cols p:first-child{color:var(--navy);font-weight:500}
+@media (max-width:860px){
+  .dofhead-cols,.dofhead-cols--3{grid-template-columns:1fr;gap:12px}
+}
 
 /* ========= БЛОК 2: 4 СИТУАЦИИ (ИНТЕРАКТИВНЫЕ ВКЛАДКИ .dk-prog + АВТОПЕРЕКЛЮЧЕНИЕ 5с) ========= */
 .dofwhen-tabs{margin-top:clamp(28px,3vw,42px)}
@@ -754,14 +766,12 @@
 <!-- ============ БЛОК 4. НАШ ПОДХОД К ОЦЕНКЕ РАБОЧИХ МЕСТ ============ -->
 <section class="dsec dsec--tint" id="approach">
   <div class="dwrap">
-    <div class="dhead dhead--split">
-      <div>
-        <span class="deyebrow" data-rv>Наш подход к оценке рабочих мест</span>
-        <h2 class="dh2" data-rv style="--d:.06s">Начинаем с&nbsp;человека и&nbsp;его задач, <span class="dh2__soft">а&nbsp;не&nbsp;с&nbsp;мебели</span></h2>
-      </div>
-      <div class="dhead__note" data-rv style="--d:.12s">
+    <div class="dhead">
+      <span class="deyebrow" data-rv>Наш подход к оценке рабочих мест</span>
+      <h2 class="dh2" data-rv style="--d:.06s">Начинаем с&nbsp;человека и&nbsp;его задач, <span class="dh2__soft">а&nbsp;не&nbsp;с&nbsp;мебели</span></h2>
+      <div class="dofhead-cols" data-rv style="--d:.12s">
         <p>Даже самое современное оборудование не&nbsp;решит проблему, если оно не&nbsp;соответствует особенностям человека или используется неправильно.</p>
-        <p style="margin-top:10px">Мы&nbsp;рассматриваем рабочее место как единую систему, в&nbsp;которой важны не&nbsp;только характеристики мебели, но&nbsp;и&nbsp;особенности сотрудника, характер работы, рабочие позы и&nbsp;окружающая среда.</p>
+        <p>Мы&nbsp;рассматриваем рабочее место как единую систему, в&nbsp;которой важны не&nbsp;только характеристики мебели, но&nbsp;и&nbsp;особенности сотрудника, характер работы, рабочие позы и&nbsp;окружающая среда.</p>
       </div>
     </div>
 
@@ -835,14 +845,12 @@
 <!-- ============ БЛОК 5. КОМПЛЕКСНАЯ ПРОГРАММА ОФИСНОЙ ЭРГОНОМИКИ ============ -->
 <section class="dsec" id="complex">
   <div class="dwrap">
-    <div class="dhead dhead--split">
-      <div>
-        <span class="deyebrow" data-rv>Комплексная программа офисной эргономики</span>
-        <h2 class="dh2" data-rv style="--d:.06s">От&nbsp;знаний&nbsp;– <span class="dh2__soft">к&nbsp;устойчивым изменениям</span></h2>
-      </div>
-      <div class="dhead__note" data-rv style="--d:.12s">
+    <div class="dhead">
+      <span class="deyebrow" data-rv>Комплексная программа офисной эргономики</span>
+      <h2 class="dh2" data-rv style="--d:.06s">От&nbsp;знаний&nbsp;– <span class="dh2__soft">к&nbsp;устойчивым изменениям</span></h2>
+      <div class="dofhead-cols" data-rv style="--d:.12s">
         <p>Комплексный подход позволяет последовательно выявить проблемы, обучить сотрудников, помочь им&nbsp;самостоятельно изменить организацию рабочих мест и&nbsp;проверить практический результат.</p>
-        <p style="margin-top:10px">В&nbsp;отличие от&nbsp;разового занятия, такая программа направлена на&nbsp;формирование навыков, которые сотрудники смогут использовать и&nbsp;поддерживать в&nbsp;дальнейшем.</p>
+        <p>В&nbsp;отличие от&nbsp;разового занятия, такая программа направлена на&nbsp;формирование навыков, которые сотрудники смогут использовать и&nbsp;поддерживать в&nbsp;дальнейшем.</p>
       </div>
     </div>
 
@@ -994,15 +1002,13 @@
 <!-- ============ БЛОК 7. ЧТО ПОЛУЧАЕТ КОМПАНИЯ ============ -->
 <section class="dsec" id="results">
   <div class="dwrap">
-    <div class="dhead dhead--split">
-      <div>
-        <span class="deyebrow" data-rv>Что получает компания</span>
-        <h2 class="dh2" data-rv style="--d:.06s">Главное&nbsp;– реальные изменения <span class="dh2__soft">в&nbsp;повседневной работе сотрудников</span></h2>
-      </div>
-      <div class="dhead__note" data-rv style="--d:.12s">
+    <div class="dhead">
+      <span class="deyebrow" data-rv>Что получает компания</span>
+      <h2 class="dh2" data-rv style="--d:.06s">Главное&nbsp;– реальные изменения <span class="dh2__soft">в&nbsp;повседневной работе сотрудников</span></h2>
+      <div class="dofhead-cols dofhead-cols--3" data-rv style="--d:.12s">
         <p>Ценность эргономической программы определяется не&nbsp;самим фактом ее&nbsp;проведения и&nbsp;даже не&nbsp;количеством занятий, консультаций или проверенных рабочих мест.</p>
-        <p style="margin-top:10px">Главное&nbsp;– чтобы сотрудники действительно хотели заботиться о&nbsp;своем здоровье и&nbsp;работоспособности, понимали, как правильно организовать свое рабочее место, и&nbsp;умели применять полученные знания на&nbsp;практике.</p>
-        <p style="margin-top:10px">Именно поэтому наша программа объединяет обучение, самостоятельную настройку рабочих мест, профессиональную проверку и&nbsp;контроль результата.</p>
+        <p>Главное&nbsp;– чтобы сотрудники действительно хотели заботиться о&nbsp;своем здоровье и&nbsp;работоспособности, понимали, как правильно организовать свое рабочее место, и&nbsp;умели применять полученные знания на&nbsp;практике.</p>
+        <p>Именно поэтому наша программа объединяет обучение, самостоятельную настройку рабочих мест, профессиональную проверку и&nbsp;контроль результата.</p>
       </div>
     </div>
 
@@ -1054,14 +1060,12 @@
 <!-- ============ БЛОК 8. ОПЫТ РАБОТЫ И ОТЗЫВЫ + ЭКСПЕРТ ============ -->
 <section class="dsec dsec--tint" id="experience">
   <div class="dwrap">
-    <div class="dhead dhead--split">
-      <div>
-        <span class="deyebrow" data-rv>Опыт работы и отзывы</span>
-        <h2 class="dh2" data-rv style="--d:.06s">Корпоративная эргономика <span class="dh2__soft">на&nbsp;практике</span></h2>
-      </div>
-      <div class="dhead__note" data-rv style="--d:.12s">
+    <div class="dhead">
+      <span class="deyebrow" data-rv>Опыт работы и отзывы</span>
+      <h2 class="dh2" data-rv style="--d:.06s">Корпоративная эргономика <span class="dh2__soft">на&nbsp;практике</span></h2>
+      <div class="dofhead-cols" data-rv style="--d:.12s">
         <p>С&nbsp;2004 года Дмитрий Симкин занимается корпоративным обучением и&nbsp;консультированием в&nbsp;области эргономики.</p>
-        <p style="margin-top:10px">Опыт включает обучение сотрудников, анализ и&nbsp;организацию рабочих мест, подбор оборудования и&nbsp;консультирование при создании офисных пространств.</p>
+        <p>Опыт включает обучение сотрудников, анализ и&nbsp;организацию рабочих мест, подбор оборудования и&nbsp;консультирование при создании офисных пространств.</p>
       </div>
     </div>
 
