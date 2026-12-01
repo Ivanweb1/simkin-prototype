@@ -297,8 +297,8 @@
 .dofflow-card p{font-size:14.5px;line-height:1.55;color:var(--navy-2);margin:0}
 
 .dofflow-bottom{
-  display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);
-  gap:clamp(20px,2.8vw,36px);align-items:stretch;margin-top:18px;
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  gap:clamp(20px,2.8vw,36px);align-items:center;margin-top:18px;
 }
 .dofflow-track{
   display:flex;flex-direction:column;gap:14px;position:relative;
@@ -348,9 +348,9 @@
   background:#fff;border:1px solid var(--d-line);border-radius:26px;overflow:hidden;
   box-shadow:0 16px 42px rgba(35,43,62,.07);
 }
-.dofflow-photo__img{flex:1 1 auto;min-height:360px;width:100%;overflow:hidden;background:#e4eaf4}
+.dofflow-photo__img{aspect-ratio:931/985;width:100%;overflow:hidden;background:#e4eaf4}
 .dofflow-photo__img img{
-  display:block;width:100%;height:100%;object-fit:cover;object-position:50% 88%;
+  display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
 }
 .dofflow-photo figcaption{
   padding:16px 20px;font-size:14px;line-height:1.45;color:var(--navy-2);
@@ -362,33 +362,58 @@
   padding:18px 24px;border-radius:18px;background:#fff;border:1px solid var(--d-line);
 }
 
-/* ========= БЛОК 7: 5 КАРТОЧЕК РЕЗУЛЬТАТОВ (3 ПЕРВЫЕ ВЫДЕЛЕНЫ) ========= */
-.dofres-grid{
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;
-  margin-top:clamp(32px,3.2vw,48px);
+/* ========= БЛОК 7: 3 ГЛАВНЫХ ПЛИТКИ + 2 ЛЁГКИЕ ГОРИЗОНТАЛЬНЫЕ СТРОКИ ========= */
+.dofres-intro{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,40px);
+  align-items:stretch;margin-top:24px;
+}
+.dofres-intro__lead{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.dofres-intro__lead p{margin:0;font-size:16px;line-height:1.6;color:var(--navy-2)}
+.dofres-intro__lead p:first-child{color:var(--navy);font-weight:500}
+.dofres-callout{
+  background:var(--tint);border:1px solid var(--d-line);border-radius:22px;
+  padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+}
+.dofres-callout p{margin:0;font-size:15.5px;line-height:1.55;color:var(--navy);font-weight:500}
+.dofres-callout__chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+
+.dofres-main{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+  margin-top:clamp(28px,3vw,40px);
 }
 .dofres-card{
-  grid-column:span 2;background:var(--tint);border-radius:24px;padding:30px 26px;
-  display:flex;flex-direction:column;transition:transform .22s var(--ease),box-shadow .22s var(--ease);
+  background:#f4f7fe;border:1px solid rgba(26,95,224,.1);border-radius:26px;padding:28px 26px;
+  display:flex;flex-direction:column;transition:transform .22s var(--ease),box-shadow .22s var(--ease),background .22s var(--ease);
 }
-.dofres-card--featured{
-  background:#fff;border:1.5px solid rgba(26,95,224,.24);
-  box-shadow:0 16px 40px rgba(26,95,224,.07);
-}
-.dofres-card--featured:hover{transform:translateY(-3px);box-shadow:0 20px 48px rgba(26,95,224,.11)}
-.dofres-card--secondary{grid-column:span 3;border:1px solid var(--d-line)}
-.dofres-card--secondary:hover{transform:translateY(-2px)}
+.dofres-card:hover{background:#fff;box-shadow:0 16px 40px rgba(26,95,224,.08);transform:translateY(-2px)}
+.dofres-card__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
 .dofres-card__ico{
-  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:20px;
+  width:46px;height:46px;border-radius:14px;background:var(--brand);color:#fff;
+  display:grid;place-items:center;
 }
-.dofres-card--featured .dofres-card__ico{background:var(--brand);color:#fff}
-.dofres-card--secondary .dofres-card__ico{background:#fff;color:var(--brand)}
-.dofres-card__ico svg{width:24px;height:24px}
+.dofres-card__ico svg{width:22px;height:22px}
+.dofres-card__n{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--brand);opacity:.7;font-variant-numeric:tabular-nums}
 .dofres-card h3{
-  font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.018em;
-  color:var(--navy);margin:0 0 12px;
+  font-size:19.5px;font-weight:600;line-height:1.25;letter-spacing:-.018em;
+  color:var(--navy);margin:0 0 10px;
 }
-.dofres-card p{font-size:15.5px;line-height:1.55;color:var(--navy-2);margin:0}
+.dofres-card p{font-size:15px;line-height:1.58;color:var(--navy-2);margin:0}
+
+.dofres-extra{
+  margin-top:26px;border-top:1px solid var(--d-line);
+}
+.dofres-row{
+  display:grid;grid-template-columns:44px minmax(0,.85fr) minmax(0,1.35fr);
+  gap:16px 24px;align-items:center;
+  padding:22px 4px;border-bottom:1px solid var(--d-line);
+}
+.dofres-row__ico{
+  width:44px;height:44px;border-radius:13px;background:var(--tint);color:var(--brand);
+  display:grid;place-items:center;
+}
+.dofres-row__ico svg{width:20px;height:20px}
+.dofres-row h3{font-size:18px;font-weight:600;line-height:1.25;color:var(--navy);margin:0;letter-spacing:-.015em}
+.dofres-row p{font-size:15px;line-height:1.55;color:var(--navy-2);margin:0}
 
 /* ========= БЛОК 8: ОПЫТ РАБОТЫ, ОТЗЫВЫ И ЭКСПЕРТ ========= */
 .dofcases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
@@ -410,9 +435,10 @@
   .dofchain__item:not(:last-child)::after{display:none}
   .dofchain__item:last-child{grid-column:1 / -1}
   .dofprog-grid{grid-template-columns:1fr}
-  .dofres-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dofres-card,.dofres-card--secondary{grid-column:auto}
-  .dofres-card:last-child{grid-column:1 / -1}
+  .dofres-intro{grid-template-columns:1fr}
+  .dofres-main{grid-template-columns:1fr}
+  .dofres-row{grid-template-columns:44px minmax(0,1fr);align-items:start}
+  .dofres-row p{grid-column:1 / -1}
   .dofcases{grid-template-columns:1fr}
 }
 @media (max-width:980px){
@@ -462,8 +488,6 @@
   .dofsrv-start__left{flex-direction:column;gap:12px}
   .dofchain{grid-template-columns:1fr}
   .dofchain__item:last-child{grid-column:auto}
-  .dofres-grid{grid-template-columns:1fr}
-  .dofres-card:last-child{grid-column:auto}
   .dofflow-step{padding:18px 16px;grid-template-columns:38px minmax(0,1fr);gap:12px}
   .dofflow-step__num{width:38px;height:38px;font-size:14px;border-radius:11px}
   .dofflow-step h3{font-size:17px}
@@ -1014,7 +1038,7 @@
 
       <figure class="dofflow-photo" data-rv style="--d:.12s">
         <div class="dofflow-photo__img">
-          <img src="assets/photo/office-check.jpg" alt="Дмитрий Симкин оценивает и корректирует рабочее место сотрудницы за ноутбуком" width="931" height="1400" loading="lazy" decoding="async">
+          <img src="assets/photo/office-check.jpg?v=2" alt="Дмитрий Симкин оценивает и корректирует рабочее место сотрудницы за ноутбуком" width="931" height="985" loading="lazy" decoding="async">
         </div>
         <figcaption>
           <strong>Этап 05 · Индивидуальная проверка</strong>
@@ -1033,49 +1057,71 @@
     <div class="dhead">
       <span class="deyebrow" data-rv>Что получает компания</span>
       <h2 class="dh2" data-rv style="--d:.06s">Главное&nbsp;– реальные изменения <span class="dh2__soft">в&nbsp;повседневной работе сотрудников</span></h2>
-      <div class="dofhead-cols dofhead-cols--3" data-rv style="--d:.12s">
-        <p>Ценность эргономической программы определяется не&nbsp;самим фактом ее&nbsp;проведения и&nbsp;даже не&nbsp;количеством занятий, консультаций или проверенных рабочих мест.</p>
-        <p>Главное&nbsp;– чтобы сотрудники действительно хотели заботиться о&nbsp;своем здоровье и&nbsp;работоспособности, понимали, как правильно организовать свое рабочее место, и&nbsp;умели применять полученные знания на&nbsp;практике.</p>
-        <p>Именно поэтому наша программа объединяет обучение, самостоятельную настройку рабочих мест, профессиональную проверку и&nbsp;контроль результата.</p>
+      <div class="dofres-intro" data-rv style="--d:.12s">
+        <div class="dofres-intro__lead">
+          <p>Ценность эргономической программы определяется не&nbsp;самим фактом ее&nbsp;проведения и&nbsp;даже не&nbsp;количеством занятий, консультаций или проверенных рабочих мест.</p>
+          <p>Главное&nbsp;– чтобы сотрудники действительно хотели заботиться о&nbsp;своем здоровье и&nbsp;работоспособности, понимали, как правильно организовать свое рабочее место, и&nbsp;умели применять полученные знания на&nbsp;практике.</p>
+        </div>
+        <div class="dofres-callout">
+          <p>Именно поэтому наша программа объединяет обучение, самостоятельную настройку рабочих мест, профессиональную проверку и&nbsp;контроль результата.</p>
+          <div class="dofres-callout__chain" aria-hidden="true">
+            <span class="dofprog-pill"><i></i>Обучение</span><span class="dofprog-arr">→</span>
+            <span class="dofprog-pill"><i></i>Настройка</span><span class="dofprog-arr">→</span>
+            <span class="dofprog-pill"><i></i>Проверка</span><span class="dofprog-arr">→</span>
+            <span class="dofprog-pill"><i></i>Контроль</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 5 карточек результатов: первые 3 визуально выделены -->
-    <div class="dofres-grid" data-rv>
-      <article class="dofres-card dofres-card--featured">
-        <div class="dofres-card__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+    <!-- 3 главных результата: витрина -->
+    <div class="dofres-main" data-rv>
+      <article class="dofres-card">
+        <div class="dofres-card__top">
+          <div class="dofres-card__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          </div>
+          <span class="dofres-card__n">01</span>
         </div>
         <h3>Мотивированные и&nbsp;подготовленные сотрудники</h3>
         <p>Сотрудники получают не&nbsp;только знания, но&nbsp;и&nbsp;понимание личной пользы эргономики, практические навыки и&nbsp;мотивацию регулярно их&nbsp;применять.</p>
       </article>
 
-      <article class="dofres-card dofres-card--featured" style="--d:.06s">
-        <div class="dofres-card__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      <article class="dofres-card" style="--d:.06s">
+        <div class="dofres-card__top">
+          <div class="dofres-card__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </div>
+          <span class="dofres-card__n">02</span>
         </div>
         <h3>Более эффективное использование оборудования</h3>
         <p>Сотрудники лучше используют возможности уже имеющейся мебели и&nbsp;техники, а&nbsp;компания получает больше пользы от&nbsp;вложенных в&nbsp;оборудование средств.</p>
       </article>
 
-      <article class="dofres-card dofres-card--featured" style="--d:.12s">
-        <div class="dofres-card__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <article class="dofres-card" style="--d:.12s">
+        <div class="dofres-card__top">
+          <div class="dofres-card__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <span class="dofres-card__n">03</span>
         </div>
         <h3>Повышение удовлетворенности рабочими местами</h3>
         <p>Правильно настроенное оборудование лучше соответствует индивидуальным потребностям сотрудников, способствует повышению комфорта и&nbsp;удовлетворенности условиями работы.</p>
       </article>
+    </div>
 
-      <article class="dofres-card dofres-card--secondary" style="--d:.18s">
-        <div class="dofres-card__ico" aria-hidden="true">
+    <!-- 2 дополнительных результата: лёгкие горизонтальные строки без тяжёлых коробок -->
+    <div class="dofres-extra" data-rv style="--d:.16s">
+      <article class="dofres-row">
+        <div class="dofres-row__ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
         </div>
         <h3>Снижение факторов физической перегрузки</h3>
         <p>Выявляются и&nbsp;по&nbsp;возможности устраняются причины избыточного мышечного напряжения, утомляемости, боли и&nbsp;физического дискомфорта.</p>
       </article>
 
-      <article class="dofres-card dofres-card--secondary" style="--d:.24s">
-        <div class="dofres-card__ico" aria-hidden="true">
+      <article class="dofres-row">
+        <div class="dofres-row__ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
         </div>
         <h3>Устойчивость результата</h3>
