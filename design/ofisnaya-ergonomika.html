@@ -237,20 +237,21 @@
 
 .dofsrv-start{
   margin-top:clamp(28px,3vw,40px);background:var(--tint);border:1px solid var(--d-line);border-radius:24px;
-  padding:clamp(22px,2.2vw,28px) clamp(24px,2.8vw,32px);
+  padding:clamp(24px,2.4vw,30px) clamp(24px,2.8vw,34px);
   display:flex;align-items:center;justify-content:space-between;gap:24px;
 }
 @media (min-width:1001px){
   #services .dofsrv-start{margin-left:var(--split)}
 }
-.dofsrv-start__left{display:flex;align-items:center;gap:16px;max-width:36em}
+.dofsrv-start__left{display:flex;align-items:flex-start;gap:16px;max-width:34em}
 .dofsrv-start__ico{
-  width:46px;height:46px;border-radius:14px;background:#fff;color:var(--brand);
-  border:1px solid var(--d-line);display:grid;place-items:center;flex:0 0 auto;
+  width:42px;height:42px;border-radius:12px;background:#fff;color:var(--brand);
+  border:1px solid rgba(26,95,224,.14);display:grid;place-items:center;flex:0 0 auto;
+  margin-top:2px;
 }
-.dofsrv-start__ico svg{width:20px;height:20px}
-.dofsrv-start h3{font-size:19px;font-weight:600;color:var(--navy);margin:0 0 4px;letter-spacing:-.015em}
-.dofsrv-start p{font-size:15px;line-height:1.5;color:var(--navy-2);margin:0}
+.dofsrv-start__ico svg{width:19px;height:19px}
+.dofsrv-start h3{font-size:18.5px;font-weight:600;line-height:1.25;color:var(--navy);margin:0 0 6px;letter-spacing:-.015em}
+.dofsrv-start p{font-size:15px;line-height:1.55;color:var(--navy-2);margin:0;text-wrap:balance}
 .dofsrv-start .dbtn{flex:0 0 auto;height:48px;padding:0 22px;font-size:15px}
 
 /* ========= БЛОК 4: ЕДИНАЯ СХЕМА «ЧЕЛОВЕК В ЦЕНТРЕ СИСТЕМЫ» + КЛЮЧЕВОЙ ПРИНЦИП ========= */
@@ -624,8 +625,12 @@
   .dofhero__more p{font-size:14.5px}
   .dofwhen-panel{padding:22px 20px;border-radius:22px}
   .dofwhen-panel p{font-size:15.5px}
-  .dofsrv-start{padding:22px 20px;border-radius:22px;gap:18px}
-  .dofsrv-start__left{flex-direction:column;align-items:flex-start;gap:14px}
+  .dofsrv-start{padding:20px;border-radius:20px;gap:16px}
+  .dofsrv-start__left{gap:12px}
+  .dofsrv-start__ico{width:38px;height:38px;border-radius:11px}
+  .dofsrv-start__ico svg{width:18px;height:18px}
+  .dofsrv-start h3{font-size:17.5px;margin-bottom:4px}
+  .dofsrv-start p{font-size:14.5px}
   .dofsys{padding:18px;border-radius:22px}
   .dofsys__grid{
     grid-template-columns:1fr;
