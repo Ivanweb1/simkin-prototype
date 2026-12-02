@@ -173,10 +173,12 @@
 @keyframes dofTabBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.dofwhen-tabs.is-auto .dk-prog__nav button.is-on::after{display:none}}
 
-/* ========= БЛОК 3: 7 НАПРАВЛЕНИЙ (ПОШАГОВОЕ ЧТЕНИЕ ПО СКРОЛЛУ .dflow) + С ЧЕГО НАЧАТЬ ========= */
+/* ========= БЛОК 3: 7 НАПРАВЛЕНИЙ (ПОШАГОВОЕ ЧТЕНИЕ ПО СКРОЛЛУ .dflow + МОБИЛЬНЫЙ АККОРДЕОН) ========= */
 #services{--split:26%;--gap-flow:clamp(32px,4vw,72px);--meta:clamp(120px,13vw,230px)}
 #services .dflow{margin-top:clamp(28px,3vw,44px)}
+#services .dprin__body{grid-column:2}
 #services .dprin p + p{margin-top:10px}
+#services .dprin__chev{display:none}
 #services .dprin__link{
   margin-top:16px;display:inline-flex;align-items:center;gap:8px;justify-self:start;
   font-size:15.5px;font-weight:600;color:var(--brand);text-decoration:none;
@@ -184,7 +186,54 @@
 }
 #services .dprin__link:hover{gap:11px}
 #services .dprin__link svg{width:17px;height:17px}
-@media (max-width:1000px){#services .dprin__link{grid-column:1 / -1}}
+@media (max-width:1000px){
+  #services .dprin__body{grid-column:1 / -1}
+  #services .dprin__link{grid-column:1 / -1}
+}
+@media (max-width:860px){
+  #services .dflow__aside{display:none}
+  #services .dflow--live .dprin{opacity:1}
+  #services .dflow--bare .dprin{
+    padding:16px 0;
+    grid-template-columns:34px minmax(0,1fr) 32px;
+    column-gap:12px;
+    align-items:center;
+    cursor:pointer;
+  }
+  #services .dflow--bare .dprin:last-child{border-bottom:1px solid var(--d-line)}
+  #services .dflow--bare .dprin__ico{display:none}
+  #services .dflow--bare .dprin__n{
+    grid-column:1;grid-row:1;position:static;
+    font-size:15px;font-weight:700;color:var(--brand);opacity:.75;
+  }
+  #services .dflow--bare .dprin.is-open .dprin__n{opacity:1}
+  #services .dflow--bare .dprin h3{
+    grid-column:2;grid-row:1;margin:0;
+    font-size:18px;line-height:1.28;letter-spacing:-.015em;
+  }
+  #services .dprin__chev{
+    display:grid;place-items:center;grid-column:3;grid-row:1;
+    width:32px;height:32px;border-radius:10px;border:1px solid var(--d-line);
+    background:#fff;color:var(--navy-2);padding:0;cursor:pointer;
+    transition:transform .24s var(--ease),background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);
+  }
+  #services .dprin__chev svg{width:16px;height:16px;transition:transform .24s var(--ease)}
+  #services .dprin.is-open .dprin__chev{
+    background:var(--brand);border-color:var(--brand);color:#fff;
+  }
+  #services .dprin.is-open .dprin__chev svg{transform:rotate(180deg)}
+  #services .dprin__body{
+    display:none;grid-column:1 / -1;grid-row:2;
+    padding:12px 0 4px 46px;cursor:auto;
+  }
+  #services .dprin.is-open .dprin__body{display:block;animation:dkFade .24s var(--ease)}
+  #services .dprin__body p{margin-top:0;font-size:15px;line-height:1.58}
+  #services .dprin__body p + p{margin-top:8px}
+  #services .dprin__link{margin-top:12px;font-size:14.5px}
+}
+@media (max-width:480px){
+  #services .dprin__body{padding-left:0}
+}
 
 .dofsrv-start{
   margin-top:clamp(28px,3vw,40px);background:var(--tint);border:1px solid var(--d-line);border-radius:24px;
@@ -204,98 +253,117 @@
 .dofsrv-start p{font-size:15px;line-height:1.5;color:var(--navy-2);margin:0}
 .dofsrv-start .dbtn{flex:0 0 auto;height:48px;padding:0 22px;font-size:15px}
 
-/* ========= БЛОК 4: СХЕМА ИЗ 5 ЭЛЕМЕНТОВ ========= */
-.dofchain{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;
-  margin-top:clamp(32px,3.2vw,48px);position:relative;
+/* ========= БЛОК 4: ЕДИНАЯ СХЕМА «ЧЕЛОВЕК В ЦЕНТРЕ СИСТЕМЫ» + КЛЮЧЕВОЙ ПРИНЦИП ========= */
+.dofsys{
+  margin-top:clamp(28px,3vw,42px);
+  background:#fff;border:1px solid var(--d-line);border-radius:30px;
+  padding:clamp(26px,3.2vw,42px);
+  position:relative;overflow:hidden;
 }
-.dofchain__item{
-  position:relative;background:#fff;border:1px solid var(--d-line);border-radius:24px;
-  padding:24px 20px;display:flex;flex-direction:column;
-  transition:box-shadow .22s var(--ease),transform .22s var(--ease);
+.dofsys__grid{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(240px,.88fr) minmax(0,1fr);
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  grid-template-areas:
+    "task   center equip"
+    "pose   center env";
+  gap:20px clamp(20px,3vw,44px);
+  align-items:center;
 }
-.dofchain__item:hover{box-shadow:0 12px 30px rgba(35,43,62,.06);transform:translateY(-2px)}
-.dofchain__item:not(:last-child)::after{
-  content:"";position:absolute;top:38px;right:-11px;width:8px;height:8px;
-  border-top:2px solid var(--brand);border-right:2px solid var(--brand);
-  transform:rotate(45deg);z-index:2;opacity:.65;
+.dofsys__lines{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;
 }
-.dofchain__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.dofchain__ico{
-  width:44px;height:44px;border-radius:14px;background:#edf3ff;color:var(--brand);
-  display:grid;place-items:center;
+.dofsys__center{
+  grid-area:center;position:relative;z-index:2;
+  background:var(--brand);color:#fff;border-radius:26px;
+  padding:clamp(26px,2.8vw,36px) clamp(22px,2.2vw,28px);
+  text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 18px 42px rgba(26,95,224,.22),0 0 0 8px rgba(26,95,224,.08);
 }
-.dofchain__ico svg{width:22px;height:22px}
-.dofchain__n{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--navy-3);font-variant-numeric:tabular-nums}
-.dofchain__item h3{font-size:18px;font-weight:600;line-height:1.25;color:var(--navy);margin:0 0 10px;letter-spacing:-.015em}
-.dofchain__item p{font-size:14.5px;line-height:1.55;color:var(--navy-2);margin:0}
+.dofsys__center-ico{
+  width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.16);color:#fff;
+  display:grid;place-items:center;margin-bottom:14px;
+}
+.dofsys__center-ico svg{width:26px;height:26px}
+.dofsys__center-tag{
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,.78);margin-bottom:6px;
+}
+.dofsys__center h3{
+  font-size:clamp(22px,1.9vw,26px);font-weight:700;line-height:1.15;
+  letter-spacing:-.02em;color:#fff;margin:0 0 10px;
+}
+.dofsys__center p{
+  font-size:14.5px;line-height:1.52;color:rgba(255,255,255,.92);margin:0;max-width:20em;
+}
+.dofsys__node{
+  position:relative;z-index:2;
+  background:var(--tint);border:1px solid var(--d-line);border-radius:22px;
+  padding:20px 22px;display:flex;gap:14px;align-items:flex-start;
+  transition:background .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease);
+}
+.dofsys__node:hover{
+  background:#fff;border-color:rgba(26,95,224,.24);
+  box-shadow:0 12px 28px rgba(35,43,62,.06);
+}
+.dofsys__node--task{grid-area:task}
+.dofsys__node--pose{grid-area:pose}
+.dofsys__node--equip{grid-area:equip}
+.dofsys__node--env{grid-area:env}
+.dofsys__node-ico{
+  width:40px;height:40px;border-radius:12px;background:#fff;color:var(--brand);
+  border:1px solid rgba(26,95,224,.12);display:grid;place-items:center;flex:0 0 auto;
+}
+.dofsys__node-ico svg{width:20px;height:20px}
+.dofsys__node h3{
+  font-size:17.5px;font-weight:600;line-height:1.25;color:var(--navy);
+  margin:0 0 6px;letter-spacing:-.015em;
+}
+.dofsys__node p{font-size:14.5px;line-height:1.52;color:var(--navy-2);margin:0}
 
-.dofnote-bar{
-  margin-top:24px;background:#fff;border:1px solid rgba(26,95,224,.18);border-radius:22px;
-  padding:22px 26px;display:flex;align-items:flex-start;gap:14px;
+.dofsys-key{
+  margin-top:20px;background:var(--navy);color:#fff;border-radius:24px;
+  padding:clamp(22px,2.4vw,28px) clamp(24px,3vw,34px);
+  display:flex;align-items:center;gap:18px;
+  box-shadow:0 14px 34px rgba(35,43,62,.14);
 }
-.dofnote-bar__ico{color:var(--brand);flex:0 0 24px;margin-top:2px}
-.dofnote-bar p{font-size:16px;line-height:1.55;color:var(--navy);font-weight:500;margin:0}
+.dofsys-key__ico{
+  width:46px;height:46px;border-radius:14px;background:rgba(26,95,224,.28);color:#9cc0ff;
+  border:1px solid rgba(156,192,255,.25);display:grid;place-items:center;flex:0 0 auto;
+}
+.dofsys-key__ico svg{width:22px;height:22px}
+.dofsys-key__label{
+  display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:#9cc0ff;margin-bottom:4px;
+}
+.dofsys-key p{
+  font-size:clamp(16px,1.35vw,18.5px);line-height:1.5;font-weight:500;
+  color:#fff;margin:0;
+}
 
-/* ========= БЛОК 5: КОМПЛЕКСНАЯ ПРОГРАММА ========= */
-.dofprog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(32px,3.2vw,44px)}
-.dofprog-card{
-  background:var(--tint);border:1px solid var(--d-line);border-radius:26px;padding:28px 26px;
-  display:flex;flex-direction:column;transition:box-shadow .22s var(--ease),transform .22s var(--ease),background .22s var(--ease);
+/* ========= БЛОК 5: ОБЪЕДИНЁННАЯ КОМПЛЕКСНАЯ ПРОГРАММА (6 ЭТАПОВ + ФОРМАТЫ) ========= */
+.dofsubhead{
+  margin:clamp(28px,3.2vw,42px) 0 0;
+  font-size:clamp(21px,1.8vw,26px);font-weight:600;line-height:1.22;
+  letter-spacing:-.02em;color:var(--navy);
 }
-.dofprog-card:hover{background:#fff;box-shadow:0 16px 40px rgba(35,43,62,.06);transform:translateY(-2px)}
-.dofprog-card__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
-.dofprog-card__ico{
-  width:46px;height:46px;border-radius:14px;background:#fff;color:var(--brand);
-  border:1px solid var(--d-line);display:grid;place-items:center;
-}
-.dofprog-card__ico svg{width:22px;height:22px}
-.dofprog-card__n{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--navy-3);font-variant-numeric:tabular-nums}
-.dofprog-card h3{font-size:20px;font-weight:600;line-height:1.25;color:var(--navy);margin:0 0 10px;letter-spacing:-.015em}
-.dofprog-card p{font-size:15px;line-height:1.6;color:var(--navy-2);margin:0 0 20px}
-.dofprog-vis{
-  margin-top:auto;padding-top:18px;border-top:1px solid rgba(35,43,62,.08);
-  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
-}
-.dofprog-pill{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:5px 10px;border-radius:100px;background:#fff;border:1px solid var(--d-line);
-  font-size:12.5px;font-weight:600;color:var(--navy);line-height:1.2;
-}
-.dofprog-pill i{width:6px;height:6px;border-radius:50%;background:var(--brand);display:inline-block}
-.dofprog-arr{font-size:12px;color:var(--brand);opacity:.65;font-weight:700}
-
-.dofprog-foot{
-  margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:24px;
-  background:#fff;border:1px solid var(--d-line);border-radius:24px;padding:22px 28px;
-  box-shadow:0 10px 28px rgba(35,43,62,.04);
-}
-.dofprog-foot__left{display:flex;align-items:center;gap:16px;max-width:46em}
-.dofprog-foot__ico{
-  width:46px;height:46px;border-radius:14px;background:#edf3ff;color:var(--brand);
-  display:grid;place-items:center;flex:0 0 auto;
-}
-.dofprog-foot__ico svg{width:22px;height:22px}
-.dofprog-foot p{font-size:15px;line-height:1.5;color:var(--navy-2);margin:0}
-.dofprog-foot p + p{margin-top:5px;color:var(--navy);font-weight:500}
-.dofprog-foot .dbtn{flex:0 0 auto;height:48px;padding:0 22px;font-size:15px}
-
-/* ========= БЛОК 6: 6 ЭТАПОВ (01→03 В РЯД + 04→06 С ЛИНИЕЙ И ВЕРТИКАЛЬНЫМ ФОТО) ========= */
 .dofflow-top{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
-  margin-top:clamp(32px,3.2vw,44px);
+  margin-top:20px;
 }
 .dofflow-card{
-  position:relative;background:#fff;border:1px solid var(--d-line);border-radius:24px;
+  position:relative;background:var(--tint);border:1px solid var(--d-line);border-radius:24px;
   padding:24px 24px 26px;display:flex;flex-direction:column;gap:12px;
-  transition:box-shadow .22s var(--ease),transform .22s var(--ease);
+  transition:box-shadow .22s var(--ease),transform .22s var(--ease),background .22s var(--ease);
 }
-.dofflow-card:hover{box-shadow:0 12px 30px rgba(35,43,62,.05);transform:translateY(-2px)}
+.dofflow-card:hover{background:#fff;box-shadow:0 12px 30px rgba(35,43,62,.05);transform:translateY(-2px)}
 .dofflow-card:not(:last-child)::after{
   content:"";position:absolute;top:40px;right:-12px;width:8px;height:8px;
   border-top:2px solid var(--brand);border-right:2px solid var(--brand);
   transform:rotate(45deg);z-index:2;opacity:.65;
 }
+.dofflow-card .dofflow-step__num{background:#fff;border:1px solid var(--d-line)}
 .dofflow-card h3{font-size:18.5px;font-weight:600;line-height:1.28;color:var(--navy);margin:0;letter-spacing:-.015em}
 .dofflow-card p{font-size:14.5px;line-height:1.55;color:var(--navy-2);margin:0}
 
@@ -313,13 +381,13 @@
   opacity:.35;pointer-events:none;
 }
 .dofflow-step{
-  position:relative;background:#fff;border:1px solid var(--d-line);border-radius:24px;
+  position:relative;background:var(--tint);border:1px solid var(--d-line);border-radius:24px;
   padding:20px 24px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;
   transition:box-shadow .22s var(--ease),border-color .22s var(--ease);
 }
 .dofflow-step__num{
   position:relative;z-index:1;
-  width:44px;height:44px;border-radius:14px;background:var(--tint);color:var(--navy);
+  width:44px;height:44px;border-radius:14px;background:#fff;color:var(--navy);
   font-size:14.5px;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums;
 }
 .dofflow-step__tag{
@@ -361,68 +429,89 @@
   border-top:1px solid var(--d-line);flex:0 0 auto;
 }
 .dofflow-photo figcaption strong{display:block;color:var(--navy);font-weight:600;margin-bottom:2px}
-.dofflow-foot{
-  margin-top:20px;font-size:15.5px;line-height:1.55;color:var(--navy-2);
-  padding:18px 24px;border-radius:18px;background:#fff;border:1px solid var(--d-line);
-}
 
-/* ========= БЛОК 7: 3 ГЛАВНЫХ ПЛИТКИ + 2 ЛЁГКИЕ ГОРИЗОНТАЛЬНЫЕ СТРОКИ ========= */
-.dofres-intro{
-  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,40px);
-  align-items:stretch;margin-top:24px;
+/* Компактный раздел «Форматы проведения» + переход на промышленную эргономику */
+.doffmt{
+  margin-top:clamp(28px,3.2vw,40px);
+  padding-top:clamp(24px,2.8vw,34px);
+  border-top:1px solid var(--d-line);
 }
-.dofres-intro__lead{display:flex;flex-direction:column;gap:12px;justify-content:center}
-.dofres-intro__lead p{margin:0;font-size:16px;line-height:1.6;color:var(--navy-2)}
-.dofres-intro__lead p:first-child{color:var(--navy);font-weight:500}
-.dofres-callout{
-  background:var(--tint);border:1px solid var(--d-line);border-radius:22px;
-  padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+.doffmt__head{
+  display:grid;grid-template-columns:minmax(0,.34fr) minmax(0,.66fr);
+  gap:16px clamp(24px,3vw,48px);align-items:start;
 }
-.dofres-callout p{margin:0;font-size:15.5px;line-height:1.55;color:var(--navy);font-weight:500}
-.dofres-callout__chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.doffmt__title{
+  font-size:clamp(20px,1.7vw,24px);font-weight:600;line-height:1.22;
+  letter-spacing:-.02em;color:var(--navy);margin:0;
+}
+.doffmt__copy p{margin:0;font-size:15.5px;line-height:1.6;color:var(--navy-2)}
+.doffmt__copy p + p{margin-top:8px}
+.doffmt__tags{
+  display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+  margin-top:14px;padding:8px 14px;border-radius:12px;
+  background:var(--tint);border:1px solid var(--d-line);
+  font-size:14px;font-weight:600;color:var(--navy);
+}
+.doffmt__tags i{
+  width:4px;height:4px;border-radius:50%;background:var(--brand);display:inline-block;
+}
+.doffmt__ind{
+  margin-top:22px;padding:18px 24px;border-radius:20px;
+  background:var(--tint);border:1px solid var(--d-line);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.doffmt__ind-left{display:flex;align-items:center;gap:14px;max-width:44em}
+.doffmt__ind-ico{
+  width:40px;height:40px;border-radius:12px;background:#fff;color:var(--brand);
+  border:1px solid var(--d-line);display:grid;place-items:center;flex:0 0 auto;
+}
+.doffmt__ind-ico svg{width:20px;height:20px}
+.doffmt__ind p{margin:0;font-size:15px;line-height:1.5;color:var(--navy);font-weight:500}
+.doffmt__ind .dbtn{flex:0 0 auto;height:46px;padding:0 20px;font-size:14.5px}
 
-.dofres-main{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
-  margin-top:clamp(28px,3vw,40px);
+/* ========= БЛОК 6: ЧТО ПОЛУЧАЕТ КОМПАНИЯ (КОМПАКТНЫЙ СПИСОК С ИКОНКАМИ И ЛИНИЯМИ) ========= */
+.dofres-lead{
+  margin-top:18px;max-width:46em;font-size:16.5px;line-height:1.6;color:var(--navy-2);
 }
-.dofres-card{
-  background:#f4f7fe;border:1px solid rgba(26,95,224,.1);border-radius:26px;padding:28px 26px;
-  display:flex;flex-direction:column;transition:transform .22s var(--ease),box-shadow .22s var(--ease),background .22s var(--ease);
+.dofres-list{
+  margin-top:clamp(24px,2.8vw,36px);border-top:1px solid var(--d-line);
 }
-.dofres-card:hover{background:#fff;box-shadow:0 16px 40px rgba(26,95,224,.08);transform:translateY(-2px)}
-.dofres-card__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-.dofres-card__ico{
-  width:46px;height:46px;border-radius:14px;background:var(--brand);color:#fff;
-  display:grid;place-items:center;
+.dofres-item{
+  display:grid;grid-template-columns:42px minmax(0,.88fr) minmax(0,1.12fr);
+  gap:12px clamp(16px,2.4vw,32px);align-items:center;
+  padding:18px 4px;border-bottom:1px solid var(--d-line);
 }
-.dofres-card__ico svg{width:22px;height:22px}
-.dofres-card__n{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--brand);opacity:.7;font-variant-numeric:tabular-nums}
-.dofres-card h3{
-  font-size:19.5px;font-weight:600;line-height:1.25;letter-spacing:-.018em;
-  color:var(--navy);margin:0 0 10px;
+.dofres-item__ico{
+  width:42px;height:42px;border-radius:12px;background:#fff;color:var(--brand);
+  border:1px solid rgba(26,95,224,.14);display:grid;place-items:center;
 }
-.dofres-card p{font-size:15px;line-height:1.58;color:var(--navy-2);margin:0}
+.dofres-item__ico svg{width:20px;height:20px}
+.dofres-item h3{
+  font-size:17.5px;font-weight:600;line-height:1.28;color:var(--navy);
+  margin:0;letter-spacing:-.015em;
+}
+.dofres-item p{font-size:15px;line-height:1.55;color:var(--navy-2);margin:0}
 
-.dofres-extra{
-  margin-top:26px;border-top:1px solid var(--d-line);
+/* ========= БЛОК 7: ОПЫТ РАБОТЫ, ОТЗЫВЫ И ЭКСПЕРТ ========= */
+.dofexp-photo{
+  margin:clamp(28px,3vw,40px) 0 0;
+  background:#fff;border:1px solid var(--d-line);border-radius:28px;overflow:hidden;
+  box-shadow:0 12px 32px rgba(35,43,62,.05);
 }
-.dofres-row{
-  display:grid;grid-template-columns:44px minmax(0,.85fr) minmax(0,1.35fr);
-  gap:16px 24px;align-items:center;
-  padding:22px 4px;border-bottom:1px solid var(--d-line);
+.dofexp-photo__img{
+  width:100%;aspect-ratio:16/9;overflow:hidden;background:#e4eaf4;
 }
-.dofres-row__ico{
-  width:44px;height:44px;border-radius:13px;background:var(--tint);color:var(--brand);
-  display:grid;place-items:center;
+.dofexp-photo__img img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:62% 26%;
 }
-.dofres-row__ico svg{width:20px;height:20px}
-.dofres-row h3{font-size:18px;font-weight:600;line-height:1.25;color:var(--navy);margin:0;letter-spacing:-.015em}
-.dofres-row p{font-size:15px;line-height:1.55;color:var(--navy-2);margin:0}
-
-/* ========= БЛОК 8: ОПЫТ РАБОТЫ, ОТЗЫВЫ И ЭКСПЕРТ ========= */
+.dofexp-photo figcaption{
+  padding:14px 24px;font-size:14.5px;line-height:1.45;color:var(--navy-2);
+  border-top:1px solid var(--d-line);background:#fff;
+}
 .dofcases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+#experience .dcase{background:var(--tint);border-color:var(--d-line)}
 .dofexpert{
-  margin-top:clamp(32px,3.4vw,48px);background:#fff;border:1px solid var(--d-line);
+  margin-top:clamp(28px,3vw,40px);background:var(--tint);border:1px solid var(--d-line);
   border-radius:30px;padding:clamp(28px,3.4vw,44px);
   display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:28px clamp(32px,4vw,56px);align-items:center;
 }
@@ -433,10 +522,10 @@
 .dofexpert .dfacts li{padding:14px 0;gap:16px}
 .dofexpert .dfacts li:first-child{padding-top:0}
 .dofexpert .dfacts li:last-child{padding-bottom:0}
-.dofexpert .dfacts__y{min-width:128px;font-size:13px;background:var(--tint);color:var(--brand);font-weight:600}
+.dofexpert .dfacts__y{min-width:128px;font-size:13px;background:#fff;color:var(--brand);font-weight:600}
 .dofexpert .dfacts__t{font-size:15.5px;line-height:1.5;color:var(--navy-2)}
 
-/* ========= БЛОК 9: ФИНАЛЬНЫЙ БЛОК (ЗАГОЛОВОК НА ВСЮ ШИРИНУ + 2 РОВНЫЕ КОЛОНКИ) ========= */
+/* ========= БЛОК 8: ФИНАЛЬНЫЙ БЛОК (ЗАГОЛОВОК НА ВСЮ ШИРИНУ + 2 РОВНЫЕ КОЛОНКИ) ========= */
 .dofband .dband__h2{
   max-width:none;margin:0;text-align:center;
 }
@@ -445,18 +534,11 @@
   gap:clamp(28px,4vw,56px);align-items:stretch;margin-top:clamp(24px,2.8vw,36px);
 }
 .dofband__left{display:flex;flex-direction:column}
-.dofband__points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
-.dofband__points li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start}
-.dofband__ico{
-  width:36px;height:36px;border-radius:11px;background:#fff;color:var(--brand);
-  border:1px solid rgba(26,95,224,.14);box-shadow:0 4px 12px rgba(35,43,62,.04);
-  display:grid;place-items:center;margin-top:2px;
+.dofband__copy{display:flex;flex-direction:column;gap:14px}
+.dofband__copy p{
+  margin:0;font-size:16.5px;line-height:1.62;color:var(--navy-2);
 }
-.dofband__ico svg{width:18px;height:18px}
-.dofband__points p{
-  margin:0;font-size:15.5px;line-height:1.58;color:var(--navy-2);
-}
-.dofband__points li:first-child p{color:var(--navy);font-weight:500}
+.dofband__copy p:first-child{color:var(--navy);font-weight:500}
 .dofband__left .ddirect{margin-top:auto;padding-top:20px;border-top:1px solid rgba(35,43,62,.1)}
 .dofband .dform{height:100%;display:flex;flex-direction:column}
 .dofband .dform__row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
@@ -477,14 +559,24 @@
 
 /* ========= АДАПТИВ ========= */
 @media (max-width:1100px){
-  .dofchain{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dofchain__item:not(:last-child)::after{display:none}
-  .dofchain__item:last-child{grid-column:1 / -1}
-  .dofprog-grid{grid-template-columns:1fr}
-  .dofres-intro{grid-template-columns:1fr}
-  .dofres-main{grid-template-columns:1fr}
-  .dofres-row{grid-template-columns:44px minmax(0,1fr);align-items:start}
-  .dofres-row p{grid-column:1 / -1}
+  .dofsys__grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto;
+    grid-template-areas:
+      "center center"
+      "task   equip"
+      "pose   env";
+    gap:14px;
+  }
+  .dofsys__lines{display:none}
+  .dofsys__center{
+    flex-direction:row;text-align:left;justify-content:flex-start;gap:16px;
+    padding:22px 24px;box-shadow:0 12px 30px rgba(26,95,224,.18);
+  }
+  .dofsys__center-ico{margin-bottom:0;flex:0 0 auto}
+  .dofsys__center p{max-width:none}
+  .dofres-item{grid-template-columns:40px minmax(0,1fr);align-items:start}
+  .dofres-item p{grid-column:2}
   .dofcases{grid-template-columns:1fr}
 }
 @media (max-width:980px){
@@ -510,8 +602,9 @@
   .dofflow-track::before{left:37px}
   .dofflow-photo{max-width:460px;margin:4px auto 0}
   .dofflow-photo__img{aspect-ratio:931/985;min-height:0}
-  .dofprog-foot{flex-direction:column;align-items:stretch}
-  .dofprog-foot .dbtn{justify-content:center}
+  .doffmt__head{grid-template-columns:1fr;gap:12px}
+  .doffmt__ind{flex-direction:column;align-items:stretch}
+  .doffmt__ind .dbtn{justify-content:center}
   .dofexpert{grid-template-columns:1fr}
   .dofsrv-start{flex-direction:column;align-items:stretch}
   .dofsrv-start .dbtn{justify-content:center}
@@ -533,13 +626,40 @@
   .dofwhen-panel p{font-size:15.5px}
   .dofsrv-start{padding:22px 20px;border-radius:22px;gap:18px}
   .dofsrv-start__left{flex-direction:column;align-items:flex-start;gap:14px}
-  .dofprog-foot{padding:22px 20px;border-radius:22px;gap:18px}
-  .dofprog-foot__left{flex-direction:column;align-items:flex-start;gap:14px}
-  .dofchain{grid-template-columns:1fr}
-  .dofchain__item:last-child{grid-column:auto}
+  .dofsys{padding:18px;border-radius:22px}
+  .dofsys__grid{
+    grid-template-columns:1fr;
+    grid-template-areas:
+      "center"
+      "task"
+      "pose"
+      "equip"
+      "env";
+    gap:10px;
+  }
+  .dofsys__center{padding:18px;border-radius:18px;gap:12px}
+  .dofsys__center-ico{width:42px;height:42px;border-radius:12px}
+  .dofsys__center-ico svg{width:22px;height:22px}
+  .dofsys__center h3{font-size:20px;margin-bottom:4px}
+  .dofsys__node{padding:15px 16px;border-radius:16px;gap:12px}
+  .dofsys__node-ico{width:36px;height:36px;border-radius:10px}
+  .dofsys__node h3{font-size:16.5px;margin-bottom:4px}
+  .dofsys-key{padding:18px 20px;border-radius:18px;flex-direction:column;align-items:flex-start;gap:12px}
+  .dofsys-key p{font-size:15.5px}
   .dofflow-step{padding:18px 16px;grid-template-columns:38px minmax(0,1fr);gap:12px}
   .dofflow-step__num{width:38px;height:38px;font-size:14px;border-radius:11px}
   .dofflow-step h3{font-size:17px}
+  .doffmt__ind{padding:18px;border-radius:18px;gap:14px}
+  .doffmt__ind-left{flex-direction:column;align-items:flex-start;gap:10px}
+  .dofres-item{padding:14px 0;gap:6px 12px}
+  .dofres-item__ico{width:36px;height:36px;border-radius:10px}
+  .dofres-item__ico svg{width:18px;height:18px}
+  .dofres-item h3{font-size:16.5px}
+  .dofres-item p{font-size:14.5px}
+  .dofexp-photo{border-radius:20px}
+  .dofexp-photo__img{aspect-ratio:4/3}
+  .dofexp-photo__img img{object-position:66% 24%}
+  .dofexp-photo figcaption{padding:12px 16px;font-size:13.5px}
   .dofexpert .dbtn{width:100%;justify-content:center}
   .dofexpert .dfacts li{grid-template-columns:1fr;gap:8px;align-items:start}
   .dofexpert .dfacts__y{justify-self:start;min-width:0;height:30px}
@@ -791,64 +911,85 @@
       </div>
 
       <div class="dflow__list">
-        <article class="dprin" data-flow-item>
+        <article class="dprin is-open" data-flow-item>
           <span class="dprin__n">01</span>
           <span class="dprin__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
           <h3>Аудит и&nbsp;консалтинг</h3>
-          <p>Оцениваем организацию рабочих мест, используемую мебель и&nbsp;оборудование, рабочие позы и&nbsp;движения сотрудников.</p>
-          <p>Выявляем факторы, способствующие утомляемости, боли и&nbsp;физическим перегрузкам, определяем возможности улучшения и&nbsp;разрабатываем практические рекомендации.</p>
+          <button type="button" class="dprin__chev" aria-expanded="true" aria-label="Свернуть или развернуть пункт"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 6.75 4.5 4.5 4.5-4.5"/></svg></button>
+          <div class="dprin__body">
+            <p>Оцениваем организацию рабочих мест, используемую мебель и&nbsp;оборудование, рабочие позы и&nbsp;движения сотрудников.</p>
+            <p>Выявляем факторы, способствующие утомляемости, боли и&nbsp;физическим перегрузкам, определяем возможности улучшения и&nbsp;разрабатываем практические рекомендации.</p>
+          </div>
         </article>
 
         <article class="dprin" data-flow-item>
           <span class="dprin__n">02</span>
           <span class="dprin__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
           <h3>Корпоративное обучение</h3>
-          <p>Обучаем сотрудников понимать, как работа за&nbsp;компьютером влияет на&nbsp;тело и&nbsp;работоспособность, самостоятельно оценивать свое рабочее место и&nbsp;использовать оборудование с&nbsp;меньшей физической нагрузкой.</p>
-          <p>Основой обучения служит авторский онлайн-курс «Система эргономики Доктора Симкина». При необходимости дополняем его очными занятиями и&nbsp;практической работой со&nbsp;специалистами.</p>
-          <a href="kurs-po-ergonomike.html#formats" class="dprin__link">Подробнее об&nbsp;онлайн-курсе
-            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+          <button type="button" class="dprin__chev" aria-expanded="false" aria-label="Свернуть или развернуть пункт"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 6.75 4.5 4.5 4.5-4.5"/></svg></button>
+          <div class="dprin__body">
+            <p>Обучаем сотрудников понимать, как работа за&nbsp;компьютером влияет на&nbsp;тело и&nbsp;работоспособность, самостоятельно оценивать свое рабочее место и&nbsp;использовать оборудование с&nbsp;меньшей физической нагрузкой.</p>
+            <p>Основой обучения служит авторский онлайн-курс «Система эргономики Доктора Симкина». При необходимости дополняем его очными занятиями и&nbsp;практической работой со&nbsp;специалистами.</p>
+            <a href="kurs-po-ergonomike.html#formats" class="dprin__link">Подробнее об&nbsp;онлайн-курсе
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+          </div>
         </article>
 
         <article class="dprin" data-flow-item>
           <span class="dprin__n">03</span>
           <span class="dprin__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span>
           <h3>Настройка рабочих мест</h3>
-          <p>Помогаем адаптировать рабочие места под индивидуальные особенности сотрудников и&nbsp;характер выполняемых задач.</p>
-          <p>После обучения сотрудники самостоятельно применяют полученные знания. Специалисты проверяют результаты, выявляют ошибки и&nbsp;проводят индивидуальную коррекцию.</p>
+          <button type="button" class="dprin__chev" aria-expanded="false" aria-label="Свернуть или развернуть пункт"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 6.75 4.5 4.5 4.5-4.5"/></svg></button>
+          <div class="dprin__body">
+            <p>Помогаем адаптировать рабочие места под индивидуальные особенности сотрудников и&nbsp;характер выполняемых задач.</p>
+            <p>После обучения сотрудники самостоятельно применяют полученные знания. Специалисты проверяют результаты, выявляют ошибки и&nbsp;проводят индивидуальную коррекцию.</p>
+          </div>
         </article>
 
         <article class="dprin" data-flow-item>
           <span class="dprin__n">04</span>
           <span class="dprin__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
           <h3>Подбор мебели и&nbsp;оборудования</h3>
-          <p>Определяем, какое оборудование действительно необходимо, а&nbsp;какие проблемы можно решить благодаря правильному использованию уже имеющейся мебели и&nbsp;техники.</p>
-          <p>Помогаем подбирать кресла, столы, подставки и&nbsp;другие эргономические решения с&nbsp;учетом особенностей сотрудников и&nbsp;рабочих задач.</p>
+          <button type="button" class="dprin__chev" aria-expanded="false" aria-label="Свернуть или развернуть пункт"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 6.75 4.5 4.5 4.5-4.5"/></svg></button>
+          <div class="dprin__body">
+            <p>Определяем, какое оборудование действительно необходимо, а&nbsp;какие проблемы можно решить благодаря правильному использованию уже имеющейся мебели и&nbsp;техники.</p>
+            <p>Помогаем подбирать кресла, столы, подставки и&nbsp;другие эргономические решения с&nbsp;учетом особенностей сотрудников и&nbsp;рабочих задач.</p>
+          </div>
         </article>
 
         <article class="dprin" data-flow-item>
           <span class="dprin__n">05</span>
           <span class="dprin__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span>
           <h3>Сопровождение новых офисов</h3>
-          <p>Участвуем в&nbsp;планировании и&nbsp;организации рабочих мест при создании нового офиса, переезде или обновлении пространства.</p>
-          <p>Помогаем учитывать эргономические требования до&nbsp;закупки мебели и&nbsp;оборудования, чтобы повысить удобство рабочих мест и&nbsp;избежать лишних расходов.</p>
+          <button type="button" class="dprin__chev" aria-expanded="false" aria-label="Свернуть или развернуть пункт"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 6.75 4.5 4.5 4.5-4.5"/></svg></button>
+          <div class="dprin__body">
+            <p>Участвуем в&nbsp;планировании и&nbsp;организации рабочих мест при создании нового офиса, переезде или обновлении пространства.</p>
+            <p>Помогаем учитывать эргономические требования до&nbsp;закупки мебели и&nbsp;оборудования, чтобы повысить удобство рабочих мест и&nbsp;избежать лишних расходов.</p>
+          </div>
         </article>
 
         <article class="dprin" data-flow-item>
           <span class="dprin__n">06</span>
           <span class="dprin__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
           <h3>Комплексная программа</h3>
-          <p>Объединяем аудит, обучение сотрудников, самостоятельную настройку рабочих мест, индивидуальную проверку и&nbsp;коррекцию, а&nbsp;также контроль результата.</p>
-          <p>Последовательная работа помогает превратить полученные знания в&nbsp;устойчивые навыки и&nbsp;повседневные привычки.</p>
-          <a href="#complex" class="dprin__link">Подробнее о&nbsp;программе
-            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+          <button type="button" class="dprin__chev" aria-expanded="false" aria-label="Свернуть или развернуть пункт"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 6.75 4.5 4.5 4.5-4.5"/></svg></button>
+          <div class="dprin__body">
+            <p>Объединяем аудит, обучение сотрудников, самостоятельную настройку рабочих мест, индивидуальную проверку и&nbsp;коррекцию, а&nbsp;также контроль результата.</p>
+            <p>Последовательная работа помогает превратить полученные знания в&nbsp;устойчивые навыки и&nbsp;повседневные привычки.</p>
+            <a href="#complex" class="dprin__link">Подробнее о&nbsp;программе
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+          </div>
         </article>
 
         <article class="dprin" data-flow-item>
           <span class="dprin__n">07</span>
           <span class="dprin__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
           <h3>Контроль результата</h3>
-          <p>Проверяем, насколько сотрудники применяют полученные знания, правильно&nbsp;ли организованы рабочие места и&nbsp;какие проблемы сохраняются.</p>
-          <p>При необходимости проводим дополнительные индивидуальные корректировки и&nbsp;уточняем рекомендации.</p>
+          <button type="button" class="dprin__chev" aria-expanded="false" aria-label="Свернуть или развернуть пункт"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 6.75 4.5 4.5 4.5-4.5"/></svg></button>
+          <div class="dprin__body">
+            <p>Проверяем, насколько сотрудники применяют полученные знания, правильно&nbsp;ли организованы рабочие места и&nbsp;какие проблемы сохраняются.</p>
+            <p>При необходимости проводим дополнительные индивидуальные корректировки и&nbsp;уточняем рекомендации.</p>
+          </div>
         </article>
       </div>
     </div>
@@ -877,164 +1018,103 @@
       <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">Начинаем с&nbsp;человека и&nbsp;его задач, <span class="dh2__soft">а&nbsp;не&nbsp;с&nbsp;мебели</span></h2>
       <div class="dofhead-cols" data-rv style="--d:.12s">
         <p>Даже самое современное оборудование не&nbsp;решит проблему, если оно не&nbsp;соответствует особенностям человека или используется неправильно.</p>
-        <p>Мы&nbsp;рассматриваем рабочее место как единую систему, в&nbsp;которой важны не&nbsp;только характеристики мебели, но&nbsp;и&nbsp;особенности сотрудника, характер работы, рабочие позы и&nbsp;окружающая среда.</p>
+        <p>Мы&nbsp;рассматриваем рабочее место как единую систему, в&nbsp;которой все элементы взаимосвязаны.</p>
       </div>
     </div>
 
-    <!-- Последовательная схема из 5 элементов -->
-    <div class="dofchain" data-rv>
-      <article class="dofchain__item">
-        <div class="dofchain__top">
-          <span class="dofchain__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>
-          </span>
-          <span class="dofchain__n">01</span>
-        </div>
-        <h3>Человек</h3>
-        <p>Индивидуальные особенности, физические возможности, характер возникающего дискомфорта.</p>
-      </article>
+    <!-- Единая схема: человек в центре, вокруг — 4 взаимосвязанных элемента -->
+    <div class="dofsys" data-rv>
+      <div class="dofsys__grid">
+        <svg class="dofsys__lines" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="315" y1="88" x2="430" y2="155" stroke="#1A5FE0" stroke-opacity=".28" stroke-width="2" stroke-dasharray="5 5"/>
+          <line x1="315" y1="272" x2="430" y2="205" stroke="#1A5FE0" stroke-opacity=".28" stroke-width="2" stroke-dasharray="5 5"/>
+          <line x1="685" y1="88" x2="570" y2="155" stroke="#1A5FE0" stroke-opacity=".28" stroke-width="2" stroke-dasharray="5 5"/>
+          <line x1="685" y1="272" x2="570" y2="205" stroke="#1A5FE0" stroke-opacity=".28" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle cx="315" cy="88" r="4" fill="#1A5FE0" fill-opacity=".55"/>
+          <circle cx="315" cy="272" r="4" fill="#1A5FE0" fill-opacity=".55"/>
+          <circle cx="685" cy="88" r="4" fill="#1A5FE0" fill-opacity=".55"/>
+          <circle cx="685" cy="272" r="4" fill="#1A5FE0" fill-opacity=".55"/>
+        </svg>
 
-      <article class="dofchain__item">
-        <div class="dofchain__top">
-          <span class="dofchain__ico" aria-hidden="true">
+        <article class="dofsys__center">
+          <span class="dofsys__center-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>
+          </span>
+          <div>
+            <span class="dofsys__center-tag">В центре системы</span>
+            <h3>Человек</h3>
+            <p>Индивидуальные особенности, физические возможности и&nbsp;характер дискомфорта.</p>
+          </div>
+        </article>
+
+        <article class="dofsys__node dofsys__node--task">
+          <span class="dofsys__node-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
           </span>
-          <span class="dofchain__n">02</span>
-        </div>
-        <h3>Рабочая задача</h3>
-        <p>Выполняемые действия, используемые устройства, продолжительность и&nbsp;особенности работы.</p>
-      </article>
+          <div>
+            <h3>Рабочая задача</h3>
+            <p>Характер, продолжительность и&nbsp;особенности выполняемой работы.</p>
+          </div>
+        </article>
 
-      <article class="dofchain__item">
-        <div class="dofchain__top">
-          <span class="dofchain__ico" aria-hidden="true">
+        <article class="dofsys__node dofsys__node--pose">
+          <span class="dofsys__node-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><path d="m9 20 3-6 3 6M6 12l6-2 6 2M12 7.5v6.5"/></svg>
           </span>
-          <span class="dofchain__n">03</span>
-        </div>
-        <h3>Рабочая поза</h3>
-        <p>Положение тела, характер движений, распределение физических нагрузок и&nbsp;факторы утомляемости.</p>
-      </article>
+          <div>
+            <h3>Рабочая поза</h3>
+            <p>Положение тела, движения и&nbsp;распределение физических нагрузок.</p>
+          </div>
+        </article>
 
-      <article class="dofchain__item">
-        <div class="dofchain__top">
-          <span class="dofchain__ico" aria-hidden="true">
+        <article class="dofsys__node dofsys__node--equip">
+          <span class="dofsys__node-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
           </span>
-          <span class="dofchain__n">04</span>
-        </div>
-        <h3>Оборудование</h3>
-        <p>Соответствие мебели, компьютерной техники и&nbsp;дополнительных устройств человеку и&nbsp;его задачам.</p>
-      </article>
+          <div>
+            <h3>Оборудование</h3>
+            <p>Мебель, компьютерная техника и&nbsp;дополнительные устройства.</p>
+          </div>
+        </article>
 
-      <article class="dofchain__item">
-        <div class="dofchain__top">
-          <span class="dofchain__ico" aria-hidden="true">
+        <article class="dofsys__node dofsys__node--env">
+          <span class="dofsys__node-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
           </span>
-          <span class="dofchain__n">05</span>
-        </div>
-        <h3>Рабочая среда</h3>
-        <p>Освещение, микроклимат и&nbsp;другие условия, влияющие на&nbsp;комфорт и&nbsp;работоспособность.</p>
-      </article>
+          <div>
+            <h3>Рабочая среда</h3>
+            <p>Освещение, микроклимат и&nbsp;другие условия работы.</p>
+          </div>
+        </article>
+      </div>
     </div>
 
-    <div class="dofnote-bar" data-rv>
-      <span class="dofnote-bar__ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+    <div class="dofsys-key" data-rv style="--d:.08s">
+      <span class="dofsys-key__ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
       </span>
-      <p>Наша задача&nbsp;– не&nbsp;просто оценить параметры рабочего места, а&nbsp;выявить факторы, вызывающие избыточную нагрузку, утомляемость и&nbsp;боль, и&nbsp;найти практические способы их&nbsp;устранения.</p>
+      <div>
+        <span class="dofsys-key__label">Ключевой принцип методики</span>
+        <p>Наша задача&nbsp;— выявить причины избыточной нагрузки, утомляемости и&nbsp;боли и&nbsp;найти практические способы их&nbsp;устранения.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ БЛОК 5. КОМПЛЕКСНАЯ ПРОГРАММА ОФИСНОЙ ЭРГОНОМИКИ ============ -->
+<!-- ============ БЛОК 5. КОМПЛЕКСНАЯ ПРОГРАММА ОФИСНОЙ ЭРГОНОМИКИ (ОБЪЕДИНЁННЫЙ БЛОК) ============ -->
 <section class="dsec" id="complex">
   <div class="dwrap">
-    <div class="dhead">
-      <span class="deyebrow" data-rv>Комплексная программа офисной эргономики</span>
-      <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">От&nbsp;знаний&nbsp;– <span class="dh2__soft">к&nbsp;устойчивым изменениям</span></h2>
-      <div class="dofhead-cols" data-rv style="--d:.12s">
-        <p>Комплексный подход позволяет последовательно выявить проблемы, обучить сотрудников, помочь им&nbsp;самостоятельно изменить организацию рабочих мест и&nbsp;проверить практический результат.</p>
-        <p>В&nbsp;отличие от&nbsp;разового занятия, такая программа направлена на&nbsp;формирование навыков, которые сотрудники смогут использовать и&nbsp;поддерживать в&nbsp;дальнейшем.</p>
+    <div class="dhead dhead--split">
+      <div>
+        <span class="deyebrow" data-rv>Комплексная программа офисной эргономики</span>
+        <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">От&nbsp;знаний&nbsp;— <span class="dh2__soft">к&nbsp;устойчивым изменениям</span></h2>
+      </div>
+      <div class="dhead__note" data-rv style="--d:.12s">
+        <p>Мы&nbsp;не&nbsp;ограничиваемся аудитом или разовым обучением. Наша задача&nbsp;— помочь сотрудникам самостоятельно организовывать свои рабочие места, применять полученные знания на&nbsp;практике и&nbsp;закреплять новые привычки.</p>
       </div>
     </div>
 
-    <div class="dofprog-grid" data-rv>
-      <article class="dofprog-card">
-        <div class="dofprog-card__top">
-          <span class="dofprog-card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          </span>
-          <span class="dofprog-card__n">01</span>
-        </div>
-        <h3>Состав программы</h3>
-        <p>Аудит, корпоративное обучение, самостоятельная настройка рабочих мест, индивидуальная проверка и&nbsp;коррекция, контроль результата.</p>
-        <div class="dofprog-vis" aria-hidden="true">
-          <span class="dofprog-pill"><i></i>Аудит</span><span class="dofprog-arr">→</span>
-          <span class="dofprog-pill"><i></i>Обучение</span><span class="dofprog-arr">→</span>
-          <span class="dofprog-pill"><i></i>Настройка</span><span class="dofprog-arr">→</span>
-          <span class="dofprog-pill"><i></i>Проверка</span><span class="dofprog-arr">→</span>
-          <span class="dofprog-pill"><i></i>Контроль</span>
-        </div>
-      </article>
-
-      <article class="dofprog-card">
-        <div class="dofprog-card__top">
-          <span class="dofprog-card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-          </span>
-          <span class="dofprog-card__n">02</span>
-        </div>
-        <h3>Форматы проведения</h3>
-        <p>Онлайн-обучение, очная работа специалистов непосредственно в&nbsp;офисе, дистанционные консультации и&nbsp;проверка домашних рабочих мест.</p>
-        <div class="dofprog-vis" aria-hidden="true">
-          <span class="dofprog-pill"><i></i>Онлайн-курс</span>
-          <span class="dofprog-pill"><i></i>Очно в офисе</span>
-          <span class="dofprog-pill"><i></i>Дистанционно</span>
-        </div>
-      </article>
-
-      <article class="dofprog-card">
-        <div class="dofprog-card__top">
-          <span class="dofprog-card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
-          </span>
-          <span class="dofprog-card__n">03</span>
-        </div>
-        <h3>Адаптация под компанию</h3>
-        <p>Учитываем численность сотрудников, характер рабочих задач, количество офисов и&nbsp;формат работы&nbsp;– офисный, удаленный или гибридный.</p>
-        <div class="dofprog-vis" aria-hidden="true">
-          <span class="dofprog-pill"><i></i>Офис</span>
-          <span class="dofprog-pill"><i></i>Удаленка</span>
-          <span class="dofprog-pill"><i></i>Гибрид</span>
-        </div>
-      </article>
-    </div>
-
-    <div class="dofprog-foot" data-rv>
-      <div class="dofprog-foot__left">
-        <span class="dofprog-foot__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 21V9l6-4v16M14 21V11l6-3v13"/></svg>
-        </span>
-        <div>
-          <p>Содержание и&nbsp;объем программы определяются с&nbsp;учетом особенностей организации.</p>
-          <p>Для компаний, где есть как офисные, так и&nbsp;производственные рабочие места, возможно объединение обоих направлений эргономики.</p>
-        </div>
-      </div>
-      <a href="promyshlennaya-ergonomika.html" class="dbtn dbtn--light">Промышленная эргономика
-        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ БЛОК 6. КАК ПРОХОДИТ РАБОТА ============ -->
-<section class="dsec dsec--tint" id="flow">
-  <div class="dwrap">
-    <div class="dhead">
-      <span class="deyebrow" data-rv>Как проходит работа</span>
-      <h2 class="dh2" data-rv style="--d:.06s">Шесть последовательных этапов <span class="dh2__soft">комплексной программы</span></h2>
-    </div>
+    <h3 class="dofsubhead" data-rv>Шесть этапов комплексной программы</h3>
 
     <!-- Фаза 1: этапы 01 → 02 → 03 в горизонтальный ряд -->
     <div class="dofflow-top" data-rv>
@@ -1098,92 +1178,88 @@
       </figure>
     </div>
 
-    <p class="dofflow-foot" data-rv>Состав и&nbsp;последовательность работ адаптируются к&nbsp;задачам компании. Каждый формат сотрудничества также доступен отдельно.</p>
-  </div>
-</section>
-
-<!-- ============ БЛОК 7. ЧТО ПОЛУЧАЕТ КОМПАНИЯ ============ -->
-<section class="dsec" id="results">
-  <div class="dwrap">
-    <div class="dhead">
-      <span class="deyebrow" data-rv>Что получает компания</span>
-      <h2 class="dh2" data-rv style="--d:.06s">Главное&nbsp;– реальные изменения <span class="dh2__soft">в&nbsp;повседневной работе сотрудников</span></h2>
-      <div class="dofres-intro" data-rv style="--d:.12s">
-        <div class="dofres-intro__lead">
-          <p>Ценность эргономической программы определяется не&nbsp;самим фактом ее&nbsp;проведения и&nbsp;даже не&nbsp;количеством занятий, консультаций или проверенных рабочих мест.</p>
-          <p>Главное&nbsp;– чтобы сотрудники действительно хотели заботиться о&nbsp;своем здоровье и&nbsp;работоспособности, понимали, как правильно организовать свое рабочее место, и&nbsp;умели применять полученные знания на&nbsp;практике.</p>
-        </div>
-        <div class="dofres-callout">
-          <p>Именно поэтому наша программа объединяет обучение, самостоятельную настройку рабочих мест, профессиональную проверку и&nbsp;контроль результата.</p>
-          <div class="dofres-callout__chain" aria-hidden="true">
-            <span class="dofprog-pill"><i></i>Обучение</span><span class="dofprog-arr">→</span>
-            <span class="dofprog-pill"><i></i>Настройка</span><span class="dofprog-arr">→</span>
-            <span class="dofprog-pill"><i></i>Проверка</span><span class="dofprog-arr">→</span>
-            <span class="dofprog-pill"><i></i>Контроль</span>
+    <!-- Компактный раздел «Форматы проведения» -->
+    <div class="doffmt" data-rv>
+      <div class="doffmt__head">
+        <h3 class="doffmt__title">Форматы проведения</h3>
+        <div class="doffmt__copy">
+          <p>Корпоративный онлайн-курс, очная работа специалистов в&nbsp;офисе, дистанционные консультации и&nbsp;проверка домашних рабочих мест.</p>
+          <p>Содержание и&nbsp;объём программы адаптируются к&nbsp;численности сотрудников, характеру их&nbsp;задач и&nbsp;формату работы компании. Все направления также доступны в&nbsp;виде отдельных услуг.</p>
+          <div class="doffmt__tags">
+            <span>офис</span><i></i><span>удалённая работа</span><i></i><span>гибридный формат</span>
           </div>
         </div>
       </div>
+
+      <div class="doffmt__ind">
+        <div class="doffmt__ind-left">
+          <span class="doffmt__ind-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 21V9l6-4v16M14 21V11l6-3v13"/></svg>
+          </span>
+          <p>Для компаний с&nbsp;офисными и&nbsp;производственными рабочими местами возможно объединение обоих направлений эргономики.</p>
+        </div>
+        <a href="promyshlennaya-ergonomika.html" class="dbtn dbtn--light">Промышленная эргономика
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ БЛОК 6. ЧТО ПОЛУЧАЕТ КОМПАНИЯ ============ -->
+<section class="dsec dsec--tint" id="results">
+  <div class="dwrap">
+    <div class="dhead">
+      <span class="deyebrow" data-rv>Что получает компания</span>
+      <h2 class="dh2" data-rv style="--d:.06s">Главное&nbsp;— реальные изменения <span class="dh2__soft">в&nbsp;повседневной работе сотрудников</span></h2>
+      <p class="dofres-lead" data-rv style="--d:.12s">Эффективность эргономической программы определяется не&nbsp;количеством проведённых занятий, а&nbsp;тем, насколько сотрудники мотивированы заботиться о&nbsp;своём здоровье, умеют самостоятельно организовывать рабочие места и&nbsp;применяют эти навыки каждый день.</p>
     </div>
 
-    <!-- 3 главных результата: витрина -->
-    <div class="dofres-main" data-rv>
-      <article class="dofres-card">
-        <div class="dofres-card__top">
-          <div class="dofres-card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-          </div>
-          <span class="dofres-card__n">01</span>
+    <div class="dofres-list" data-rv style="--d:.14s">
+      <article class="dofres-item">
+        <div class="dofres-item__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
         </div>
         <h3>Мотивированные и&nbsp;подготовленные сотрудники</h3>
-        <p>Сотрудники получают не&nbsp;только знания, но&nbsp;и&nbsp;понимание личной пользы эргономики, практические навыки и&nbsp;мотивацию регулярно их&nbsp;применять.</p>
+        <p>Понимание личной пользы эргономики и&nbsp;навыки самостоятельной организации рабочего места.</p>
       </article>
 
-      <article class="dofres-card" style="--d:.06s">
-        <div class="dofres-card__top">
-          <div class="dofres-card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-          </div>
-          <span class="dofres-card__n">02</span>
+      <article class="dofres-item">
+        <div class="dofres-item__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
         </div>
         <h3>Более эффективное использование оборудования</h3>
-        <p>Сотрудники лучше используют возможности уже имеющейся мебели и&nbsp;техники, а&nbsp;компания получает больше пользы от&nbsp;вложенных в&nbsp;оборудование средств.</p>
+        <p>Больше пользы от&nbsp;уже приобретённой мебели и&nbsp;техники.</p>
       </article>
 
-      <article class="dofres-card" style="--d:.12s">
-        <div class="dofres-card__top">
-          <div class="dofres-card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          </div>
-          <span class="dofres-card__n">03</span>
+      <article class="dofres-item">
+        <div class="dofres-item__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </div>
-        <h3>Повышение удовлетворенности рабочими местами</h3>
-        <p>Правильно настроенное оборудование лучше соответствует индивидуальным потребностям сотрудников, способствует повышению комфорта и&nbsp;удовлетворенности условиями работы.</p>
+        <h3>Повышение удовлетворённости сотрудников</h3>
+        <p>Рабочие места, адаптированные к&nbsp;индивидуальным особенностям и&nbsp;задачам человека.</p>
       </article>
-    </div>
 
-    <!-- 2 дополнительных результата: лёгкие горизонтальные строки без тяжёлых коробок -->
-    <div class="dofres-extra" data-rv style="--d:.16s">
-      <article class="dofres-row">
-        <div class="dofres-row__ico" aria-hidden="true">
+      <article class="dofres-item">
+        <div class="dofres-item__ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
         </div>
-        <h3>Снижение факторов физической перегрузки</h3>
-        <p>Выявляются и&nbsp;по&nbsp;возможности устраняются причины избыточного мышечного напряжения, утомляемости, боли и&nbsp;физического дискомфорта.</p>
+        <h3>Снижение физической перегрузки</h3>
+        <p>Выявление и&nbsp;устранение факторов, способствующих утомляемости, боли и&nbsp;дискомфорту.</p>
       </article>
 
-      <article class="dofres-row">
-        <div class="dofres-row__ico" aria-hidden="true">
+      <article class="dofres-item">
+        <div class="dofres-item__ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
         </div>
         <h3>Устойчивость результата</h3>
-        <p>Сотрудники приобретают навыки самостоятельной организации рабочего места, а&nbsp;последующая проверка и&nbsp;контроль помогают закреплять изменения.</p>
+        <p>Закрепление полезных рабочих привычек благодаря практической настройке и&nbsp;последующему контролю.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ БЛОК 8. ОПЫТ РАБОТЫ И ОТЗЫВЫ + ЭКСПЕРТ ============ -->
-<section class="dsec dsec--tint" id="experience">
+<!-- ============ БЛОК 7. ОПЫТ РАБОТЫ И ОТЗЫВЫ + ЭКСПЕРТ ============ -->
+<section class="dsec" id="experience">
   <div class="dwrap">
     <div class="dhead">
       <span class="deyebrow" data-rv>Опыт работы и отзывы</span>
@@ -1194,11 +1270,11 @@
       </div>
     </div>
 
-    <figure class="dcases__ph" data-rv>
-      <picture>
-        <source srcset="assets/photo/co-training.webp?v=2" type="image/webp">
-        <img src="assets/photo/co-training.jpg?v=2" alt="Корпоративное обучение эргономике в зале РОСНАНО" width="1672" height="659" loading="lazy" decoding="async">
-      </picture>
+    <figure class="dofexp-photo" data-rv>
+      <div class="dofexp-photo__img">
+        <img src="assets/photo/office-rosnano.jpg" alt="Дмитрий Симкин. Корпоративный семинар по офисной эргономике в РОСНАНО" width="1280" height="960" loading="lazy" decoding="async">
+      </div>
+      <figcaption>Дмитрий Симкин. Корпоративный семинар по&nbsp;офисной эргономике в&nbsp;РОСНАНО</figcaption>
     </figure>
 
     <div class="dofcases">
@@ -1259,33 +1335,17 @@
   </div>
 </section>
 
-<!-- ============ БЛОК 9. ЗАКЛЮЧИТЕЛЬНЫЙ БЛОК ============ -->
+<!-- ============ БЛОК 8. ЗАКЛЮЧИТЕЛЬНЫЙ БЛОК ============ -->
 <section class="dsec dsec--cta" id="request">
   <div class="dwrap">
     <div class="dband dofband" data-rv>
       <h2 class="dh2 dband__h2">Сделайте офисную работу <span class="dband__soft">менее утомительной и&nbsp;более эффективной</span></h2>
       <div class="dofband__cols">
         <div class="dofband__left">
-          <ul class="dofband__points">
-            <li>
-              <span class="dofband__ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-              </span>
-              <p>Хорошо организованное рабочее место помогает сотруднику чувствовать себя комфортнее, меньше уставать и&nbsp;сохранять работоспособность в&nbsp;течение дня.</p>
-            </li>
-            <li>
-              <span class="dofband__ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 9.5 1.5 1.5 3-3M8 15h8"/></svg>
-              </span>
-              <p>Начнем с&nbsp;аудита, чтобы выявить основные проблемы и&nbsp;резервы улучшения. Затем обучим сотрудников самостоятельно организовывать рабочие места, проверим результаты и&nbsp;поможем закрепить изменения.</p>
-            </li>
-            <li>
-              <span class="dofband__ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-              </span>
-              <p>Комплексный подход позволяет не&nbsp;просто устранить отдельные недостатки, а&nbsp;создать условия для устойчивого улучшения рабочих мест и&nbsp;повседневных привычек сотрудников.</p>
-            </li>
-          </ul>
+          <div class="dofband__copy">
+            <p>Поможем выявить резервы улучшения рабочих мест, снизить физическую нагрузку на&nbsp;сотрудников и&nbsp;эффективнее использовать уже имеющееся оборудование.</p>
+            <p>Подберём формат сотрудничества с&nbsp;учётом задач, особенностей и&nbsp;масштаба вашей компании&nbsp;— от&nbsp;отдельных консультаций до&nbsp;комплексной программы.</p>
+          </div>
           <div class="ddirect">
             <span class="ddirect__t">Или напишите сразу</span>
             <div class="ddirect__links">
@@ -1488,6 +1548,26 @@
       if(!el) return;
       var top = el.getBoundingClientRect().top + window.pageYOffset - window.innerHeight * 0.26;
       window.scrollTo({top: top, behavior: reduce ? 'auto' : 'smooth'});
+    });
+  });
+
+  /* Мобильный аккордеон для 7 направлений (≤ 860px): первый пункт открыт по умолчанию */
+  var mqMob = window.matchMedia('(max-width: 860px)');
+  items.forEach(function(el){
+    var chev = el.querySelector('.dprin__chev');
+    el.addEventListener('click', function(e){
+      if(!mqMob.matches) return;
+      if(e.target.closest('.dprin__body')) return;
+      var willOpen = !el.classList.contains('is-open');
+      items.forEach(function(other){
+        other.classList.remove('is-open');
+        var b = other.querySelector('.dprin__chev');
+        if(b) b.setAttribute('aria-expanded', 'false');
+      });
+      if(willOpen){
+        el.classList.add('is-open');
+        if(chev) chev.setAttribute('aria-expanded', 'true');
+      }
     });
   });
 })();
