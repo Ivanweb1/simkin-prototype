@@ -218,21 +218,21 @@
     transition:transform .24s var(--ease),background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);
   }
   #services .dprin__chev svg{width:16px;height:16px;transition:transform .24s var(--ease)}
-  #services .dprin.is-open .dprin__chev{
+  #services .dflow--bare .dprin.is-open .dprin__chev{
     background:var(--brand);border-color:var(--brand);color:#fff;
   }
-  #services .dprin.is-open .dprin__chev svg{transform:rotate(180deg)}
-  #services .dprin__body{
+  #services .dflow--bare .dprin.is-open .dprin__chev svg{transform:rotate(180deg)}
+  #services .dflow--bare .dprin__body{
     display:none;grid-column:1 / -1;grid-row:2;
     padding:12px 0 4px 46px;cursor:auto;
   }
-  #services .dprin.is-open .dprin__body{display:block;animation:dkFade .24s var(--ease)}
-  #services .dprin__body p{margin-top:0;font-size:15px;line-height:1.58}
-  #services .dprin__body p + p{margin-top:8px}
-  #services .dprin__link{margin-top:12px;font-size:14.5px}
+  #services .dflow--bare .dprin.is-open .dprin__body{display:block;animation:dkFade .24s var(--ease)}
+  #services .dflow--bare .dprin__body p{margin-top:0;font-size:15px;line-height:1.58}
+  #services .dflow--bare .dprin__body p + p{margin-top:8px}
+  #services .dflow--bare .dprin__link{margin-top:12px;font-size:14.5px}
 }
 @media (max-width:480px){
-  #services .dprin__body{padding-left:0}
+  #services .dflow--bare .dprin__body{padding-left:0}
 }
 
 .dofsrv-start{
@@ -448,13 +448,18 @@
 .doffmt__copy p{margin:0;font-size:15.5px;line-height:1.6;color:var(--navy-2)}
 .doffmt__copy p + p{margin-top:8px}
 .doffmt__tags{
-  display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
-  margin-top:14px;padding:8px 14px;border-radius:12px;
-  background:var(--tint);border:1px solid var(--d-line);
-  font-size:14px;font-weight:600;color:var(--navy);
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  margin-top:16px;
 }
-.doffmt__tags i{
-  width:4px;height:4px;border-radius:50%;background:var(--brand);display:inline-block;
+.doffmt__tags span{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 14px;border-radius:100px;
+  background:var(--tint);border:1px solid var(--d-line);
+  font-size:13.5px;font-weight:600;color:var(--navy);line-height:1.2;
+  white-space:nowrap;
+}
+.doffmt__tags span::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:var(--brand);flex:0 0 auto;
 }
 .doffmt__ind{
   margin-top:22px;padding:18px 24px;border-radius:20px;
@@ -1191,7 +1196,9 @@
           <p>Корпоративный онлайн-курс, очная работа специалистов в&nbsp;офисе, дистанционные консультации и&nbsp;проверка домашних рабочих мест.</p>
           <p>Содержание и&nbsp;объём программы адаптируются к&nbsp;численности сотрудников, характеру их&nbsp;задач и&nbsp;формату работы компании. Все направления также доступны в&nbsp;виде отдельных услуг.</p>
           <div class="doffmt__tags">
-            <span>офис</span><i></i><span>удалённая работа</span><i></i><span>гибридный формат</span>
+            <span>офис</span>
+            <span>удалённая работа</span>
+            <span>гибридный формат</span>
           </div>
         </div>
       </div>
@@ -1558,6 +1565,18 @@
 
   /* Мобильный аккордеон для 7 направлений (≤ 860px): первый пункт открыт по умолчанию */
   var mqMob = window.matchMedia('(max-width: 860px)');
+  function ensureDefaultOpen(){
+    if(!mqMob.matches) return;
+    var hasOpen = items.some(function(el){ return el.classList.contains('is-open'); });
+    if(!hasOpen && items[0]){
+      items[0].classList.add('is-open');
+      var b0 = items[0].querySelector('.dprin__chev');
+      if(b0) b0.setAttribute('aria-expanded', 'true');
+    }
+  }
+  ensureDefaultOpen();
+  if(mqMob.addEventListener) mqMob.addEventListener('change', ensureDefaultOpen);
+
   items.forEach(function(el){
     var chev = el.querySelector('.dprin__chev');
     el.addEventListener('click', function(e){
