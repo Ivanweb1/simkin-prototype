@@ -358,7 +358,8 @@
 .dpbsteps__note p{margin:0;font-size:15.5px;line-height:1.56;color:var(--navy);font-weight:500;max-width:52em}
 
 /* ========= БЛОК 6. ОПЫТ РАБОТЫ С КОМПАНИЯМИ (КЕЙС РОСНАНО) ========= */
-#case-rosnano .dh2__soft{display:block}
+#case-rosnano .dhead,#case-rosnano .dh2{max-width:none}
+#case-rosnano .dh2__soft{display:inline}
 .dpbcase{
   margin-top:clamp(28px,3vw,42px);
   background:#fff;border:1px solid var(--d-line);border-radius:30px;overflow:hidden;
@@ -450,16 +451,23 @@
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
   gap:clamp(28px,4vw,56px);align-items:stretch;margin-top:clamp(24px,2.8vw,36px);
 }
-.dofband__left{display:flex;flex-direction:column}
-.dofband__copy{display:flex;flex-direction:column;gap:14px}
-.dofband__copy p{margin:0;font-size:16.5px;line-height:1.62;color:var(--navy-2)}
-.dofband__copy p:first-child{color:var(--navy);font-weight:500}
-.dpbband__sign{
-  margin-top:16px;font-size:15.5px;font-weight:600;color:var(--navy);
-  display:flex;align-items:center;gap:10px;
+.dofband__left{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.dofband__lead{margin:0;font-size:17px;line-height:1.58;font-weight:500;color:var(--navy)}
+.dpbband__author{
+  background:rgba(255,255,255,.92);border:1px solid var(--d-line);border-radius:22px;
+  padding:20px 22px;display:flex;flex-direction:column;gap:14px;
+  box-shadow:0 8px 24px rgba(35,43,62,.04);
 }
-.dpbband__sign::before{content:"";width:22px;height:2px;background:var(--brand);border-radius:2px}
-.dofband__left .ddirect{margin-top:auto;padding-top:20px;border-top:1px solid rgba(35,43,62,.1)}
+.dpbband__author p{margin:0;font-size:15.5px;line-height:1.6;color:var(--navy-2)}
+.dpbband__by{
+  display:flex;align-items:center;gap:12px;
+  padding-top:12px;border-top:1px solid var(--d-line);
+}
+.dpbband__by .dvoice__ava{width:46px;height:46px}
+.dpbband__by .dvoice__ava img{width:205px;left:-103px;top:-1px}
+.dpbband__by b{display:block;font-size:15.5px;font-weight:600;color:var(--navy)}
+.dpbband__by small{display:block;font-size:13px;color:var(--navy-3);margin-top:1px}
+.dofband__left .ddirect{margin-top:0;padding-top:18px;border-top:1px solid rgba(35,43,62,.1)}
 .dofband .dform{height:100%;display:flex;flex-direction:column}
 .dofband .dform__row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
 .dofband .dform__row .dfield{margin:0}
@@ -934,11 +942,18 @@
       <h2 class="dh2 dband__h2">Получайте больше пользы <span class="dband__soft">от&nbsp;инвестиций в&nbsp;рабочие места</span></h2>
       <div class="dofband__cols">
         <div class="dofband__left">
-          <div class="dofband__copy">
-            <p>Подбор мебели и&nbsp;оборудования может проводиться как самостоятельная услуга или в&nbsp;рамках комплексной программы офисной эргономики.</p>
+          <p class="dofband__lead">Подбор мебели и&nbsp;оборудования может проводиться как самостоятельная услуга или в&nbsp;рамках комплексной программы офисной эргономики.</p>
+
+          <div class="dpbband__author">
             <p>Я&nbsp;лично участвую в&nbsp;подборе и&nbsp;формировании рекомендаций для компаний, учитывая особенности рабочих мест, задачи сотрудников и&nbsp;пожелания заказчика.</p>
+            <div class="dpbband__by">
+              <span class="dvoice__ava"><img src="assets/hero.jpg" alt="Дмитрий Симкин" width="250" height="141" loading="lazy" decoding="async"></span>
+              <div>
+                <b>Дмитрий Симкин</b>
+                <small>Автор системы эргономики</small>
+              </div>
+            </div>
           </div>
-          <p class="dpbband__sign">Дмитрий Симкин</p>
 
           <div class="ddirect">
             <span class="ddirect__t">Прямой контакт</span>
