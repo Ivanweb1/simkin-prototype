@@ -402,11 +402,14 @@
   font-size:15px !important;line-height:1.58 !important;color:var(--navy) !important;font-weight:500;
 }
 .dpbcase__meta{
-  padding-top:18px;border-top:1px solid var(--d-line);
+  padding-top:4px;
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
 }
-.dpbcase__sign strong{display:block;font-size:16px;font-weight:600;color:var(--navy)}
-.dpbcase__sign span{display:block;font-size:13.5px;color:var(--navy-3);margin-top:2px}
+.dpbcase__sign{display:flex;align-items:center;gap:12px}
+.dpbcase__sign .dvoice__ava{width:46px;height:46px}
+.dpbcase__sign .dvoice__ava img{width:205px;left:-103px;top:-1px}
+.dpbcase__sign strong{display:block;font-size:15.5px;font-weight:600;color:var(--navy)}
+.dpbcase__sign span{display:block;font-size:13px;color:var(--navy-3);margin-top:2px}
 .dpbcase__review{
   display:inline-flex;align-items:center;gap:12px;
   padding:8px 16px 8px 8px;border-radius:16px;
@@ -919,8 +922,11 @@
 
         <div class="dpbcase__meta">
           <div class="dpbcase__sign">
-            <strong>Дмитрий Симкин</strong>
-            <span>Автор системы эргономики</span>
+            <span class="dvoice__ava"><img src="assets/hero.jpg" alt="Дмитрий Симкин" width="250" height="141" loading="lazy" decoding="async"></span>
+            <div>
+              <strong>Дмитрий Симкин</strong>
+              <span>Автор системы эргономики</span>
+            </div>
           </div>
           <button type="button" class="dpbcase__review" data-open="review-rosnano-modal">
             <img class="dpbcase__review-thumb" src="assets/reviews/rosnano-sm.jpg" alt="" width="72" height="96" loading="lazy" decoding="async">
