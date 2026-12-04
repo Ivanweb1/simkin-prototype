@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Подбор мебели и оборудования для компаний — Офисная эргономика — Доктор Симкин</title>
+<!-- Рабочий URL: /ofisnaya-ergonomika/podbor-mebeli-i-oborudovaniya/ -->
+<script>document.documentElement.className+=" js"</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../styles.css?v=30">
+<link rel="stylesheet" href="design.css?v=338">
+<style>
+/* ========= ЕДИНАЯ ТИПОГРАФИКА И ШАПКИ СЕКЦИЙ ========= */
+.dco .dh2{font-size:clamp(30px,3.2vw,48px);line-height:1.1;letter-spacing:-.03em}
+.dco .dh2--inline .dh2__soft{display:inline}
+.dco .dh2--inline{text-wrap:wrap}
+
+/* ========= БЛОК 1. ПЕРВЫЙ ЭКРАН ========= */
+.dpbhero{padding:14px 16px clamp(24px,2.8vw,38px)}
+.dpbhero .dwrap{max-width:none;padding:0}
+.dpbhero__card{
+  position:relative;overflow:hidden;border-radius:36px;background:var(--tint);
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  grid-template-rows:auto auto 1fr;
+  grid-template-areas:
+    "top   media"
+    "copy  media"
+    "cta   media";
+  align-items:start;
+}
+.dpbhero__top{
+  grid-area:top;
+  padding:clamp(32px,3.4vw,52px) clamp(28px,3.6vw,56px) 0;
+}
+.dpbhero__top .dback{margin-bottom:14px}
+.dpbhero h1{
+  margin-top:8px;font-size:clamp(32px,3.5vw,52px);font-weight:600;
+  line-height:1.08;letter-spacing:-.03em;color:var(--navy);max-width:14em;
+}
+.dpbhero h1 em{font-style:normal;color:var(--accent)}
+.dpbhero__thesis{
+  margin-top:14px;font-size:clamp(18px,1.45vw,22px);font-weight:600;
+  line-height:1.32;letter-spacing:-.02em;color:var(--navy);max-width:30em;text-wrap:balance;
+}
+.dpbhero__copy{
+  grid-area:copy;
+  padding:20px clamp(28px,3.6vw,56px) 0;
+  display:flex;flex-direction:column;gap:14px;max-width:44em;
+}
+.dpbhero__copy p{
+  margin:0;font-size:15.5px;line-height:1.6;color:var(--navy-2);
+}
+.dpbhero__note{
+  padding:14px 18px;border-radius:16px;
+  background:rgba(255,255,255,.86);border:1px solid var(--d-line);
+  border-left:3px solid var(--brand);
+  font-size:15px;line-height:1.56;color:var(--navy);font-weight:500;
+}
+.dpbhero__cta{
+  grid-area:cta;
+  padding:24px clamp(28px,3.6vw,56px) clamp(32px,3.4vw,50px);
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+}
+.dpbhero__cta .dbtn--brand{height:54px;font-size:16px}
+.dpbhero__media{
+  grid-area:media;
+  position:relative;align-self:stretch;min-height:520px;background:#e4eaf4;
+}
+.dpbhero__media img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:52% 50%;
+}
+
+/* ========= БЛОК 2. КОГДА НЕОБХОДИМ ПРОФЕССИОНАЛЬНЫЙ ПОДБОР ========= */
+.dpbwhen{
+  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:clamp(28px,4vw,64px);align-items:start;
+}
+.dpbwhen__intro{position:sticky;top:96px}
+.dpbwhen__intro .dh2{margin-top:12px}
+.dpbwhen__lead{
+  margin-top:20px;display:flex;flex-direction:column;gap:14px;
+}
+.dpbwhen__lead p{
+  margin:0;font-size:16px;line-height:1.62;color:var(--navy-2);max-width:34em;
+}
+.dpbwhen__lead p:first-child{color:var(--navy);font-weight:500}
+
+.dpbwhen__panel{
+  background:#fff;border:1px solid var(--d-line);border-radius:30px;
+  padding:clamp(26px,3.2vw,40px);
+  box-shadow:0 12px 34px rgba(35,43,62,.04);
+}
+.dpbwhen__label{
+  display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--brand);margin-bottom:16px;
+}
+.dpbwhen__list{
+  list-style:none;margin:0;padding:0;border-top:1px solid var(--d-line);
+}
+.dpbwhen__list li{
+  display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;
+  padding:16px 0;border-bottom:1px solid var(--d-line);
+  font-size:16px;line-height:1.55;color:var(--navy);
+}
+.dpbwhen__n{
+  font-size:13px;font-weight:700;color:var(--brand);
+  font-variant-numeric:tabular-nums;padding-top:3px;
+}
+.dpbwhen__sum{
+  margin-top:22px;padding:18px 20px;border-radius:18px;
+  background:var(--tint);border:1px solid rgba(26,95,224,.14);
+  display:flex;align-items:flex-start;gap:14px;
+}
+.dpbwhen__sum-ico{
+  width:36px;height:36px;border-radius:10px;background:#fff;color:var(--brand);
+  border:1px solid rgba(26,95,224,.14);display:grid;place-items:center;flex:0 0 auto;
+  margin-top:2px;
+}
+.dpbwhen__sum-ico svg{width:18px;height:18px}
+.dpbwhen__sum p{
+  margin:0;font-size:15.5px;line-height:1.55;color:var(--navy);font-weight:500;
+}
+
+/* ========= БЛОК 3. ЧТО МЫ ПОМОГАЕМ ПОДОБРАТЬ (СИСТЕМА РАБОЧЕГО МЕСТА) ========= */
+.dpbsys{
+  margin-top:clamp(28px,3vw,42px);
+  display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);
+  gap:clamp(20px,2.8vw,36px);align-items:stretch;
+}
+.dpbsys__visual{
+  background:var(--tint);border:1px solid var(--d-line);border-radius:30px;
+  padding:clamp(20px,2.4vw,30px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+}
+.dpbsys__canvas{
+  position:relative;background:#fff;border:1px solid var(--d-line);border-radius:22px;
+  padding:14px;overflow:hidden;
+}
+.dpbsys__svg{display:block;width:100%;height:auto}
+.dpbsys__part{transition:opacity .22s var(--ease),filter .22s var(--ease)}
+.dpbsys__svg.has-active .dpbsys__part{opacity:.38}
+.dpbsys__svg.has-active .dpbsys__part.is-on{opacity:1}
+.dpbsys__pin{cursor:pointer;outline:none}
+.dpbsys__pin-bg{
+  fill:#fff;stroke:#1A5FE0;stroke-width:2;
+  transition:fill .2s var(--ease),stroke .2s var(--ease),r .2s var(--ease);
+}
+.dpbsys__pin-ring{
+  fill:none;stroke:#1A5FE0;stroke-width:1.5;opacity:0;
+  transition:opacity .2s var(--ease);
+}
+.dpbsys__pin-txt{
+  fill:#1A5FE0;font-family:'Manrope',sans-serif;font-size:11px;font-weight:800;
+  text-anchor:middle;dominant-baseline:central;pointer-events:none;
+  transition:fill .2s var(--ease);
+}
+.dpbsys__pin:hover .dpbsys__pin-bg,
+.dpbsys__pin.is-on .dpbsys__pin-bg{fill:#1A5FE0;stroke:#1A5FE0}
+.dpbsys__pin:hover .dpbsys__pin-txt,
+.dpbsys__pin.is-on .dpbsys__pin-txt{fill:#fff}
+.dpbsys__pin.is-on .dpbsys__pin-ring{opacity:.35}
+
+.dpbsys__caption{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:13.5px;line-height:1.45;color:var(--navy-2);padding:0 4px;
+}
+.dpbsys__caption strong{color:var(--navy);font-weight:600}
+.dpbsys__hint{
+  font-size:12.5px;color:var(--brand);font-weight:600;
+  background:#fff;border:1px solid var(--d-line);border-radius:100px;padding:4px 12px;
+}
+
+.dpbsys__list{
+  list-style:none;margin:0;padding:0;
+  display:flex;flex-direction:column;justify-content:space-between;
+  border-top:1px solid var(--d-line);
+}
+.dpbsys__item{border-bottom:1px solid var(--d-line)}
+.dpbsys__btn{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:15px 14px;border-radius:14px;margin:3px 0;
+  display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;
+  font:inherit;color:var(--navy);
+  transition:background .18s var(--ease),color .18s var(--ease);
+}
+.dpbsys__btn:hover{background:var(--tint)}
+.dpbsys__btn.is-on{background:#edf3ff}
+.dpbsys__num{
+  width:28px;height:28px;border-radius:9px;
+  background:var(--tint);border:1px solid var(--d-line);
+  color:var(--brand);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;
+  display:grid;place-items:center;transition:background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease);
+}
+.dpbsys__btn.is-on .dpbsys__num{background:var(--brand);border-color:var(--brand);color:#fff}
+.dpbsys__txt{font-size:15.5px;line-height:1.48;font-weight:500;padding-top:2px}
+
+.dpbsys__foot{
+  margin-top:20px;background:var(--navy);color:#fff;border-radius:22px;
+  padding:20px 26px;display:flex;align-items:center;gap:16px;
+}
+.dpbsys__foot-ico{
+  width:42px;height:42px;border-radius:12px;background:rgba(26,95,224,.3);color:#9cc0ff;
+  border:1px solid rgba(156,192,255,.25);display:grid;place-items:center;flex:0 0 auto;
+}
+.dpbsys__foot-ico svg{width:20px;height:20px}
+.dpbsys__foot p{margin:0;font-size:16px;line-height:1.52;font-weight:500;color:#fff}
+
+/* ========= БЛОК 4. ЭКОНОМИЧЕСКАЯ ЭФФЕКТИВНОСТЬ (БЕЗ ФОТО, АКЦЕНТ НА ЦИТАТЕ) ========= */
+.dpbeff{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(28px,4vw,56px);align-items:stretch;
+}
+.dpbeff__body{display:flex;flex-direction:column;justify-content:center}
+.dpbeff__body .dh2{margin-top:12px}
+.dpbeff__text{margin-top:22px;display:flex;flex-direction:column;gap:14px}
+.dpbeff__text p{margin:0;font-size:16px;line-height:1.64;color:var(--navy-2);max-width:38em}
+.dpbeff__text p:first-child{color:var(--navy);font-weight:500}
+.dpbeff__link{
+  margin-top:24px;display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
+  font-size:15.5px;font-weight:600;color:var(--brand);text-decoration:none;
+  padding-bottom:3px;border-bottom:1.5px solid rgba(26,95,224,.32);
+  transition:gap .2s var(--ease),border-color .2s var(--ease);
+}
+.dpbeff__link:hover{gap:12px;border-color:var(--brand)}
+.dpbeff__link svg{width:17px;height:17px}
+
+.dpbquote{
+  background:var(--navy);color:#fff;border-radius:30px;
+  padding:clamp(32px,4vw,50px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+  position:relative;overflow:hidden;
+  box-shadow:0 18px 44px rgba(35,43,62,.14);
+}
+.dpbquote::before{
+  content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(26,95,224,.38) 0%,rgba(26,95,224,0) 70%);
+  pointer-events:none;
+}
+.dpbquote__mark{
+  width:46px;height:46px;border-radius:14px;
+  background:rgba(26,95,224,.28);border:1px solid rgba(156,192,255,.26);
+  color:#9cc0ff;display:grid;place-items:center;position:relative;z-index:1;
+}
+.dpbquote__mark svg{width:22px;height:22px}
+.dpbquote blockquote{
+  margin:0;position:relative;z-index:1;
+  font-size:clamp(24px,2.3vw,33px);font-weight:600;line-height:1.26;
+  letter-spacing:-.025em;color:#fff;text-wrap:balance;
+}
+.dpbquote__author{
+  position:relative;z-index:1;
+  padding-top:20px;border-top:1px solid rgba(255,255,255,.14);
+  display:flex;flex-direction:column;gap:3px;
+}
+.dpbquote__author strong{font-size:16.5px;font-weight:600;color:#fff}
+.dpbquote__author span{font-size:14px;color:rgba(255,255,255,.72)}
+
+/* ========= БЛОК 5. КАК ПРОХОДИТ РАБОТА (4 ЭТАПА — ЛАКОНИЧНЫЙ ТАЙМЛАЙН) ========= */
+.dpbsteps{
+  margin-top:clamp(28px,3.2vw,44px);
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(18px,2.2vw,28px);
+  position:relative;
+}
+.dpbsteps::before{
+  content:"";position:absolute;left:22px;right:22px;top:22px;height:1.5px;
+  background:linear-gradient(90deg,var(--brand) 0%,rgba(26,95,224,.22) 100%);
+  pointer-events:none;
+}
+.dpbstep{position:relative;padding-top:0;display:flex;flex-direction:column;gap:14px}
+.dpbstep__num{
+  position:relative;z-index:1;
+  width:44px;height:44px;border-radius:14px;
+  background:#fff;border:1.5px solid rgba(26,95,224,.28);color:var(--brand);
+  font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums;
+  display:grid;place-items:center;
+  box-shadow:0 6px 16px rgba(26,95,224,.08);
+}
+.dpbstep:last-child .dpbstep__num{background:var(--brand);border-color:var(--brand);color:#fff}
+.dpbstep h3{
+  margin:2px 0 0;font-size:18.5px;font-weight:600;line-height:1.26;
+  letter-spacing:-.015em;color:var(--navy);
+}
+.dpbstep p{margin:0;font-size:15px;line-height:1.58;color:var(--navy-2)}
+
+.dpbsteps__note{
+  margin-top:clamp(28px,3vw,38px);
+  padding:20px 26px;border-radius:20px;
+  background:var(--tint);border:1px solid var(--d-line);
+  display:flex;align-items:center;gap:16px;
+}
+.dpbsteps__note-ico{
+  width:42px;height:42px;border-radius:12px;background:#fff;color:var(--brand);
+  border:1px solid rgba(26,95,224,.14);display:grid;place-items:center;flex:0 0 auto;
+}
+.dpbsteps__note-ico svg{width:20px;height:20px}
+.dpbsteps__note p{margin:0;font-size:15.5px;line-height:1.55;color:var(--navy);font-weight:500}
+
+/* ========= БЛОК 6. ОПЫТ РАБОТЫ С КОМПАНИЯМИ (КЕЙС РОСНАНО) ========= */
+.dpbcase{
+  margin-top:clamp(28px,3vw,42px);
+  background:#fff;border:1px solid var(--d-line);border-radius:30px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  box-shadow:0 14px 38px rgba(35,43,62,.05);
+}
+.dpbcase__media{
+  margin:0;display:flex;flex-direction:column;background:var(--tint);
+  border-right:1px solid var(--d-line);
+}
+.dpbcase__img{flex:1 1 auto;min-height:320px;overflow:hidden;background:#e4eaf4}
+.dpbcase__img img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:58% 35%;
+}
+.dpbcase__media figcaption{
+  padding:14px 22px;font-size:14px;line-height:1.45;color:var(--navy-2);
+  background:#fff;border-top:1px solid var(--d-line);
+}
+.dpbcase__body{
+  padding:clamp(28px,3.4vw,44px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:22px;
+}
+.dpbcase__copy{display:flex;flex-direction:column;gap:14px}
+.dpbcase__copy p{margin:0;font-size:16px;line-height:1.64;color:var(--navy-2)}
+.dpbcase__copy p:first-child{color:var(--navy);font-weight:500}
+.dpbcase__meta{
+  padding-top:18px;border-top:1px solid var(--d-line);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+}
+.dpbcase__sign strong{display:block;font-size:16px;font-weight:600;color:var(--navy)}
+.dpbcase__sign span{display:block;font-size:13.5px;color:var(--navy-2);margin-top:2px}
+.dpbcase__review{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 18px;border-radius:100px;
+  background:var(--tint);border:1px solid rgba(26,95,224,.2);
+  color:var(--brand);font-size:14.5px;font-weight:600;text-decoration:none;cursor:pointer;
+  transition:background .18s var(--ease),border-color .18s var(--ease),gap .18s var(--ease);
+}
+.dpbcase__review:hover{background:#edf3ff;border-color:var(--brand);gap:11px}
+.dpbcase__review svg{width:16px;height:16px}
+
+/* Модалка скана отзыва РОСНАНО */
+.dpbrev-modal__box{max-width:740px;padding:24px 24px 20px}
+.dpbrev-modal__img{
+  display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;
+  border-radius:14px;border:1px solid var(--d-line);background:#f7f9fc;margin-top:14px;
+}
+.dpbrev-modal__foot{
+  margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:14px;color:var(--navy-2);
+}
+.dpbrev-modal__foot a{color:var(--brand);font-weight:600;text-decoration:none}
+.dpbrev-modal__foot a:hover{text-decoration:underline}
+
+/* ========= БЛОК 7. ЗАКЛЮЧИТЕЛЬНЫЙ БЛОК + ДОПОЛНИТЕЛЬНЫЕ ССЫЛКИ ========= */
+.dofband .dband__h2{max-width:none;margin:0;text-align:center}
+.dofband__cols{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+  gap:clamp(28px,4vw,56px);align-items:stretch;margin-top:clamp(24px,2.8vw,36px);
+}
+.dofband__left{display:flex;flex-direction:column}
+.dofband__copy{display:flex;flex-direction:column;gap:14px}
+.dofband__copy p{margin:0;font-size:16.5px;line-height:1.62;color:var(--navy-2)}
+.dofband__copy p:first-child{color:var(--navy);font-weight:500}
+.dpbband__sign{
+  margin-top:16px;font-size:15.5px;font-weight:600;color:var(--navy);
+  display:flex;align-items:center;gap:10px;
+}
+.dpbband__sign::before{content:"";width:22px;height:2px;background:var(--brand);border-radius:2px}
+.dofband__left .ddirect{margin-top:auto;padding-top:20px;border-top:1px solid rgba(35,43,62,.1)}
+.dofband .dform{height:100%;display:flex;flex-direction:column}
+.dofband .dform__row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.dofband .dform__row .dfield{margin:0}
+.dofband .dagree{margin:14px 0 18px}
+.dofband .dagree a,.magree a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.dofband .dagree a:hover,.magree a:hover{color:var(--brand)}
+.dofband .dform__submit{margin-top:0}
+
+/* Навигационная полоса сопутствующих разделов под финальным блоком */
+.dpbmore{
+  margin-top:clamp(20px,2.4vw,28px);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+.dpbmore__link{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:18px 22px;border-radius:20px;
+  background:var(--tint);border:1px solid var(--d-line);
+  color:var(--navy);text-decoration:none;font-size:15px;font-weight:600;line-height:1.35;
+  transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease);
+}
+.dpbmore__link:hover{background:#fff;border-color:rgba(26,95,224,.28);transform:translateY(-2px)}
+.dpbmore__link svg{width:17px;height:17px;color:var(--brand);flex:0 0 auto;transition:transform .2s var(--ease)}
+.dpbmore__link:hover svg{transform:translateX(3px)}
+
+/* ========= АДАПТИВ ========= */
+@media (max-width:1060px){
+  .dpbwhen{grid-template-columns:1fr;gap:28px}
+  .dpbwhen__intro{position:static}
+  .dpbsys{grid-template-columns:1fr}
+  .dpbeff{grid-template-columns:1fr}
+  .dpbsteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .dpbsteps::before{display:none}
+  .dpbcase{grid-template-columns:1fr}
+  .dpbcase__media{border-right:0;border-bottom:1px solid var(--d-line)}
+  .dpbcase__img{min-height:0;aspect-ratio:16/10}
+}
+@media (max-width:980px){
+  .dpbhero__card{
+    grid-template-columns:1fr;grid-template-rows:auto;
+    grid-template-areas:
+      "top"
+      "cta"
+      "media"
+      "copy";
+  }
+  .dpbhero__top{padding:32px 24px 0}
+  .dpbhero__cta{padding:20px 24px 24px}
+  .dpbhero__media{width:100%;min-height:0;aspect-ratio:4/3}
+  .dpbhero__copy{padding:24px 24px 32px;max-width:none}
+  .dofband__cols{grid-template-columns:1fr;gap:28px}
+  .dpbmore{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .dpbhero{padding:10px 10px 24px}
+  .dpbhero__card{border-radius:26px}
+  .dpbhero__top{padding:26px 20px 0}
+  .dpbhero h1{font-size:clamp(27px,7.5vw,34px);line-height:1.1}
+  .dpbhero__thesis{font-size:18px}
+  .dpbhero__cta{padding:18px 20px 22px}
+  .dpbhero__cta .dbtn--brand{width:100%;height:56px;justify-content:center}
+  .dpbhero__copy{padding:20px 20px 26px}
+  .dpbwhen__panel{padding:22px 20px;border-radius:22px}
+  .dpbwhen__list li{font-size:15px;padding:14px 0}
+  .dpbsys__visual{padding:14px;border-radius:22px}
+  .dpbsys__canvas{padding:8px;border-radius:16px}
+  .dpbsys__btn{padding:13px 10px}
+  .dpbsys__txt{font-size:14.5px}
+  .dpbsys__foot{padding:18px 20px;border-radius:18px;flex-direction:column;align-items:flex-start;gap:12px}
+  .dpbquote{padding:26px 22px;border-radius:22px}
+  .dpbquote blockquote{font-size:22px}
+  .dpbsteps{grid-template-columns:1fr;gap:20px}
+  .dpbsteps__note{padding:18px 20px;border-radius:18px;flex-direction:column;align-items:flex-start;gap:12px}
+  .dpbcase{border-radius:22px}
+  .dpbcase__body{padding:22px 20px}
+  .dpbcase__meta{flex-direction:column;align-items:flex-start}
+  .dpbcase__review{width:100%;justify-content:center}
+  .dofband .dform__row{grid-template-columns:1fr}
+  .dofband .ddirect__links{flex-direction:column;align-items:stretch;gap:8px}
+  .dofband .ddirect__links a{height:auto;min-height:46px;padding:10px 16px;font-size:14px;line-height:1.3;justify-content:center}
+}
+</style>
+</head>
+<body class="d dco">
+
+<!-- ============ ОБЩЕЕ: ШАПКА ============ -->
+<header id="hdr">
+  <div class="wrap hdr">
+    <a href="index.html" class="logo"><img src="assets/logo.svg?v=2" alt="Доктор Симкин" width="139" height="44"></a>
+
+    <nav class="mainnav">
+      <div class="navitem">
+        <a href="ergonomika-dlya-kompaniy.html" class="is-current">Для компаний <i></i></a>
+        <div class="sub">
+          <a href="ofisnaya-ergonomika.html" class="sub__head">Офисная эргономика</a>
+          <a href="promyshlennaya-ergonomika.html">Промышленная эргономика</a>
+          <a href="kurs-po-ergonomike.html#formats">Корпоративная версия курса</a>
+          <a href="ergonomika-dlya-kompaniy.html#checkups">Остеопатические чек-апы</a>
+        </div>
+      </div>
+      <div class="navitem">
+        <a href="ergonomika-dlya-sebya.html">Для себя <i></i></a>
+        <div class="sub">
+          <a href="kurs-po-ergonomike.html">Онлайн-курс</a>
+          <a href="konsultaciya-po-ergonomike.html">Индивидуальная консультация</a>
+          <a href="ergonomichnye-resheniya.html">Эргономичные решения</a>
+          <a href="avtorskie-razrabotki.html">Авторские разработки</a>
+          <a href="stati-po-ergonomike.html">Полезные статьи</a>
+        </div>
+      </div>
+      <div class="navitem"><a href="kurs-po-ergonomike.html">Онлайн-курс</a></div>
+      <div class="navitem"><a href="ergonomichnye-resheniya.html">Эргономичные решения</a></div>
+      <div class="navitem"><a href="metod-simkina.html">Метод Симкина</a></div>
+      <div class="navitem"><a href="dmitriy-simkin.html">Дмитрий Симкин</a></div>
+      <div class="navitem"><a href="stati-po-ergonomike.html">Полезные статьи</a></div>
+    </nav>
+
+    <div class="hdr__cta"><button class="btn btn--sm btn--fill btn--plain" data-open="discuss">Обсудить задачу</button></div>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+
+  <!-- мобильное меню -->
+  <nav class="mnav" id="mnav">
+    <div class="wrap mnav__in">
+      <div class="mnav__item">
+        <a href="ergonomika-dlya-kompaniy.html">Для компаний</a>
+        <div class="mnav__sub">
+          <a href="ofisnaya-ergonomika.html">Офисная эргономика</a>
+          <a href="promyshlennaya-ergonomika.html">Промышленная эргономика</a>
+          <a href="kurs-po-ergonomike.html#formats">Корпоративная версия курса</a>
+          <a href="ergonomika-dlya-kompaniy.html#checkups">Остеопатические чек-апы</a>
+        </div>
+      </div>
+      <div class="mnav__item">
+        <a href="ergonomika-dlya-sebya.html">Для себя</a>
+        <div class="mnav__sub">
+          <a href="kurs-po-ergonomike.html">Онлайн-курс</a>
+          <a href="konsultaciya-po-ergonomike.html">Индивидуальная консультация</a>
+          <a href="ergonomichnye-resheniya.html">Эргономичные решения</a>
+          <a href="avtorskie-razrabotki.html">Авторские разработки</a>
+          <a href="stati-po-ergonomike.html">Полезные статьи</a>
+        </div>
+      </div>
+      <div class="mnav__item"><a href="kurs-po-ergonomike.html">Онлайн-курс</a></div>
+      <div class="mnav__item"><a href="ergonomichnye-resheniya.html">Эргономичные решения</a></div>
+      <div class="mnav__item"><a href="metod-simkina.html">Метод Симкина</a></div>
+      <div class="mnav__item"><a href="dmitriy-simkin.html">Дмитрий Симкин</a></div>
+      <div class="mnav__item"><a href="stati-po-ergonomike.html">Полезные статьи</a></div>
+      <div class="btns"><button class="btn" data-open>Обратный звонок</button></div>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ БЛОК 1. ПЕРВЫЙ ЭКРАН ============ -->
+<section class="dpbhero" id="hero">
+  <div class="dwrap">
+    <div class="dpbhero__card">
+      <div class="dpbhero__top">
+        <a href="ofisnaya-ergonomika.html" class="dback" data-rv>
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 9H3M8 4 3 9l5 5"/></svg>
+          Офисная эргономика для компаний
+        </a>
+        <h1 data-rv style="--d:.06s">Подбор мебели <em>и&nbsp;оборудования</em></h1>
+        <p class="dpbhero__thesis" data-rv style="--d:.1s">Не&nbsp;просто качественная мебель&nbsp;— эффективные рабочие места</p>
+      </div>
+
+      <div class="dpbhero__copy" data-rv style="--d:.14s">
+        <p>Помогаем компаниям подбирать мебель и&nbsp;оборудование с&nbsp;учётом индивидуальных особенностей сотрудников, характера их&nbsp;работы и&nbsp;возможностей рабочего пространства.</p>
+        <p class="dpbhero__note">Наша задача&nbsp;— не&nbsp;только подобрать подходящее оборудование, но&nbsp;и&nbsp;помочь компании максимально эффективно использовать уже имеющееся.</p>
+      </div>
+
+      <div class="dpbhero__cta" data-rv style="--d:.2s">
+        <a href="#request" class="dbtn dbtn--brand">Обсудить подбор оборудования
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+      </div>
+
+      <div class="dpbhero__media" data-rv style="--d:.06s">
+        <!-- Черновая визуализация для согласования эргономической корректности с Дмитрием Симкиным -->
+        <img src="assets/photo/podbor-hero.jpg" alt="Современное эргономичное офисное рабочее место в светлом деловом интерьере" width="1200" height="896" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ БЛОК 2. КОГДА НЕОБХОДИМ ПРОФЕССИОНАЛЬНЫЙ ПОДБОР ============ -->
+<section class="dsec dsec--tint" id="when">
+  <div class="dwrap">
+    <div class="dpbwhen">
+      <div class="dpbwhen__intro">
+        <span class="deyebrow" data-rv>Когда необходим профессиональный подбор</span>
+        <h2 class="dh2" data-rv style="--d:.06s">Не&nbsp;всегда нужно <span class="dh2__soft">покупать новую мебель</span></h2>
+        <div class="dpbwhen__lead" data-rv style="--d:.12s">
+          <p>Во&nbsp;многих случаях достаточно правильно настроить имеющуюся мебель, изменить расположение оборудования или дополнить рабочее место отдельными эргономическими приспособлениями.</p>
+          <p>Прежде чем принимать решение о&nbsp;закупке новой мебели, важно оценить возможности и&nbsp;ограничения уже имеющегося оборудования.</p>
+        </div>
+      </div>
+
+      <div class="dpbwhen__panel" data-rv style="--d:.1s">
+        <span class="dpbwhen__label">Профессиональная помощь особенно полезна, если:</span>
+        <ol class="dpbwhen__list">
+          <li>
+            <span class="dpbwhen__n">01</span>
+            <span>Сотрудники жалуются на&nbsp;неудобство рабочих мест, утомляемость и&nbsp;физический дискомфорт.</span>
+          </li>
+          <li>
+            <span class="dpbwhen__n">02</span>
+            <span>Имеющаяся мебель и&nbsp;оборудование не&nbsp;позволяют правильно организовать рабочую позу.</span>
+          </li>
+          <li>
+            <span class="dpbwhen__n">03</span>
+            <span>Планируется закупка или обновление офисной мебели.</span>
+          </li>
+          <li>
+            <span class="dpbwhen__n">04</span>
+            <span>Необходимо подобрать оборудование для сотрудников разного роста и&nbsp;пропорций тела.</span>
+          </li>
+          <li>
+            <span class="dpbwhen__n">05</span>
+            <span>Компания хочет повысить эффективность уже сделанных инвестиций в&nbsp;оснащение рабочих мест.</span>
+          </li>
+        </ol>
+
+        <div class="dpbwhen__sum">
+          <span class="dpbwhen__sum-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <p>В&nbsp;каждом случае мы&nbsp;помогаем определить, что действительно необходимо приобрести, а&nbsp;что можно улучшить без дополнительных закупок.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ БЛОК 3. ЧТО МЫ ПОМОГАЕМ ПОДОБРАТЬ ============ -->
+<section class="dsec" id="elements">
+  <div class="dwrap">
+    <div class="dhead">
+      <span class="deyebrow" data-rv>Что мы помогаем подобрать</span>
+      <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">Все элементы рабочего места <span class="dh2__soft">должны работать как единая система</span></h2>
+    </div>
+
+    <div class="dpbsys" data-rv style="--d:.1s">
+      <!-- Интерактивная схема рабочего места (черновик для согласования с Дмитрием Симкиным) -->
+      <div class="dpbsys__visual">
+        <div class="dpbsys__canvas">
+          <svg class="dpbsys__svg" id="workstationSvg" viewBox="0 0 680 440" role="img" aria-label="Схема эргономичного рабочего места как единой системы с семью обозначенными элементами">
+            <defs>
+              <linearGradient id="bgSoft" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F7F9FD"/>
+                <stop offset="100%" stop-color="#FFFFFF"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Фон и линия пола -->
+            <rect x="0" y="0" width="680" height="440" rx="14" fill="url(#bgSoft)"/>
+            <line x1="36" y1="396" x2="644" y2="396" stroke="#D7E0EE" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Лёгкая ось уровня глаз / эргономическая направляющая -->
+            <line x1="158" y1="112" x2="494" y2="112" stroke="#1A5FE0" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="5 5"/>
+            <text x="160" y="102" fill="#6B7890" font-family="Manrope, sans-serif" font-size="10.5" font-weight="600">Верхний край монитора — на уровне глаз</text>
+
+            <!-- 02. Рабочий стол с регулируемой высотой -->
+            <g class="dpbsys__part" data-part="2">
+              <!-- Опоры стола (регулируемые телескопические колонны) -->
+              <rect x="336" y="238" width="18" height="148" rx="4" fill="#DCE4F0" stroke="#232B3E" stroke-width="1.8"/>
+              <rect x="339" y="294" width="12" height="92" rx="3" fill="#EEF3FA" stroke="#232B3E" stroke-width="1.4"/>
+              <rect x="576" y="238" width="18" height="148" rx="4" fill="#DCE4F0" stroke="#232B3E" stroke-width="1.8"/>
+              <rect x="579" y="294" width="12" height="92" rx="3" fill="#EEF3FA" stroke="#232B3E" stroke-width="1.4"/>
+              <!-- Основания опор -->
+              <path d="M312 386h70a4 4 0 0 1 4 4v6h-78v-6a4 4 0 0 1 4-4z" fill="#232B3E"/>
+              <path d="M548 386h66a4 4 0 0 1 4 4v6h-74v-6a4 4 0 0 1 4-4z" fill="#232B3E"/>
+              <!-- Пульт регулировки высоты под столешницей -->
+              <rect x="358" y="238" width="38" height="12" rx="3" fill="#232B3E"/>
+              <path d="M366 244h5M375 244h5M384 244h5" stroke="#9CC0FF" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- Стрелки регулировки высоты -->
+              <path d="M614 274v34m0-34-4 5m4-5 4 5m-4 29-4-5m4 5 4-5" stroke="#1A5FE0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Столешница -->
+              <rect x="316" y="224" width="302" height="14" rx="5" fill="#FFFFFF" stroke="#232B3E" stroke-width="2"/>
+            </g>
+
+            <!-- 03. Кронштейн и монитор -->
+            <g class="dpbsys__part" data-part="3">
+              <!-- Струбцина и шарнирный кронштейн -->
+              <rect x="546" y="218" width="18" height="24" rx="3" fill="#232B3E"/>
+              <path d="M555 218v-28l-28-24v-20h-16" fill="none" stroke="#232B3E" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M555 218v-28l-28-24v-20h-16" fill="none" stroke="#DCE4F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="555" cy="190" r="4.5" fill="#1A5FE0"/>
+              <circle cx="527" cy="166" r="4.5" fill="#1A5FE0"/>
+              <!-- Монитор (вид сбоку / три четверти) -->
+              <rect x="494" y="102" width="14" height="92" rx="4" fill="#232B3E"/>
+              <rect x="490" y="106" width="6" height="84" rx="2" fill="#1A5FE0"/>
+            </g>
+
+            <!-- 04. Оборудование для работы с ноутбуком (подставка + ноутбук) -->
+            <g class="dpbsys__part" data-part="4">
+              <!-- Подставка для ноутбука -->
+              <path d="M518 224h54l-14-36-32 10" fill="none" stroke="#6B7890" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Ноутбук на подставке (экран поднят) -->
+              <path d="M524 196l40-12" stroke="#232B3E" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M562 184l14-50" stroke="#232B3E" stroke-width="5" stroke-linecap="round"/>
+              <path d="M560 183l13-47" stroke="#9CC0FF" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+
+            <!-- 05. Клавиатура и компьютерная мышь -->
+            <g class="dpbsys__part" data-part="5">
+              <!-- Клавиатура ближе к переднему краю стола -->
+              <path d="M342 222h58l-4-6h-50z" fill="#232B3E" stroke="#232B3E" stroke-width="1.4" stroke-linejoin="round"/>
+              <!-- Эргономичная мышь рядом -->
+              <path d="M408 222c0-7 7-11 14-11s11 4 11 11z" fill="#EEF3FA" stroke="#232B3E" stroke-width="1.8"/>
+              <line x1="422" y1="211" x2="422" y2="217" stroke="#1A5FE0" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+
+            <!-- 06. Подставки для документов и ног -->
+            <g class="dpbsys__part" data-part="6">
+              <!-- Подставка для документов между клавиатурой и монитором -->
+              <path d="M446 223l22-26 10 26z" fill="#EEF3FA" stroke="#232B3E" stroke-width="1.8" stroke-linejoin="round"/>
+              <line x1="451" y1="216" x2="467" y2="198" stroke="#1A5FE0" stroke-width="2" stroke-linecap="round"/>
+              <!-- Подставка для ног под столом -->
+              <path d="M358 395l76-18 8 18z" fill="#EEF3FA" stroke="#232B3E" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M362 390l70-16" stroke="#1A5FE0" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+
+            <!-- 01. Офисное кресло -->
+            <g class="dpbsys__part" data-part="1">
+              <!-- Пятилучье и ролики -->
+              <circle cx="150" cy="390" r="5.5" fill="#232B3E"/>
+              <circle cx="212" cy="390" r="5.5" fill="#232B3E"/>
+              <circle cx="274" cy="390" r="5.5" fill="#232B3E"/>
+              <path d="M150 385l62-12 62 12" fill="none" stroke="#232B3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Газлифт -->
+              <rect x="206" y="308" width="12" height="65" rx="3" fill="#232B3E"/>
+              <!-- Механизм под сиденьем -->
+              <rect x="184" y="294" width="56" height="16" rx="5" fill="#3B4760"/>
+              <!-- Сиденье -->
+              <path d="M168 278h108c10 0 16 6 16 13s-6 11-16 11H168c-9 0-15-5-15-12s6-12 15-12z" fill="#FFFFFF" stroke="#232B3E" stroke-width="2"/>
+              <!-- Спинка кресла (эргономичный изгиб) -->
+              <path d="M164 280c-12-28-16-66-12-112 2-14 8-22 16-22 6 0 10 6 10 16 0 38 6 76 14 116" fill="#EEF3FA" stroke="#232B3E" stroke-width="2" stroke-linecap="round"/>
+              <!-- Подлокотник на уровне локтя/столешницы -->
+              <path d="M214 294v-54h46" fill="none" stroke="#232B3E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="206" y="232" width="60" height="10" rx="5" fill="#232B3E"/>
+            </g>
+
+            <!-- 07. Поясничная поддержка -->
+            <g class="dpbsys__part" data-part="7">
+              <path d="M174 222c14 2 22 14 22 27s-8 23-20 26c-4-16-5-35-2-53z" fill="#1A5FE0" fill-opacity=".18" stroke="#1A5FE0" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M180 236c6 4 9 10 9 16s-3 11-8 14" fill="none" stroke="#1A5FE0" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+
+            <!-- Интерактивные маркеры 01–07 -->
+            <g class="dpbsys__pin" data-pin="1" tabindex="0" role="button" aria-label="01. Офисные кресла и альтернативные варианты сидений">
+              <circle class="dpbsys__pin-ring" cx="242" cy="316" r="20"/>
+              <circle class="dpbsys__pin-bg" cx="242" cy="316" r="14"/>
+              <text class="dpbsys__pin-txt" x="242" y="316">01</text>
+            </g>
+
+            <g class="dpbsys__pin" data-pin="2" tabindex="0" role="button" aria-label="02. Рабочие столы с регулируемой высотой и углом наклона">
+              <circle class="dpbsys__pin-ring" cx="598" cy="256" r="20"/>
+              <circle class="dpbsys__pin-bg" cx="598" cy="256" r="14"/>
+              <text class="dpbsys__pin-txt" x="598" y="256">02</text>
+            </g>
+
+            <g class="dpbsys__pin" data-pin="3" tabindex="0" role="button" aria-label="03. Кронштейны и подставки для мониторов">
+              <circle class="dpbsys__pin-ring" cx="500" cy="146" r="20"/>
+              <circle class="dpbsys__pin-bg" cx="500" cy="146" r="14"/>
+              <text class="dpbsys__pin-txt" x="500" y="146">03</text>
+            </g>
+
+            <g class="dpbsys__pin" data-pin="4" tabindex="0" role="button" aria-label="04. Оборудование для работы с ноутбуками">
+              <circle class="dpbsys__pin-ring" cx="578" cy="160" r="20"/>
+              <circle class="dpbsys__pin-bg" cx="578" cy="160" r="14"/>
+              <text class="dpbsys__pin-txt" x="578" y="160">04</text>
+            </g>
+
+            <g class="dpbsys__pin" data-pin="5" tabindex="0" role="button" aria-label="05. Клавиатуры, компьютерные мыши и другие устройства управления">
+              <circle class="dpbsys__pin-ring" cx="384" cy="198" r="20"/>
+              <circle class="dpbsys__pin-bg" cx="384" cy="198" r="14"/>
+              <text class="dpbsys__pin-txt" x="384" y="198">05</text>
+            </g>
+
+            <g class="dpbsys__pin" data-pin="6" tabindex="0" role="button" aria-label="06. Подставки для документов и ног">
+              <circle class="dpbsys__pin-ring" cx="416" cy="364" r="20"/>
+              <circle class="dpbsys__pin-bg" cx="416" cy="364" r="14"/>
+              <text class="dpbsys__pin-txt" x="416" y="364">06</text>
+            </g>
+
+            <g class="dpbsys__pin" data-pin="7" tabindex="0" role="button" aria-label="07. Поясничные поддержки и другие эргономические аксессуары">
+              <circle class="dpbsys__pin-ring" cx="152" cy="242" r="20"/>
+              <circle class="dpbsys__pin-bg" cx="152" cy="242" r="14"/>
+              <text class="dpbsys__pin-txt" x="152" y="242">07</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="dpbsys__caption">
+          <span><strong>Рабочее место как единая система</strong> — взаимосвязь всех элементов</span>
+          <span class="dpbsys__hint">Нажмите на элемент 01–07</span>
+        </div>
+      </div>
+
+      <!-- Список 7 элементов, связанный со схемой -->
+      <ol class="dpbsys__list" id="workstationList">
+        <li class="dpbsys__item">
+          <button type="button" class="dpbsys__btn" data-select="1" aria-pressed="false">
+            <span class="dpbsys__num">01</span>
+            <span class="dpbsys__txt">Офисные кресла и&nbsp;альтернативные варианты сидений.</span>
+          </button>
+        </li>
+        <li class="dpbsys__item">
+          <button type="button" class="dpbsys__btn" data-select="2" aria-pressed="false">
+            <span class="dpbsys__num">02</span>
+            <span class="dpbsys__txt">Рабочие столы, в&nbsp;том числе с&nbsp;регулируемой высотой и&nbsp;углом наклона рабочей поверхности.</span>
+          </button>
+        </li>
+        <li class="dpbsys__item">
+          <button type="button" class="dpbsys__btn" data-select="3" aria-pressed="false">
+            <span class="dpbsys__num">03</span>
+            <span class="dpbsys__txt">Кронштейны и&nbsp;подставки для мониторов.</span>
+          </button>
+        </li>
+        <li class="dpbsys__item">
+          <button type="button" class="dpbsys__btn" data-select="4" aria-pressed="false">
+            <span class="dpbsys__num">04</span>
+            <span class="dpbsys__txt">Оборудование для работы с&nbsp;ноутбуками.</span>
+          </button>
+        </li>
+        <li class="dpbsys__item">
+          <button type="button" class="dpbsys__btn" data-select="5" aria-pressed="false">
+            <span class="dpbsys__num">05</span>
+            <span class="dpbsys__txt">Клавиатуры, компьютерные мыши и&nbsp;другие устройства управления.</span>
+          </button>
+        </li>
+        <li class="dpbsys__item">
+          <button type="button" class="dpbsys__btn" data-select="6" aria-pressed="false">
+            <span class="dpbsys__num">06</span>
+            <span class="dpbsys__txt">Подставки для документов и&nbsp;ног.</span>
+          </button>
+        </li>
+        <li class="dpbsys__item">
+          <button type="button" class="dpbsys__btn" data-select="7" aria-pressed="false">
+            <span class="dpbsys__num">07</span>
+            <span class="dpbsys__txt">Поясничные поддержки и&nbsp;другие эргономические аксессуары.</span>
+          </button>
+        </li>
+      </ol>
+    </div>
+
+    <div class="dpbsys__foot" data-rv style="--d:.12s">
+      <span class="dpbsys__foot-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      </span>
+      <p>При подборе учитываем не&nbsp;только характеристики каждого изделия, но&nbsp;и&nbsp;совместимость всех элементов рабочего места между собой.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ БЛОК 4. ЭКОНОМИЧЕСКАЯ ЭФФЕКТИВНОСТЬ ============ -->
+<section class="dsec dsec--tint" id="efficiency">
+  <div class="dwrap">
+    <div class="dpbeff">
+      <div class="dpbeff__body">
+        <span class="deyebrow" data-rv>Экономическая эффективность</span>
+        <h2 class="dh2" data-rv style="--d:.06s">Стоимость мебели&nbsp;— <span class="dh2__soft">не&nbsp;только цена её&nbsp;покупки</span></h2>
+        <div class="dpbeff__text" data-rv style="--d:.12s">
+          <p>При выборе оборудования важно учитывать срок службы, надёжность, возможности регулировки и&nbsp;адаптации под разных сотрудников.</p>
+          <p>Необоснованная экономия при закупке может привести к&nbsp;дополнительным расходам на&nbsp;ремонт и&nbsp;замену мебели, а&nbsp;также к&nbsp;снижению комфорта и&nbsp;работоспособности сотрудников.</p>
+          <p>При этом даже качественная и&nbsp;дорогая мебель сама по&nbsp;себе не&nbsp;гарантирует хорошей эргономики. Важно, насколько она соответствует особенностям человека и&nbsp;характеру выполняемой работы.</p>
+        </div>
+        <a href="ergonomichnye-resheniya.html#tips" class="dpbeff__link" data-rv style="--d:.16s">
+          Подробнее о&nbsp;принципах выбора мебели
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+        </a>
+      </div>
+
+      <!-- Визуальный акцент на цитате, без фотографии конкретной модели мебели -->
+      <aside class="dpbquote" data-rv style="--d:.1s" aria-label="Цитата Дмитрия Симкина">
+        <span class="dpbquote__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 7.5C6.8 9 5.5 11.2 5.5 14c0 2.1 1.4 3.5 3.3 3.5 1.8 0 3.2-1.3 3.2-3.1 0-1.7-1.2-2.9-2.8-2.9-.3 0-.7.1-1 .2.3-1.4 1.3-2.5 2.7-3.2L9.5 7.5zm9 0c-2.7 1.5-4 3.7-4 6.5 0 2.1 1.4 3.5 3.3 3.5 1.8 0 3.2-1.3 3.2-3.1 0-1.7-1.2-2.9-2.8-2.9-.3 0-.7.1-1 .2.3-1.4 1.3-2.5 2.7-3.2L18.5 7.5z"/></svg>
+        </span>
+        <blockquote>«Выбирать нужно красивое из&nbsp;удобного, а&nbsp;не&nbsp;удобное из&nbsp;красивого».</blockquote>
+        <div class="dpbquote__author">
+          <strong>Дмитрий Симкин</strong>
+          <span>автор системы эргономики</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ БЛОК 5. КАК ПРОХОДИТ РАБОТА ============ -->
+<section class="dsec" id="process">
+  <div class="dwrap">
+    <div class="dhead">
+      <span class="deyebrow" data-rv>Как проходит работа</span>
+      <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">От&nbsp;оценки потребностей <span class="dh2__soft">до&nbsp;практического решения</span></h2>
+    </div>
+
+    <div class="dpbsteps" data-rv style="--d:.1s">
+      <article class="dpbstep">
+        <div class="dpbstep__num">01</div>
+        <h3>Анализируем имеющееся оборудование</h3>
+        <p>Оцениваем возможности и&nbsp;ограничения мебели и&nbsp;других элементов рабочих мест.</p>
+      </article>
+
+      <article class="dpbstep">
+        <div class="dpbstep__num">02</div>
+        <h3>Определяем потребности</h3>
+        <p>Учитываем индивидуальные особенности сотрудников, рабочие задачи и&nbsp;возникающие проблемы.</p>
+      </article>
+
+      <article class="dpbstep">
+        <div class="dpbstep__num">03</div>
+        <h3>Формируем рекомендации</h3>
+        <p>Определяем, что можно улучшить без дополнительных закупок, а&nbsp;где необходимы замена или приобретение оборудования.</p>
+      </article>
+
+      <article class="dpbstep">
+        <div class="dpbstep__num">04</div>
+        <h3>Помогаем с&nbsp;выбором оборудования</h3>
+        <p>Подбираем подходящие модели мебели и&nbsp;оборудования, определяем требования к&nbsp;их&nbsp;настройке и&nbsp;размещению на&nbsp;рабочих местах.</p>
+      </article>
+    </div>
+
+    <div class="dpbsteps__note" data-rv style="--d:.14s">
+      <span class="dpbsteps__note-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </span>
+      <p>При необходимости взаимодействуем со&nbsp;специалистами заказчика, отвечающими за&nbsp;закупки и&nbsp;оснащение рабочих мест, а&nbsp;также с&nbsp;дизайнерами и&nbsp;поставщиками мебели и&nbsp;оборудования.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ БЛОК 6. ОПЫТ РАБОТЫ С КОМПАНИЯМИ (КЕЙС РОСНАНО) ============ -->
+<section class="dsec dsec--tint" id="case-rosnano">
+  <div class="dwrap">
+    <div class="dhead">
+      <span class="deyebrow" data-rv>Опыт работы с компаниями</span>
+      <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">РОСНАНО&nbsp;— <span class="dh2__soft">подбор мебели и&nbsp;обучение сотрудников</span></h2>
+    </div>
+
+    <div class="dpbcase" data-rv style="--d:.1s">
+      <figure class="dpbcase__media">
+        <div class="dpbcase__img">
+          <!-- TODO: заменить на оригинальное фото демонстрации настройки кресла на сидящем человеке в РОСНАНО -->
+          <img src="assets/photo/office-rosnano.jpg?v=2" alt="Практическая демонстрация настройки офисного кресла в РОСНАНО" width="2560" height="1440" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Практическая демонстрация настройки офисного кресла в&nbsp;РОСНАНО</figcaption>
+      </figure>
+
+      <div class="dpbcase__body">
+        <div class="dpbcase__copy">
+          <p>По&nbsp;моим рекомендациям для компании РОСНАНО были подобраны офисные кресла как для рядовых сотрудников, так и&nbsp;для руководителей компании.</p>
+          <p>При этом компания применила интересный подход к&nbsp;мотивации персонала: все сотрудники, прошедшие обучение эргономике, получили новые офисные кресла в&nbsp;качестве поощрения.</p>
+          <p>Таким образом, закупка мебели была объединена с&nbsp;обучением сотрудников принципам эргономики и&nbsp;правильной организации рабочих мест.</p>
+        </div>
+
+        <div class="dpbcase__meta">
+          <div class="dpbcase__sign">
+            <strong>Дмитрий Симкин</strong>
+            <span>автор системы эргономики</span>
+          </div>
+          <button type="button" class="dpbcase__review" data-open="review-rosnano-modal">
+            Посмотреть отзыв компании
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ БЛОК 7. ЗАКЛЮЧИТЕЛЬНЫЙ БЛОК ============ -->
+<section class="dsec dsec--cta" id="request">
+  <div class="dwrap">
+    <div class="dband dofband" data-rv>
+      <h2 class="dh2 dband__h2">Получайте больше пользы <span class="dband__soft">от&nbsp;инвестиций в&nbsp;рабочие места</span></h2>
+      <div class="dofband__cols">
+        <div class="dofband__left">
+          <div class="dofband__copy">
+            <p>Подбор мебели и&nbsp;оборудования может проводиться как самостоятельная услуга или в&nbsp;рамках комплексной программы офисной эргономики.</p>
+            <p>Я&nbsp;лично участвую в&nbsp;подборе и&nbsp;формировании рекомендаций для компаний, учитывая особенности рабочих мест, задачи сотрудников и&nbsp;пожелания заказчика.</p>
+          </div>
+          <p class="dpbband__sign">Дмитрий Симкин</p>
+
+          <div class="ddirect">
+            <span class="ddirect__t">Прямой контакт</span>
+            <div class="ddirect__links">
+              <a href="https://t.me/Dmitrii_BS" target="_blank" rel="noopener"><img src="assets/soc/telegram.svg" alt="" width="20" height="20">Написать Дмитрию Симкину в&nbsp;Telegram</a>
+              <a href="mailto:mail@simkin.ru"><img src="assets/soc/email.svg" alt="" width="20" height="20">mail@simkin.ru</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="dform" data-thanks="company" data-channels>
+          <div class="dform__row">
+            <input class="dfield" placeholder="Имя" required>
+            <input class="dfield" placeholder="Компания">
+          </div>
+          <span class="dform__label">Как с&nbsp;вами связаться</span>
+          <div class="dchan" role="group" aria-label="Способ связи">
+            <button type="button" data-ch="tg">Telegram</button>
+            <button type="button" data-ch="max">MAX</button>
+            <button type="button" data-ch="wa">WhatsApp</button>
+            <button type="button" data-ch="mail">Почта</button>
+            <button type="button" data-ch="tel">Телефон</button>
+          </div>
+          <input class="dfield" data-contact hidden>
+          <textarea class="dfield dfield--area" placeholder="Коротко расскажите о рабочих местах, оборудовании и задаче компании"></textarea>
+          <label class="dagree"><input type="checkbox" name="agree" required><i></i><span>Согласие на&nbsp;<a href="kontakty.html#requisites" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+          <button class="dbtn dbtn--brand dform__submit">Обсудить задачу компании</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Дополнительные ссылки -->
+    <nav class="dpbmore" aria-label="Связанные разделы" data-rv style="--d:.08s">
+      <a href="ofisnaya-ergonomika.html#complex" class="dpbmore__link">
+        <span>Комплексная программа офисной эргономики</span>
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+      </a>
+      <a href="ofisnaya-ergonomika.html#new-office" class="dpbmore__link">
+        <span>Сопровождение новых офисов</span>
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+      </a>
+      <a href="ergonomichnye-resheniya.html" class="dpbmore__link">
+        <span>Эргономичные решения</span>
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+      </a>
+    </nav>
+  </div>
+</section>
+
+<!-- ============ ОБЩЕЕ: ПОДВАЛ ============ -->
+<footer id="contacts">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="index.html" class="logo"><img src="assets/logo.svg?v=2" alt="Доктор Симкин" width="139" height="44"></a>
+        <p class="foot__about">Авторская система эргономики Доктора Симкина: обучение и&nbsp;практические решения для компаний и&nbsp;частных пользователей.</p>
+      </div>
+
+      <div>
+        <h4>Для компаний</h4>
+        <ul>
+          <li><a href="ofisnaya-ergonomika.html">Офисная эргономика</a></li>
+          <li><a href="promyshlennaya-ergonomika.html">Промышленная эргономика</a></li>
+          <li><a href="kurs-po-ergonomike.html#formats">Корпоративная версия курса</a></li>
+          <li><a href="ergonomika-dlya-kompaniy.html#checkups">Остеопатические чек-апы</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Для себя</h4>
+        <ul>
+          <li><a href="kurs-po-ergonomike.html">Онлайн-курс</a></li>
+          <li><a href="konsultaciya-po-ergonomike.html">Индивидуальная консультация</a></li>
+          <li><a href="ergonomichnye-resheniya.html">Эргономичные решения</a></li>
+          <li><a href="avtorskie-razrabotki.html">Авторские разработки</a></li>
+          <li><a href="stati-po-ergonomike.html">Полезные статьи</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>О проекте</h4>
+        <ul>
+          <li><a href="metod-simkina.html">Метод Симкина</a></li>
+          <li><a href="dmitriy-simkin.html">Дмитрий Симкин</a></li>
+          <li><a href="kontakty.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="mailto:mail@simkin.ru">mail@simkin.ru</a></li>
+          <li><a href="https://t.me/Dmitrii_BS" target="_blank" rel="noopener" class="foot__tg" title="Написать Дмитрию Симкину в Telegram"><img src="assets/soc/telegram.svg" alt="" width="20" height="20">Обучение и сотрудничество</a></li>
+          <li><a href="https://t.me/+79216573909" target="_blank" rel="noopener" class="foot__tg" title="Написать специалисту в Telegram"><img src="assets/soc/telegram.svg" alt="" width="20" height="20">Подбор мебели и&nbsp;оборудования</a></li>
+        </ul>
+        <button class="foot__cb" data-open>Обратный звонок</button>
+      </div>
+    </div>
+
+    <div class="foot__bar">
+      <div class="clinic">Запись на остеопатический и другие медицинские приемы&nbsp;– на&nbsp;сайте Клиники Доктора Симкина <a href="https://doctorsimkin.ru">DoctorSimkin.ru</a></div>
+      <div class="soc">
+      <a href="https://vk.com/doctorsimkin" target="_blank" rel="noopener" aria-label="ВКонтакте" title="ВКонтакте"><img src="assets/soc/vk.svg" alt="" width="22" height="22"><span>ВКонтакте</span></a>
+      <a href="https://t.me/doctorsimkin" target="_blank" rel="noopener" aria-label="Telegram-канал" title="Telegram-канал"><img src="assets/soc/telegram.svg" alt="" width="22" height="22"><span>Telegram</span></a>
+      <a href="https://max.ru/id7802476076_biz" target="_blank" rel="noopener" aria-label="MAX-канал" title="MAX-канал"><img src="assets/soc/max.svg" alt="" width="22" height="22"><span>MAX</span></a>
+      <a href="https://youtube.com/@doctorsimkin" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><img src="assets/soc/youtube.svg" alt="" width="22" height="22"><span>YouTube</span></a>
+      <a href="https://rutube.ru/channel/39326891/" target="_blank" rel="noopener" aria-label="RUTUBE" title="RUTUBE"><img src="assets/soc/rutube.svg" alt="" width="22" height="22"><span>RUTUBE</span></a>
+      </div>
+    </div>
+
+    <div class="foot__bottom">
+      <span>© 2026 Simkin.ru · <a href="kontakty.html#requisites">Реквизиты</a></span>
+      <span><a href="#">Политика конфиденциальности</a> · <a href="#">Согласие на обработку данных</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ ВСПЛЫВАЮЩЕЕ ОКНО: ОТЗЫВ РОСНАНО ============ -->
+<div class="modal" id="review-rosnano-modal">
+  <div class="modal__back" data-close></div>
+  <div class="modal__box dpbrev-modal__box" role="dialog" aria-modal="true" aria-labelledby="rosnanoRevTitle">
+    <button class="modal__x" data-close aria-label="Закрыть">&times;</button>
+    <h2 id="rosnanoRevTitle">Отзыв компании РОСНАНО</h2>
+    <img class="dpbrev-modal__img" src="assets/reviews/rosnano.jpg" alt="Благодарственное письмо компании РОСНАНО" loading="lazy" decoding="async">
+    <div class="dpbrev-modal__foot">
+      <span>Семинар по&nbsp;эргономике и&nbsp;подбор офисной мебели</span>
+      <a href="ergonomika-dlya-kompaniy.html#reviews">Все отзывы компаний →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ОБЩЕЕ: ВСПЛЫВАЮЩЕЕ ОКНО «ОБРАТНЫЙ ЗВОНОК» ============ -->
+<div class="modal" id="callback">
+  <div class="modal__back" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="cbTitle">
+    <button class="modal__x" data-close aria-label="Закрыть">&times;</button>
+    <h2 id="cbTitle">Обратный звонок</h2>
+    <p>Оставьте номер телефона&nbsp;– перезвоним и&nbsp;ответим на&nbsp;ваши вопросы.</p>
+    <form class="mform" onsubmit="return false">
+      <input class="mfield" placeholder="Имя">
+      <input class="mfield" placeholder="Телефон">
+      <input class="mfield" placeholder="Удобное время">
+      <label class="magree"><input type="checkbox" name="agree" required><i></i><span>Согласие на&nbsp;<a href="kontakty.html#requisites" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+      <button class="btn btn--fill">Жду звонка</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ ОБЩЕЕ: ВСПЛЫВАЮЩЕЕ ОКНО «ОБСУДИТЬ ЗАДАЧУ» (для компаний) ============ -->
+<div class="modal" id="discuss">
+  <div class="modal__back" data-close></div>
+  <div class="modal__box modal__box--wide" role="dialog" aria-modal="true" aria-labelledby="dsTitle">
+    <button class="modal__x" data-close aria-label="Закрыть">&times;</button>
+    <h2 id="dsTitle">Обсудить задачу компании</h2>
+    <p>Расскажите коротко о&nbsp;задаче&nbsp;– свяжемся с&nbsp;вами, уточним детали и&nbsp;предложим подходящий формат работы.</p>
+    <form class="mform mform--2" data-thanks="company" data-channels>
+      <input class="mfield" placeholder="Имя" required>
+      <input class="mfield" placeholder="Компания">
+      <div class="mform__full">
+        <span class="dform__label" style="color:var(--navy-2)">Как с&nbsp;вами связаться</span>
+        <div class="dchan" role="group" aria-label="Способ связи" style="margin-top:8px">
+          <button type="button" data-ch="tg">Telegram</button>
+          <button type="button" data-ch="max">MAX</button>
+          <button type="button" data-ch="wa">WhatsApp</button>
+          <button type="button" data-ch="mail">Почта</button>
+          <button type="button" data-ch="tel">Телефон</button>
+        </div>
+      </div>
+      <input class="mfield mform__full" data-contact hidden>
+      <textarea class="mfield mform__full" placeholder="Коротко расскажите о рабочих местах, оборудовании и задаче компании"></textarea>
+      <label class="magree mform__full"><input type="checkbox" name="agree" required><i></i><span>Согласие на&nbsp;<a href="kontakty.html#requisites" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+      <button class="btn btn--fill mform__full">Обсудить задачу компании</button>
+    </form>
+    <p class="mspec">Или напрямую: <a href="https://t.me/Dmitrii_BS" target="_blank" rel="noopener"><img src="assets/soc/telegram.svg" alt="" width="18" height="18">Написать Дмитрию Симкину в&nbsp;Telegram</a></p>
+  </div>
+</div>
+
+<script src="../script.js?v=41"></script>
+<script>
+/* Интерактивная подсветка элементов системы рабочего места (Блок 3) */
+(function(){
+  var svg = document.getElementById('workstationSvg');
+  var list = document.getElementById('workstationList');
+  if(!svg || !list) return;
+
+  var parts = [].slice.call(svg.querySelectorAll('[data-part]'));
+  var pins  = [].slice.call(svg.querySelectorAll('[data-pin]'));
+  var btns  = [].slice.call(list.querySelectorAll('[data-select]'));
+  var locked = null;
+
+  function render(id){
+    svg.classList.toggle('has-active', !!id);
+    parts.forEach(function(el){ el.classList.toggle('is-on', el.getAttribute('data-part') === id); });
+    pins.forEach(function(el){ el.classList.toggle('is-on', el.getAttribute('data-pin') === id); });
+    btns.forEach(function(el){
+      var on = el.getAttribute('data-select') === id;
+      el.classList.toggle('is-on', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function toggle(id){
+    locked = (locked === id) ? null : id;
+    render(locked);
+  }
+
+  btns.forEach(function(btn){
+    var id = btn.getAttribute('data-select');
+    btn.addEventListener('click', function(){ toggle(id); });
+    btn.addEventListener('mouseenter', function(){ if(!locked) render(id); });
+    btn.addEventListener('mouseleave', function(){ if(!locked) render(null); });
+  });
+
+  pins.forEach(function(pin){
+    var id = pin.getAttribute('data-pin');
+    pin.addEventListener('click', function(){ toggle(id); });
+    pin.addEventListener('mouseenter', function(){ if(!locked) render(id); });
+    pin.addEventListener('mouseleave', function(){ if(!locked) render(null); });
+    pin.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(id); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
