@@ -358,46 +358,78 @@
 .dpbsteps__note p{margin:0;font-size:15.5px;line-height:1.56;color:var(--navy);font-weight:500;max-width:52em}
 
 /* ========= БЛОК 6. ОПЫТ РАБОТЫ С КОМПАНИЯМИ (КЕЙС РОСНАНО) ========= */
+#case-rosnano .dh2__soft{display:block}
 .dpbcase{
   margin-top:clamp(28px,3vw,42px);
   background:#fff;border:1px solid var(--d-line);border-radius:30px;overflow:hidden;
-  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
   box-shadow:0 14px 38px rgba(35,43,62,.05);
 }
 .dpbcase__media{
   margin:0;display:flex;flex-direction:column;background:var(--tint);
   border-right:1px solid var(--d-line);
 }
-.dpbcase__img{flex:1 1 auto;min-height:320px;overflow:hidden;background:#e4eaf4}
+.dpbcase__img{flex:1 1 auto;min-height:360px;overflow:hidden;background:#e4eaf4}
 .dpbcase__img img{
-  display:block;width:100%;height:100%;object-fit:cover;object-position:58% 35%;
+  display:block;width:100%;height:100%;object-fit:cover;object-position:56% 14%;
 }
 .dpbcase__media figcaption{
-  padding:14px 22px;font-size:14px;line-height:1.45;color:var(--navy-2);
+  padding:14px 22px;font-size:13.5px;line-height:1.45;color:var(--navy-2);
   background:#fff;border-top:1px solid var(--d-line);
+  display:flex;align-items:center;gap:10px;
+}
+.dpbcase__media figcaption::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--brand);
+  opacity:.7;flex:0 0 auto;
 }
 .dpbcase__body{
   padding:clamp(28px,3.4vw,44px);
   display:flex;flex-direction:column;justify-content:space-between;gap:22px;
 }
+.dpbcase__quote-mark{
+  display:block;width:28px;height:21px;background:var(--brand);opacity:.26;margin-bottom:14px;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15.6C0 6.9 4.6 1.7 13.2 0l1.6 3.9C10 5.4 7.6 8.3 7.4 12.2H14V26zm19.2 0V15.6C19.2 6.9 23.8 1.7 32.4 0L34 3.9c-4.8 1.5-7.2 4.4-7.4 8.3h6.6V26z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15.6C0 6.9 4.6 1.7 13.2 0l1.6 3.9C10 5.4 7.6 8.3 7.4 12.2H14V26zm19.2 0V15.6C19.2 6.9 23.8 1.7 32.4 0L34 3.9c-4.8 1.5-7.2 4.4-7.4 8.3h6.6V26z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
 .dpbcase__copy{display:flex;flex-direction:column;gap:14px}
-.dpbcase__copy p{margin:0;font-size:16px;line-height:1.64;color:var(--navy-2)}
-.dpbcase__copy p:first-child{color:var(--navy);font-weight:500}
+.dpbcase__copy p{margin:0;font-size:15.5px;line-height:1.62;color:var(--navy-2)}
+.dpbcase__copy p:first-child{font-size:17px;line-height:1.55;color:var(--navy);font-weight:500}
+.dpbcase__result{
+  margin-top:4px;padding:14px 18px;border-radius:16px;
+  background:var(--tint);border:1px solid rgba(26,95,224,.14);
+  border-left:3px solid var(--brand);
+  font-size:15px !important;line-height:1.58 !important;color:var(--navy) !important;font-weight:500;
+}
 .dpbcase__meta{
   padding-top:18px;border-top:1px solid var(--d-line);
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
 }
 .dpbcase__sign strong{display:block;font-size:16px;font-weight:600;color:var(--navy)}
-.dpbcase__sign span{display:block;font-size:13.5px;color:var(--navy-2);margin-top:2px}
+.dpbcase__sign span{display:block;font-size:13.5px;color:var(--navy-3);margin-top:2px}
 .dpbcase__review{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:11px 18px;border-radius:100px;
+  display:inline-flex;align-items:center;gap:12px;
+  padding:8px 16px 8px 8px;border-radius:16px;
   background:var(--tint);border:1px solid rgba(26,95,224,.2);
-  color:var(--brand);font-size:14.5px;font-weight:600;text-decoration:none;cursor:pointer;
-  transition:background .18s var(--ease),border-color .18s var(--ease),gap .18s var(--ease);
+  color:var(--navy);font:inherit;text-align:left;cursor:pointer;
+  transition:background .18s var(--ease),border-color .18s var(--ease),transform .18s var(--ease),box-shadow .18s var(--ease);
 }
-.dpbcase__review:hover{background:#edf3ff;border-color:var(--brand);gap:11px}
-.dpbcase__review svg{width:16px;height:16px}
+.dpbcase__review:hover{
+  background:#edf3ff;border-color:var(--brand);transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(26,95,224,.1);
+}
+.dpbcase__review-thumb{
+  width:36px;height:48px;border-radius:7px;object-fit:cover;
+  border:1px solid rgba(35,43,62,.14);background:#fff;flex:0 0 auto;
+  box-shadow:0 3px 8px rgba(35,43,62,.1);
+}
+.dpbcase__review-txt{display:flex;flex-direction:column;gap:2px}
+.dpbcase__review-txt b{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:14px;font-weight:600;color:var(--brand);line-height:1.2;
+}
+.dpbcase__review-txt small{font-size:12px;color:var(--navy-2);line-height:1.2}
+.dpbcase__review svg{width:15px;height:15px;transition:transform .18s var(--ease)}
+.dpbcase__review:hover svg{transform:translateX(3px)}
 
 /* Модалка скана отзыва РОСНАНО */
 .dpbrev-modal__box{max-width:740px;padding:24px 24px 20px}
@@ -855,7 +887,7 @@
   <div class="dwrap">
     <div class="dhead">
       <span class="deyebrow" data-rv>Опыт работы с компаниями</span>
-      <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">РОСНАНО&nbsp;— <span class="dh2__soft">подбор мебели и&nbsp;обучение сотрудников</span></h2>
+      <h2 class="dh2" data-rv style="--d:.06s">РОСНАНО&nbsp;— <span class="dh2__soft">подбор мебели и&nbsp;обучение сотрудников</span></h2>
     </div>
 
     <div class="dpbcase" data-rv style="--d:.1s">
@@ -868,20 +900,26 @@
       </figure>
 
       <div class="dpbcase__body">
-        <div class="dpbcase__copy">
-          <p>По&nbsp;моим рекомендациям для компании РОСНАНО были подобраны офисные кресла как для рядовых сотрудников, так и&nbsp;для руководителей компании.</p>
-          <p>При этом компания применила интересный подход к&nbsp;мотивации персонала: все сотрудники, прошедшие обучение эргономике, получили новые офисные кресла в&nbsp;качестве поощрения.</p>
-          <p>Таким образом, закупка мебели была объединена с&nbsp;обучением сотрудников принципам эргономики и&nbsp;правильной организации рабочих мест.</p>
+        <div>
+          <span class="dpbcase__quote-mark" aria-hidden="true"></span>
+          <div class="dpbcase__copy">
+            <p>По&nbsp;моим рекомендациям для компании РОСНАНО были подобраны офисные кресла как для рядовых сотрудников, так и&nbsp;для руководителей компании.</p>
+            <p>При этом компания применила интересный подход к&nbsp;мотивации персонала: все сотрудники, прошедшие обучение эргономике, получили новые офисные кресла в&nbsp;качестве поощрения.</p>
+            <p class="dpbcase__result">Таким образом, закупка мебели была объединена с&nbsp;обучением сотрудников принципам эргономики и&nbsp;правильной организации рабочих мест.</p>
+          </div>
         </div>
 
         <div class="dpbcase__meta">
           <div class="dpbcase__sign">
             <strong>Дмитрий Симкин</strong>
-            <span>автор системы эргономики</span>
+            <span>Автор системы эргономики</span>
           </div>
           <button type="button" class="dpbcase__review" data-open="review-rosnano-modal">
-            Посмотреть отзыв компании
-            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+            <img class="dpbcase__review-thumb" src="assets/reviews/rosnano-sm.jpg" alt="" width="72" height="96" loading="lazy" decoding="async">
+            <span class="dpbcase__review-txt">
+              <b>Посмотреть отзыв компании <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></b>
+              <small>Благодарственное письмо РОСНАНО</small>
+            </span>
           </button>
         </div>
       </div>
