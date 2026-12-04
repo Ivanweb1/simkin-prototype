@@ -275,14 +275,15 @@
   content:"";position:absolute;left:0;top:28px;bottom:28px;width:4px;border-radius:0 4px 4px 0;
   background:var(--brand);
 }
-.dpbquote__top{display:flex;flex-direction:column;gap:16px}
+.dpbquote__top{display:flex;flex-direction:column;gap:18px}
 .dpbquote__mark{
-  font-family:'Manrope',sans-serif;font-size:56px;line-height:.7;font-weight:800;
-  color:var(--brand);opacity:.22;user-select:none;
+  display:block;width:34px;height:26px;background:var(--brand);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15.6C0 6.9 4.6 1.7 13.2 0l1.6 3.9C10 5.4 7.6 8.3 7.4 12.2H14V26zm19.2 0V15.6C19.2 6.9 23.8 1.7 32.4 0L34 3.9c-4.8 1.5-7.2 4.4-7.4 8.3h6.6V26z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15.6C0 6.9 4.6 1.7 13.2 0l1.6 3.9C10 5.4 7.6 8.3 7.4 12.2H14V26zm19.2 0V15.6C19.2 6.9 23.8 1.7 32.4 0L34 3.9c-4.8 1.5-7.2 4.4-7.4 8.3h6.6V26z'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 .dpbquote blockquote{
   margin:0;
-  font-size:clamp(24px,2.2vw,32px);font-weight:600;line-height:1.28;
+  font-size:clamp(24px,2.2vw,32px);font-weight:600;line-height:1.26;
   letter-spacing:-.025em;color:var(--navy);text-wrap:balance;
 }
 .dpbquote blockquote em{font-style:normal;color:var(--brand)}
@@ -290,54 +291,71 @@
   padding-top:20px;border-top:1px solid var(--d-line);
   display:flex;align-items:center;gap:14px;
 }
-.dpbquote__ava{
-  width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%;
-  border:1px solid var(--d-line);flex:0 0 auto;background:var(--tint);
-}
-.dpbquote__author-txt{display:flex;flex-direction:column;gap:2px}
-.dpbquote__author strong{font-size:16px;font-weight:600;color:var(--navy)}
-.dpbquote__author span{font-size:13.5px;color:var(--navy-2)}
+.dpbquote__author b{display:block;font-size:16px;font-weight:600;color:var(--navy)}
+.dpbquote__author small{display:block;margin-top:2px;font-size:14px;color:var(--navy-3)}
 
-/* ========= БЛОК 5. КАК ПРОХОДИТ РАБОТА (4 ЭТАПА — ЛАКОНИЧНЫЙ ТАЙМЛАЙН) ========= */
+/* ========= БЛОК 5. КАК ПРОХОДИТ РАБОТА (4 ЭТАПА В РЯД, ЛИНИЯ 01 → 04 БЕЗ ХВОСТА) ========= */
+#process .dh2__soft{display:block}
 .dpbsteps{
   margin-top:clamp(28px,3.2vw,44px);
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:clamp(18px,2.2vw,28px);
+  gap:16px;align-items:stretch;
+}
+.dpbstep{
   position:relative;
+  background:var(--tint);border:1px solid var(--d-line);border-radius:24px;
+  padding:24px 22px 26px;
+  display:flex;flex-direction:column;gap:12px;
+  transition:background .22s var(--ease),box-shadow .22s var(--ease),transform .22s var(--ease);
 }
-.dpbsteps::before{
-  content:"";position:absolute;left:22px;right:22px;top:22px;height:1.5px;
-  background:linear-gradient(90deg,var(--brand) 0%,rgba(26,95,224,.22) 100%);
-  pointer-events:none;
+.dpbstep:hover{background:#fff;box-shadow:0 12px 30px rgba(35,43,62,.05);transform:translateY(-2px)}
+/* Аккуратная соединительная линия и стрелка строго между 01 → 02 → 03 → 04 */
+.dpbstep:not(:last-child)::after{
+  content:"";position:absolute;top:41px;right:-12px;width:8px;height:8px;
+  border-top:2px solid var(--brand);border-right:2px solid var(--brand);
+  transform:rotate(45deg);z-index:2;opacity:.7;pointer-events:none;
 }
-.dpbstep{position:relative;padding-top:0;display:flex;flex-direction:column;gap:14px}
+.dpbstep__head{
+  display:flex;align-items:center;gap:12px;margin-bottom:2px;
+}
 .dpbstep__num{
-  position:relative;z-index:1;
-  width:44px;height:44px;border-radius:14px;
-  background:#fff;border:1.5px solid rgba(26,95,224,.28);color:var(--brand);
-  font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums;
+  position:relative;z-index:1;flex:0 0 auto;
+  width:42px;height:42px;border-radius:13px;
+  background:#fff;border:1px solid var(--d-line);color:var(--brand);
+  font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;
   display:grid;place-items:center;
-  box-shadow:0 6px 16px rgba(26,95,224,.08);
 }
+.dpbstep__line{
+  flex:1 1 auto;height:1.5px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(26,95,224,.34) 0%,rgba(26,95,224,.08) 100%);
+}
+.dpbstep:last-child .dpbstep__line{display:none}
+.dpbstep:last-child{
+  background:#edf3ff;border-color:rgba(26,95,224,.28);
+  box-shadow:0 10px 28px rgba(26,95,224,.06);
+}
+.dpbstep:last-child:hover{background:#edf3ff}
 .dpbstep:last-child .dpbstep__num{background:var(--brand);border-color:var(--brand);color:#fff}
 .dpbstep h3{
-  margin:2px 0 0;font-size:18.5px;font-weight:600;line-height:1.26;
+  margin:0;font-size:18px;font-weight:600;line-height:1.26;
   letter-spacing:-.015em;color:var(--navy);
 }
-.dpbstep p{margin:0;font-size:15px;line-height:1.58;color:var(--navy-2)}
+.dpbstep p{margin:0;font-size:14.5px;line-height:1.58;color:var(--navy-2)}
 
 .dpbsteps__note{
-  margin-top:clamp(28px,3vw,38px);
-  padding:20px 26px;border-radius:20px;
-  background:var(--tint);border:1px solid var(--d-line);
+  margin-top:18px;
+  padding:20px 26px;border-radius:22px;
+  background:#fff;border:1px solid var(--d-line);
+  border-left:3.5px solid var(--brand);
   display:flex;align-items:center;gap:16px;
+  box-shadow:0 8px 24px rgba(35,43,62,.03);
 }
 .dpbsteps__note-ico{
-  width:42px;height:42px;border-radius:12px;background:#fff;color:var(--brand);
+  width:42px;height:42px;border-radius:12px;background:var(--tint);color:var(--brand);
   border:1px solid rgba(26,95,224,.14);display:grid;place-items:center;flex:0 0 auto;
 }
 .dpbsteps__note-ico svg{width:20px;height:20px}
-.dpbsteps__note p{margin:0;font-size:15.5px;line-height:1.55;color:var(--navy);font-weight:500}
+.dpbsteps__note p{margin:0;font-size:15.5px;line-height:1.56;color:var(--navy);font-weight:500;max-width:52em}
 
 /* ========= БЛОК 6. ОПЫТ РАБОТЫ С КОМПАНИЯМИ (КЕЙС РОСНАНО) ========= */
 .dpbcase{
@@ -440,8 +458,8 @@
   .dpbwhen__intro{position:static}
   .dpbsys{grid-template-columns:1fr}
   .dpbeff{grid-template-columns:1fr}
-  .dpbsteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-  .dpbsteps::before{display:none}
+  .dpbsteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .dpbstep:not(:last-child)::after,.dpbstep__line{display:none}
   .dpbcase{grid-template-columns:1fr}
   .dpbcase__media{border-right:0;border-bottom:1px solid var(--d-line)}
   .dpbcase__img{min-height:0;aspect-ratio:16/10}
@@ -759,17 +777,17 @@
         </div>
       </div>
 
-      <!-- Светлая редакционная карточка с цитатой, без фотографии мебели -->
+      <!-- Светлая редакционная карточка с цитатой в фирменном стиле .dvoice, без фотографии мебели -->
       <aside class="dpbquote" data-rv style="--d:.1s" aria-label="Цитата Дмитрия Симкина">
         <div class="dpbquote__top">
-          <span class="dpbquote__mark" aria-hidden="true">«»</span>
-          <blockquote>«Выбирать нужно красивое из&nbsp;удобного, <em>а&nbsp;не&nbsp;удобное из&nbsp;красивого</em>».</blockquote>
+          <span class="dpbquote__mark" aria-hidden="true"></span>
+          <blockquote>Выбирать нужно красивое из&nbsp;удобного, <em>а&nbsp;не&nbsp;удобное из&nbsp;красивого</em>.</blockquote>
         </div>
         <div class="dpbquote__author">
-          <img class="dpbquote__ava" src="assets/photo/ds-profile.jpg" alt="Дмитрий Симкин" width="104" height="104" loading="lazy" decoding="async">
-          <div class="dpbquote__author-txt">
-            <strong>Дмитрий Симкин</strong>
-            <span>автор системы эргономики</span>
+          <span class="dvoice__ava"><img src="assets/hero.jpg" alt="Дмитрий Симкин" width="250" height="141" loading="lazy" decoding="async"></span>
+          <div>
+            <b>Дмитрий Симкин</b>
+            <small>Автор системы эргономики</small>
           </div>
         </div>
       </aside>
@@ -782,30 +800,42 @@
   <div class="dwrap">
     <div class="dhead">
       <span class="deyebrow" data-rv>Как проходит работа</span>
-      <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">От&nbsp;оценки потребностей <span class="dh2__soft">до&nbsp;практического решения</span></h2>
+      <h2 class="dh2" data-rv style="--d:.06s">От&nbsp;оценки потребностей <span class="dh2__soft">до&nbsp;практического решения</span></h2>
     </div>
 
     <div class="dpbsteps" data-rv style="--d:.1s">
       <article class="dpbstep">
-        <div class="dpbstep__num">01</div>
+        <div class="dpbstep__head">
+          <div class="dpbstep__num">01</div>
+          <span class="dpbstep__line" aria-hidden="true"></span>
+        </div>
         <h3>Анализируем имеющееся оборудование</h3>
         <p>Оцениваем возможности и&nbsp;ограничения мебели и&nbsp;других элементов рабочих мест.</p>
       </article>
 
       <article class="dpbstep">
-        <div class="dpbstep__num">02</div>
+        <div class="dpbstep__head">
+          <div class="dpbstep__num">02</div>
+          <span class="dpbstep__line" aria-hidden="true"></span>
+        </div>
         <h3>Определяем потребности</h3>
         <p>Учитываем индивидуальные особенности сотрудников, рабочие задачи и&nbsp;возникающие проблемы.</p>
       </article>
 
       <article class="dpbstep">
-        <div class="dpbstep__num">03</div>
+        <div class="dpbstep__head">
+          <div class="dpbstep__num">03</div>
+          <span class="dpbstep__line" aria-hidden="true"></span>
+        </div>
         <h3>Формируем рекомендации</h3>
         <p>Определяем, что можно улучшить без дополнительных закупок, а&nbsp;где необходимы замена или приобретение оборудования.</p>
       </article>
 
       <article class="dpbstep">
-        <div class="dpbstep__num">04</div>
+        <div class="dpbstep__head">
+          <div class="dpbstep__num">04</div>
+          <span class="dpbstep__line" aria-hidden="true"></span>
+        </div>
         <h3>Помогаем с&nbsp;выбором оборудования</h3>
         <p>Подбираем подходящие модели мебели и&nbsp;оборудования, определяем требования к&nbsp;их&nbsp;настройке и&nbsp;размещению на&nbsp;рабочих местах.</p>
       </article>
