@@ -178,24 +178,6 @@
 }
 @media (prefers-reduced-motion:reduce){.dpbsys__hotspot.is-on::after{animation:none}}
 
-.dpbsys__bar{
-  position:absolute;left:18px;right:18px;bottom:18px;z-index:5;
-  display:flex;align-items:center;gap:12px;
-  padding:11px 16px;border-radius:16px;
-  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1px solid rgba(35,43,62,.08);
-  box-shadow:0 8px 24px rgba(35,43,62,.08);
-  pointer-events:none;
-}
-.dpbsys__bar-num{
-  width:26px;height:26px;border-radius:8px;background:var(--brand);color:#fff;
-  font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;
-  display:grid;place-items:center;flex:0 0 auto;
-}
-.dpbsys__bar-txt{
-  font-size:13.5px;line-height:1.35;font-weight:600;color:var(--navy);
-}
-
 .dpbsys__list{
   list-style:none;margin:0;padding:0;
   display:flex;flex-direction:column;justify-content:space-between;
@@ -536,9 +518,6 @@
   .dpbwhen__list li{font-size:15px;padding:14px 0}
   .dpbsys__visual{border-radius:22px}
   .dpbsys__hotspot{width:28px;height:28px;font-size:10.5px}
-  .dpbsys__bar{left:10px;right:10px;bottom:10px;padding:9px 12px;border-radius:12px;gap:9px}
-  .dpbsys__bar-num{width:22px;height:22px;font-size:10.5px;border-radius:6px}
-  .dpbsys__bar-txt{font-size:12.5px}
   .dpbsys__btn{padding:13px 10px 13px 14px}
   .dpbsys__txt{font-size:14.5px}
   .dpbsys__foot{padding:18px 20px;border-radius:18px;flex-direction:column;align-items:flex-start;gap:12px}
@@ -728,11 +707,6 @@
           <button type="button" class="dpbsys__hotspot" data-pin="6" style="left:61%;top:33%" aria-label="06. Подставка для документов">06</button>
           <button type="button" class="dpbsys__hotspot" data-pin="6" style="left:47%;top:77%" aria-label="06. Подставка для ног">06</button>
           <button type="button" class="dpbsys__hotspot" data-pin="7" style="left:83%;top:55%" aria-label="07. Поясничные поддержки и другие эргономические аксессуары">07</button>
-        </div>
-
-        <div class="dpbsys__bar" aria-live="polite">
-          <span class="dpbsys__bar-num" id="wsBarNum">01</span>
-          <span class="dpbsys__bar-txt" id="wsBarTxt">Офисные кресла и&nbsp;альтернативные варианты сидений</span>
         </div>
       </div>
 
@@ -1143,16 +1117,12 @@
 (function(){
   var stage = document.getElementById('workstationStage');
   var list  = document.getElementById('workstationList');
-  var barN  = document.getElementById('wsBarNum');
-  var barT  = document.getElementById('wsBarTxt');
   if(!stage || !list) return;
 
   var pins = [].slice.call(stage.querySelectorAll('[data-pin]'));
   var btns = [].slice.call(list.querySelectorAll('[data-select]'));
-  var current = '1';
 
   function select(id){
-    current = id;
     pins.forEach(function(el){
       el.classList.toggle('is-on', el.getAttribute('data-pin') === id);
     });
@@ -1160,11 +1130,6 @@
       var on = el.getAttribute('data-select') === id;
       el.classList.toggle('is-on', on);
       el.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if(on && barN && barT){
-        barN.textContent = ('0' + id).slice(-2);
-        var txt = el.querySelector('.dpbsys__txt');
-        if(txt) barT.textContent = txt.textContent.replace(/\.$/, '');
-      }
     });
   }
 
