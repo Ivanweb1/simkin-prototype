@@ -4405,3 +4405,21 @@ a.dprod:hover h3{color:var(--brand)}
   .d header::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;
     background:inherit;pointer-events:none}
 }
+
+/* Заметная плашка-переход на связанную статью (например, «Как выбрать ортопедическую подушку») */
+.dart-guide{display:flex;align-items:center;justify-content:space-between;gap:28px;
+  margin-top:clamp(24px,2.8vw,36px);padding:26px 32px;border-radius:24px;
+  background:#fff;border:1px solid var(--d-line);box-shadow:0 8px 24px rgba(17,33,59,.04)}
+.dsec:not(.dsec--tint) .dart-guide{background:var(--tint);box-shadow:none}
+.dart-guide__body{min-width:0;max-width:680px}
+.dart-guide__eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--brand);margin-bottom:6px}
+.dart-guide__title{font-family:var(--d-disp);font-size:clamp(20px,1.8vw,24px);font-weight:700;
+  line-height:1.25;letter-spacing:-.015em;color:var(--navy);margin:0 0 6px}
+.dart-guide__txt{font-size:16px;line-height:1.55;color:var(--navy-2);margin:0}
+.dart-guide__act{flex:0 0 auto}
+@media (max-width:720px){
+  .dart-guide{flex-direction:column;align-items:flex-start;gap:18px;padding:22px 20px}
+  .dart-guide__act{width:100%}
+  .dart-guide__act .dbtn{width:100%;justify-content:center}
+}
