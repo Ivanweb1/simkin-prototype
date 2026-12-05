@@ -15,9 +15,9 @@
 <link rel="stylesheet" href="design.css?v=339">
 <style>
 /* Локальные стили для статьи о выборе ортопедической подушки */
-.art-author-top{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--d-line)}
-.art-author-top .dvoice__ava{width:46px;height:46px;flex:0 0 46px}
-.art-author-top b{display:block;font-size:15px;font-weight:700;color:var(--navy);line-height:1.3}
+.art-author-top{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--d-line)}
+.art-author-top .dvoice__ava{width:48px;height:48px;flex:0 0 48px}
+.art-author-top b{display:block;font-size:15px;font-weight:700;color:var(--navy);line-height:1.25;margin-bottom:2px}
 .art-author-top small{display:block;font-size:13.5px;color:var(--navy-2);line-height:1.35}
 
 .d .prose .art-fig{margin:28px 0 32px;padding:0;background:var(--tint);border:1px solid var(--d-line);border-radius:24px;overflow:hidden}
@@ -34,30 +34,47 @@
 .d .prose .dstep h3 + p{margin-top:10px}
 
 .d .prose .art-callout{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 28px;margin:24px 0 32px;background:var(--tint);border:1px solid var(--d-line);border-radius:24px}
-.d .prose .art-callout--prod{display:grid;grid-template-columns:136px minmax(0,1fr);align-items:center;gap:24px;padding:20px 24px}
-.d .prose .art-callout__img{width:136px;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--d-line)}
-.d .prose .art-callout__img img{width:100%;height:100%;object-fit:cover;display:block}
+.d .prose .art-callout--prod{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:stretch;gap:0;padding:0;overflow:hidden;text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.d .prose .art-callout--prod:hover{border-color:rgba(21,94,239,.35);box-shadow:0 10px 28px rgba(17,33,59,.06);transform:translateY(-1px)}
+.d .prose .art-callout--prod .art-callout__img{width:auto;aspect-ratio:auto;border-radius:0;border:0;border-right:1px solid var(--d-line);background:#fff;display:flex;align-items:center;justify-content:center;padding:12px}
+.d .prose .art-callout--prod .art-callout__img img{width:100%;height:auto;object-fit:contain;display:block}
+.d .prose .art-callout--prod .art-callout__body{padding:22px 28px;display:flex;flex-direction:column;justify-content:center}
 .d .prose .art-callout__body{min-width:0}
-.d .prose .art-callout__eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
-.d .prose .art-callout__title{font-family:var(--d-disp);font-size:20px;font-weight:700;line-height:1.25;color:var(--navy);margin:0 0 8px}
-.d .prose .art-callout__txt{font-size:15.5px;line-height:1.55;color:var(--navy-2);margin:0 0 14px}
+.d .prose .art-callout__eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:6px;line-height:1.2}
+.d .prose p.art-callout__title{font-family:var(--d-disp);font-size:20px;font-weight:700;line-height:1.25;color:var(--navy);margin:0 0 6px}
+.d .prose p.art-callout__txt{font-size:15.5px;line-height:1.5;color:var(--navy-2);margin:0}
+.d .prose .art-callout .dlink{margin:14px 0 0;padding-top:0;align-self:flex-start}
 .d .prose .art-callout__act{flex:0 0 auto}
 
-.d .prose .art-author{display:flex;align-items:center;gap:20px;padding:24px 26px;margin:40px 0 0;background:var(--tint);border:1px solid var(--d-line);border-radius:24px}
-.d .prose .art-author .dvoice__ava{width:64px;height:64px;flex:0 0 64px}
+.d .prose .art-author{display:flex;align-items:flex-start;gap:20px;padding:24px 28px;margin:36px 0 0;background:var(--tint);border:1px solid var(--d-line);border-radius:24px}
+.d .prose .art-author .dvoice__ava{width:68px;height:68px;flex:0 0 68px;margin-top:2px}
 .d .prose .art-author__body{min-width:0}
-.d .prose .art-author__lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-2);margin-bottom:4px}
-.d .prose .art-author__name{font-family:var(--d-disp);font-size:20px;font-weight:700;color:var(--navy);margin:0 0 4px}
-.d .prose .art-author__role{font-size:15px;line-height:1.5;color:var(--navy-2);margin:0 0 10px}
+.d .prose .art-author__lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:4px;line-height:1.2}
+.d .prose p.art-author__name{font-family:var(--d-disp);font-size:20px;font-weight:700;color:var(--navy);margin:0 0 6px;line-height:1.25}
+.d .prose p.art-author__role{font-size:15.5px;line-height:1.5;color:var(--navy-2);margin:0;max-width:52ch}
+.d .prose .art-author .dlink{margin:14px 0 0;padding-top:0}
+
+.d .prose .foot__msg{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-top:32px;padding-top:22px;border-top:1px solid var(--d-line)}
+.d .prose .foot__msg-t{flex:0 0 auto;width:auto;margin:0 4px 0 0;font-size:15px;font-weight:500;color:var(--navy-2)}
+.d .prose .foot__msg a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;transition:transform .15s,opacity .15s}
+.d .prose .foot__msg a:hover{transform:translateY(-1px);opacity:.88}
+.d .prose .foot__msg img{width:24px;height:24px;display:block}
 
 .dk-band__act--2{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
 
 @media (max-width:720px){
+  .art-author-top{align-items:flex-start;gap:12px;margin-top:18px;padding-top:16px}
+  .art-author-top .dvoice__ava{width:44px;height:44px;flex:0 0 44px;margin-top:2px}
+  .art-author-top b{font-size:14.5px}
+  .art-author-top small{font-size:13px;line-height:1.35}
   .d .prose .art-fig--split{grid-template-columns:1fr;gap:16px;padding:16px}
   .d .prose .art-callout{flex-direction:column;align-items:flex-start;gap:16px;padding:20px}
-  .d .prose .art-callout--prod{grid-template-columns:1fr;gap:16px;padding:18px}
-  .d .prose .art-callout__img{width:100%;max-width:220px}
-  .d .prose .art-author{flex-direction:column;align-items:flex-start;padding:20px}
+  .d .prose .art-callout--prod{grid-template-columns:1fr;gap:0;padding:0}
+  .d .prose .art-callout--prod .art-callout__img{border-right:0;border-bottom:1px solid var(--d-line);padding:16px 24px}
+  .d .prose .art-callout--prod .art-callout__img img{max-width:220px;margin:0 auto}
+  .d .prose .art-callout--prod .art-callout__body{padding:18px 20px 20px}
+  .d .prose .art-author{flex-direction:column;align-items:flex-start;gap:14px;padding:20px}
+  .d .prose .art-author .dvoice__ava{width:56px;height:56px;flex:0 0 56px;margin-top:0}
   .dk-band__act--2{flex-direction:column;align-items:stretch}
   .dk-band__act--2 .dbtn{justify-content:center}
 }
@@ -151,7 +168,7 @@
         <p class="dcohero__lead" data-rv style="--d:.12s">Рекомендации врача-остеопата Дмитрия Симкина.</p>
         <div class="art-author-top" data-rv style="--d:.16s">
           <span class="dvoice__ava"><img src="assets/hero.jpg" alt="Дмитрий Симкин" width="250" height="141"></span>
-          <span><b>Дмитрий Симкин</b><small>Врач-остеопат, автор системы эргономики и&nbsp;подушки «Ночная Симфония»</small></span>
+          <span><b>Дмитрий Симкин</b><small>Врач-остеопат, автор подушки «Ночная Симфония»</small></span>
         </div>
       </div>
       <div class="dcohero__media" data-rv style="--d:.06s">
@@ -252,17 +269,17 @@
         </figure>
 
         <!-- Ссылка на товарную страницу подушки «Ночная Симфония» -->
-        <div class="art-callout art-callout--prod">
+        <a href="ortopedicheskaya-podushka.html" class="art-callout art-callout--prod">
           <div class="art-callout__img">
-            <img src="assets/products/symphony.jpg?v=2" alt="Подушка «Ночная Симфония»" width="1440" height="1080" loading="lazy" decoding="async">
+            <img src="assets/products/symphony-white.jpg?v=2" alt="Подушка «Ночная Симфония»" width="1440" height="1080" loading="lazy" decoding="async">
           </div>
           <div class="art-callout__body">
             <span class="art-callout__eyebrow">Авторская разработка</span>
             <p class="art-callout__title">Ортопедическая подушка «Ночная Симфония»</p>
             <p class="art-callout__txt">Конструкция, подбор размера и&nbsp;возможность заказать подушку с&nbsp;консультацией специалиста.</p>
-            <a href="ortopedicheskaya-podushka.html" class="dlink">Подробнее о&nbsp;подушке «Ночная Симфония»<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+            <span class="dlink">Подробнее о&nbsp;подушке «Ночная Симфония»<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span>
           </div>
-        </div>
+        </a>
 
         <!-- Раздел 4 -->
         <h2 id="s4">Как работает ортопедическая подушка?</h2>
