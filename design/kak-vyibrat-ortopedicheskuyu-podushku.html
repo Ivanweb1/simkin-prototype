@@ -16,7 +16,8 @@
 <style>
 /* Локальные стили для статьи о выборе ортопедической подушки */
 .art-author-top{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--d-line)}
-.art-author-top .dvoice__ava{width:48px;height:48px;flex:0 0 48px}
+.art-author-top .dvoice__ava{width:48px;height:48px;flex:0 0 48px;box-shadow:inset 0 0 0 1px rgba(17,33,59,.08)}
+.art-author-top .dvoice__ava img{width:214px;left:-107px;top:-1px}
 .art-author-top b{display:block;font-size:15px;font-weight:700;color:var(--navy);line-height:1.25;margin-bottom:2px}
 .art-author-top small{display:block;font-size:13.5px;color:var(--navy-2);line-height:1.35}
 
@@ -33,21 +34,22 @@
 .d .prose .dstep h3{font-family:var(--d-disp);font-size:20px;font-weight:700;line-height:1.25;color:var(--navy);margin:16px 0 0}
 .d .prose .dstep h3 + p{margin-top:10px}
 
-.d .prose .art-callout{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 28px;margin:24px 0 32px;background:var(--tint);border:1px solid var(--d-line);border-radius:24px}
-.d .prose .art-callout--prod{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:stretch;gap:0;padding:0;overflow:hidden;text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
-.d .prose .art-callout--prod:hover{border-color:rgba(21,94,239,.35);box-shadow:0 10px 28px rgba(17,33,59,.06);transform:translateY(-1px)}
+.d .prose .art-callout{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:22px 26px;margin:24px 0 32px;background:var(--tint);border:1px solid var(--d-line);border-radius:24px;text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.d .prose a.art-callout:hover{border-color:rgba(21,94,239,.35);box-shadow:0 10px 28px rgba(17,33,59,.06);transform:translateY(-1px)}
+.d .prose .art-callout--prod{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:stretch;gap:0;padding:0;overflow:hidden}
 .d .prose .art-callout--prod .art-callout__img{width:auto;aspect-ratio:auto;border-radius:0;border:0;border-right:1px solid var(--d-line);background:#fff;display:flex;align-items:center;justify-content:center;padding:12px}
 .d .prose .art-callout--prod .art-callout__img img{width:100%;height:auto;object-fit:contain;display:block}
 .d .prose .art-callout--prod .art-callout__body{padding:22px 28px;display:flex;flex-direction:column;justify-content:center}
 .d .prose .art-callout__body{min-width:0}
-.d .prose .art-callout__eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:6px;line-height:1.2}
+.d .prose .art-callout__eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:5px;line-height:1.2}
 .d .prose p.art-callout__title{font-family:var(--d-disp);font-size:20px;font-weight:700;line-height:1.25;color:var(--navy);margin:0 0 6px}
-.d .prose p.art-callout__txt{font-size:15.5px;line-height:1.5;color:var(--navy-2);margin:0}
+.d .prose p.art-callout__txt{font-size:15.5px;line-height:1.48;color:var(--navy-2);margin:0;text-wrap:pretty}
 .d .prose .art-callout .dlink{margin:14px 0 0;padding-top:0;align-self:flex-start}
 .d .prose .art-callout__act{flex:0 0 auto}
+.d .prose .art-callout__act .dbtn{height:46px;padding:0 22px;font-size:15px}
 
 .d .prose .art-author{display:flex;align-items:flex-start;gap:20px;padding:24px 28px;margin:36px 0 0;background:var(--tint);border:1px solid var(--d-line);border-radius:24px}
-.d .prose .art-author .dvoice__ava{width:68px;height:68px;flex:0 0 68px;margin-top:2px}
+.d .prose .art-author .dvoice__ava{width:56px;height:56px;flex:0 0 56px;margin-top:2px;box-shadow:inset 0 0 0 1px rgba(17,33,59,.08)}
 .d .prose .art-author__body{min-width:0}
 .d .prose .art-author__lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:4px;line-height:1.2}
 .d .prose p.art-author__name{font-family:var(--d-disp);font-size:20px;font-weight:700;color:var(--navy);margin:0 0 6px;line-height:1.25}
@@ -65,6 +67,7 @@
 @media (max-width:720px){
   .art-author-top{align-items:flex-start;gap:12px;margin-top:18px;padding-top:16px}
   .art-author-top .dvoice__ava{width:44px;height:44px;flex:0 0 44px;margin-top:2px}
+  .art-author-top .dvoice__ava img{width:196px;left:-98px;top:-1px}
   .art-author-top b{font-size:14.5px}
   .art-author-top small{font-size:13px;line-height:1.35}
   .d .prose .art-fig--split{grid-template-columns:1fr;gap:16px;padding:16px}
@@ -290,16 +293,16 @@
 
         <!-- Ссылка на материал «Решение возможных проблем» -->
         <!-- Когда материал «Решение возможных проблем» будет свёрстан в прототипе, заменить внешний URL на локальную страницу -->
-        <div class="art-callout">
+        <a href="https://simkin.ru/reshenie-vozmozhnyix-problem" target="_blank" rel="noopener" class="art-callout">
           <div class="art-callout__body">
             <span class="art-callout__eyebrow">Полезный материал</span>
             <p class="art-callout__title">Решение возможных проблем</p>
-            <p class="art-callout__txt">Что делать, если при переходе на&nbsp;ортопедическую подушку сохраняется дискомфорт, и&nbsp;как понять его причину.</p>
+            <p class="art-callout__txt">Что делать, если при переходе на&nbsp;подушку сохраняется дискомфорт, и&nbsp;как понять его причину.</p>
           </div>
           <div class="art-callout__act">
-            <a href="https://simkin.ru/reshenie-vozmozhnyix-problem" target="_blank" rel="noopener" class="dbtn dbtn--light">Читать материал<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+            <span class="dbtn dbtn--light">Читать<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span>
           </div>
-        </div>
+        </a>
 
         <!-- Раздел 5 -->
         <h2 id="s5">В&nbsp;каком положении лучше спать?</h2>
