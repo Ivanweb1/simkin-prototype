@@ -75,16 +75,25 @@
 .ns-thumb:hover{border-color:rgba(21,94,239,.45)}
 .ns-thumb.is-on{border-color:var(--brand);box-shadow:0 0 0 2px rgba(21,94,239,.14)}
 
-/* Навигация по содержанию страницы */
-.ns-subnav{position:sticky;top:64px;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--d-line)}
-.ns-subnav__in{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
-.ns-subnav__in::-webkit-scrollbar{display:none}
-.ns-subnav a{flex:0 0 auto;display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--navy-2);text-decoration:none;white-space:nowrap;transition:background .16s,color .16s}
-.ns-subnav a:hover{background:var(--tint);color:var(--navy)}
-.ns-subnav a.is-on{background:#EAF2FF;color:var(--brand)}
-.ns-subnav__cta{margin-left:auto;background:var(--brand)!important;color:#fff!important}
-.ns-subnav__cta:hover{background:#124ECC!important;color:#fff!important}
-section[id]{scroll-margin-top:124px}
+/* Навигация по содержанию страницы (подстраивается под реальную высоту шапки --hdr-h) */
+:root{--hdr-h:88px}
+@media (max-width:900px){:root{--hdr-h:68px}}
+.ns-subnav{position:sticky;top:var(--hdr-h,88px);z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--d-line);border-bottom:1px solid var(--d-line);transition:box-shadow .22s ease}
+.ns-subnav.is-stuck{box-shadow:0 8px 24px rgba(17,33,59,.06)}
+.ns-subnav__in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px}
+.ns-subnav__links{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.ns-subnav__links::-webkit-scrollbar{display:none}
+.ns-subnav__links a{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;height:48px;padding:0 12px;font-size:14px;font-weight:600;color:var(--navy-2);text-decoration:none;white-space:nowrap;transition:color .16s}
+.ns-subnav__links a:hover{color:var(--navy)}
+.ns-subnav__links a.is-on{color:var(--brand)}
+.ns-subnav__links a.is-on::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2.5px;border-radius:2px 2px 0 0;background:var(--brand)}
+.ns-subnav__right{display:flex;align-items:center;gap:10px;flex:none}
+.ns-subnav__sz{font-size:13px;font-weight:500;color:var(--navy-2);white-space:nowrap}
+.ns-subnav__sz b{color:var(--navy);font-weight:700}
+.ns-subnav__act{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 14px;border-radius:999px;background:#EAF2FF;color:var(--brand);font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .16s,color .16s}
+.ns-subnav__act:hover{background:var(--brand);color:#fff}
+.ns-subnav__act svg{width:14px;height:14px}
+section[id],.ns-fold[id]{scroll-margin-top:calc(var(--hdr-h,88px) + 76px)}
 
 /* Раскрывающиеся разделы (уход, гарантия, оплата и доставка) */
 .ns-acc-list{display:grid;gap:12px;margin-top:clamp(24px,2.8vw,34px)}
@@ -149,10 +158,24 @@ section[id]{scroll-margin-top:124px}
 .ns-feat h3{font-family:var(--d-disp);font-size:16.5px;font-weight:700;line-height:1.28;color:var(--navy);margin:0 0 4px}
 .ns-feat p{font-size:14.5px;line-height:1.48;color:var(--navy-2);margin:0}
 
-/* Блок 3: Материал */
-.ns-mat-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.ns-mat-chips span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--tint);border:1px solid var(--d-line);font-size:14px;font-weight:600;color:var(--navy)}
-.ns-mat-chips span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand);flex:none}
+/* Блок 3: Материал — разделённые по роли тезисы + векторная схема сравнения */
+.ns-mat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,4vw,56px);align-items:center}
+.ns-mat__lead{margin:20px 0 0;font-size:clamp(17.5px,1.5vw,19.5px);font-weight:500;line-height:1.52;color:var(--navy);max-width:44ch}
+.ns-mat__body{margin:14px 0 0;font-size:16px;line-height:1.62;color:var(--navy-2);max-width:48ch}
+.ns-mat__tip{margin-top:22px;padding:18px 20px;border-radius:20px;background:var(--tint);border:1px solid var(--d-line);border-left:3.5px solid var(--brand);display:flex;flex-direction:column;gap:10px;max-width:52ch}
+.ns-mat__tip p{margin:0;font-size:15px;line-height:1.56;color:var(--navy)}
+.ns-mat__tip a{align-self:flex-start;font-size:14px;font-weight:700;color:var(--brand);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:opacity .16s}
+.ns-mat__tip a:hover{opacity:.78}
+
+.ns-mat-card{background:var(--tint);border:1px solid var(--d-line);border-radius:26px;padding:20px;display:grid;gap:14px}
+.ns-mat-panel{background:#fff;border:1px solid var(--d-line);border-radius:18px;padding:18px 20px 16px}
+.ns-mat-panel--brand{border-color:rgba(21,94,239,.28);box-shadow:0 8px 24px rgba(21,94,239,.06)}
+.ns-mat-panel__head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.ns-mat-panel__title{font-family:var(--d-disp);font-size:15.5px;font-weight:700;color:var(--navy)}
+.ns-mat-panel__tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--navy-2)}
+.ns-mat-panel--brand .ns-mat-panel__tag{background:#EAF2FF;color:var(--brand)}
+.ns-mat-panel svg{display:block;width:100%;height:auto}
+.ns-mat-panel__cap{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:var(--navy-2)}
 
 /* Блок 4: Подбор размера и таблица */
 .ns-size-intro{max-width:760px;margin-top:16px}
@@ -250,7 +273,9 @@ section[id]{scroll-margin-top:124px}
 @media (max-width:980px){
   .ns-hero .dcohero__card{grid-template-columns:1fr}
   .ns-gallery{border-left:0;border-top:1px solid var(--d-line);order:-1}
-  .ns-anatomy{grid-template-columns:1fr}
+  .ns-subnav__right{display:none}
+  .ns-subnav__links{width:100%;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+  .ns-anatomy,.ns-mat{grid-template-columns:1fr}
   .ns-acc-grid,.ns-care-grid,.ns-warranty-grid,.ns-use-cards{grid-template-columns:1fr}
   .ns-help-strip{flex-direction:column;align-items:flex-start;gap:16px}
 }
@@ -261,9 +286,9 @@ section[id]{scroll-margin-top:124px}
   .ns-history__img{max-width:220px}
 }
 @media (max-width:600px){
-  .ns-subnav{top:56px}
-  .ns-subnav a{height:34px;padding:0 12px;font-size:13.5px}
-  .ns-subnav__cta{margin-left:0}
+  .ns-subnav__links a{height:44px;padding:0 10px;font-size:13.5px}
+  .ns-mat-card{padding:14px}
+  .ns-mat-panel{padding:14px 15px}
   .ns-fold > summary{padding:18px 18px}
   .ns-fold__body{padding:0 18px 20px}
   .ns-hero__act{flex-direction:column;align-items:stretch}
@@ -423,16 +448,21 @@ section[id]{scroll-margin-top:124px}
 </section>
 
 <!-- ============ НАВИГАЦИЯ ПО СОДЕРЖАНИЮ СТРАНИЦЫ ============ -->
-<nav class="ns-subnav" aria-label="Разделы страницы">
+<nav class="ns-subnav" id="nsSubnav" aria-label="Разделы страницы">
   <div class="dwrap">
     <div class="ns-subnav__in">
-      <a href="#design">Конструкция</a>
-      <a href="#material">Материал</a>
-      <a href="#sizes">Подбор размера</a>
-      <a href="#use">Как пользоваться</a>
-      <a href="#accessories">Принадлежности</a>
-      <a href="#details">Уход, гарантия и&nbsp;доставка</a>
-      <a href="#cta" class="ns-subnav__cta">Уточнить наличие</a>
+      <div class="ns-subnav__links">
+        <a href="#design">Конструкция</a>
+        <a href="#material">Материал</a>
+        <a href="#sizes">Размеры</a>
+        <a href="#use">Использование</a>
+        <a href="#accessories">Принадлежности</a>
+        <a href="#details">Уход и&nbsp;доставка</a>
+      </div>
+      <div class="ns-subnav__right">
+        <span class="ns-subnav__sz">Размер <b id="nsNavSize">M</b></span>
+        <a href="#cta" class="ns-subnav__act">Уточнить стоимость<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+      </div>
     </div>
   </div>
 </nav>
@@ -624,23 +654,86 @@ section[id]{scroll-margin-top:124px}
 <!-- ============ БЛОК 3. МАТЕРИАЛ С ЭФФЕКТОМ ПАМЯТИ ============ -->
 <section class="dsec" id="material">
   <div class="dwrap">
-    <div class="dsplit">
+    <div class="ns-mat">
       <div>
         <span class="deyebrow" data-rv>Материал</span>
         <h2 class="dh2" data-rv style="--d:.06s">Материал <span class="dh2__soft">с&nbsp;эффектом памяти</span></h2>
-        <div class="dtext" data-rv style="--d:.12s">
-          <p>Основа подушки изготовлена методом литья в&nbsp;пресс-форму из&nbsp;вязкоэластичного пенополиуретана с&nbsp;эффектом памяти (memory foam).</p>
-          <p>Под воздействием давления и&nbsp;тепла материал адаптируется к&nbsp;форме тела. Он&nbsp;не&nbsp;просто сжимается, а&nbsp;как&nbsp;бы расступается в&nbsp;стороны. Благодаря этому давление на&nbsp;опорные поверхности головы и&nbsp;шеи распределяется более равномерно, чем при использовании обычных упругих материалов.</p>
+        <p class="ns-mat__lead" data-rv style="--d:.1s">Основа подушки изготовлена методом литья в&nbsp;пресс-форму из&nbsp;вязкоэластичного пенополиуретана с&nbsp;эффектом памяти (memory&nbsp;foam).</p>
+        <p class="ns-mat__body" data-rv style="--d:.14s">Под воздействием давления и&nbsp;тепла материал адаптируется к&nbsp;форме тела. Он&nbsp;не&nbsp;просто сжимается, а&nbsp;как&nbsp;бы расступается в&nbsp;стороны. Благодаря этому давление на&nbsp;опорные поверхности головы и&nbsp;шеи распределяется более равномерно, чем при использовании обычных упругих материалов.</p>
+        <aside class="ns-mat__tip">
           <p>Чтобы материал мог в&nbsp;полной мере проявлять свои свойства, рекомендуется использовать тонкую хлопковую трикотажную наволочку, которая хорошо растягивается и&nbsp;не&nbsp;препятствует деформации подушки под нагрузкой.</p>
-        </div>
-        <div class="ns-mat-chips" data-rv style="--d:.16s">
-          <span>Литьё в&nbsp;пресс-форму</span>
-          <span>Эффект памяти (memory foam)</span>
-          <span>Равномерное распределение давления</span>
-        </div>
+          <a href="#accessories">К&nbsp;трикотажным наволочкам ↓</a>
+        </aside>
       </div>
-      <div class="dshot dshot--white" data-rv style="--d:.1s">
-        <img src="assets/products/symphony.jpg?v=3" alt="Вязкоэластичная основа подушки «Ночная Симфония»" width="1440" height="1080" loading="lazy" decoding="async">
+
+      <!-- Векторная схема: сравнение обычного упругого материала и memory foam -->
+      <div class="ns-mat-card" data-rv style="--d:.12s">
+        <div class="ns-mat-panel">
+          <div class="ns-mat-panel__head">
+            <span class="ns-mat-panel__title">Обычный упругий материал</span>
+            <span class="ns-mat-panel__tag">Локальное давление</span>
+          </div>
+          <svg viewBox="0 0 520 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема: обычный упругий материал сжимается и оказывает концентрированное обратное давление в выступающей точке">
+            <!-- База обычной подушки -->
+            <path d="M 32 92 Q 160 88 260 104 Q 360 88 488 92 L 488 136 Q 488 144 480 144 L 40 144 Q 32 144 32 136 Z" fill="#F1F4F9" stroke="#CBD5E1" stroke-width="1.8"/>
+            <!-- Контур головы -->
+            <ellipse cx="260" cy="54" rx="84" ry="44" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+            <!-- Пиковое локальное давление в точке контакта -->
+            <ellipse cx="260" cy="99" rx="34" ry="8" fill="rgba(220,88,68,.18)"/>
+            <!-- Стрелки обратного сопротивления в одну точку -->
+            <g stroke="#D45745" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="260" y1="134" x2="260" y2="104"/>
+              <path d="M 253 111 L 260 103 L 267 111"/>
+              <line x1="234" y1="132" x2="244" y2="106"/>
+              <path d="M 237 111 L 244 105 L 248 114"/>
+              <line x1="286" y1="132" x2="276" y2="106"/>
+              <path d="M 272 114 L 276 105 L 283 111"/>
+            </g>
+            <!-- Подпись внутри овала в 2 аккуратные строки -->
+            <text x="260" y="50" text-anchor="middle" fill="#475569" font-family="Onest,sans-serif" font-size="12.5" font-weight="600">
+              <tspan x="260" dy="0">Опора на</tspan>
+              <tspan x="260" dy="16">выступающую точку</tspan>
+            </text>
+          </svg>
+          <p class="ns-mat-panel__cap">При сжатии оказывает возрастающее обратное сопротивление в&nbsp;выступающих участках.</p>
+        </div>
+
+        <div class="ns-mat-panel ns-mat-panel--brand">
+          <div class="ns-mat-panel__head">
+            <span class="ns-mat-panel__title">Вязкоэластичный ППУ «Ночной Симфонии»</span>
+            <span class="ns-mat-panel__tag">Эффект памяти</span>
+          </div>
+          <svg viewBox="0 0 520 162" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема: материал с эффектом памяти расступается в стороны, огибает контур головы и равномерно распределяет давление">
+            <!-- База memory foam, мягко огибающая контур -->
+            <path d="M 32 82 Q 126 78 172 86 Q 212 114 260 116 Q 308 114 348 86 Q 394 78 488 82 L 488 140 Q 488 148 480 148 L 40 148 Q 32 148 32 140 Z" fill="#EAF2FF" stroke="#93B4FA" stroke-width="1.8"/>
+            <!-- Мягкая зона контакта вдоль всего контура -->
+            <path d="M 176 86 Q 214 116 260 118 Q 306 116 344 86" stroke="#155EEF" stroke-width="5" stroke-linecap="round" opacity=".25"/>
+            <!-- Контур головы, погружённый в подушку -->
+            <ellipse cx="260" cy="68" rx="84" ry="44" fill="#FFFFFF" stroke="#155EEF" stroke-width="2.2"/>
+            <!-- Стрелки расступания материала в стороны -->
+            <g stroke="#155EEF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="154" y1="114" x2="104" y2="114"/>
+              <path d="M 112 108 L 103 114 L 112 120"/>
+              <line x1="366" y1="114" x2="416" y2="114"/>
+              <path d="M 408 108 L 417 114 L 408 120"/>
+            </g>
+            <!-- Равномерные мягкие стрелки поддержки вдоль дуги -->
+            <g stroke="#155EEF" stroke-width="1.8" stroke-linecap="round" opacity=".72">
+              <line x1="196" y1="132" x2="202" y2="116"/>
+              <line x1="228" y1="136" x2="230" y2="122"/>
+              <line x1="260" y1="138" x2="260" y2="124"/>
+              <line x1="292" y1="136" x2="290" y2="122"/>
+              <line x1="324" y1="132" x2="318" y2="116"/>
+            </g>
+            <text x="260" y="64" text-anchor="middle" fill="#11213B" font-family="Onest,sans-serif" font-size="12.5" font-weight="600">
+              <tspan x="260" dy="0">Адаптация</tspan>
+              <tspan x="260" dy="16">к контуру тела</tspan>
+            </text>
+            <text x="92" y="136" text-anchor="middle" fill="#155EEF" font-family="Onest,sans-serif" font-size="11.5" font-weight="600">Расступается</text>
+            <text x="428" y="136" text-anchor="middle" fill="#155EEF" font-family="Onest,sans-serif" font-size="11.5" font-weight="600">в стороны</text>
+          </svg>
+          <p class="ns-mat-panel__cap">Под воздействием тепла и&nbsp;давления мягко расступается в&nbsp;стороны и&nbsp;равномерно распределяет нагрузку.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1188,6 +1281,7 @@ section[id]{scroll-margin-top:124px}
   var sizeBtns = [].slice.call(document.querySelectorAll('.ns-size-btn'));
   var sizeRows = [].slice.call(document.querySelectorAll('[data-row-size]'));
   var sizeMeta = document.getElementById('nsSizeMeta');
+  var navSize = document.getElementById('nsNavSize');
   var priceBox = document.getElementById('nsPriceBox');
   var priceVal = document.getElementById('nsPriceVal');
 
@@ -1202,6 +1296,7 @@ section[id]{scroll-margin-top:124px}
     sizeRows.forEach(function(r){
       r.classList.toggle('is-on', r.getAttribute('data-row-size') === sz);
     });
+    if(navSize) navSize.textContent = sz;
     if(activeBtn && sizeMeta){
       var dims = activeBtn.getAttribute('data-dims') || '';
       var cloth = activeBtn.getAttribute('data-cloth') || '';
@@ -1268,11 +1363,25 @@ section[id]{scroll-margin-top:124px}
     });
   });
 
-  /* 5. Подсветка активного раздела в навигации и раскрытие details по якорю */
-  var navLinks = [].slice.call(document.querySelectorAll('.ns-subnav a[href^="#"]:not(.ns-subnav__cta)'));
+  /* 5. Синхронизация высоты шапки, подсветка активного раздела и тень при прилипании */
+  var hdrEl = document.getElementById('hdr');
+  var subnav = document.getElementById('nsSubnav');
+  function syncHdrHeight(){
+    if(!hdrEl) return;
+    var h = Math.round(hdrEl.getBoundingClientRect().height);
+    if(h > 0) document.documentElement.style.setProperty('--hdr-h', h + 'px');
+  }
+  syncHdrHeight();
+  window.addEventListener('resize', syncHdrHeight, {passive: true});
+
+  var navLinks = [].slice.call(document.querySelectorAll('.ns-subnav__links a[href^="#"]'));
   var navSecs = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
   function syncNav(){
-    var y = window.scrollY + 150;
+    var hdrH = hdrEl ? hdrEl.getBoundingClientRect().height : 88;
+    if(subnav){
+      subnav.classList.toggle('is-stuck', subnav.getBoundingClientRect().top <= hdrH + 2);
+    }
+    var y = window.scrollY + hdrH + 110;
     var active = navSecs[0];
     navSecs.forEach(function(s){ if(s.offsetTop <= y) active = s; });
     navLinks.forEach(function(a){
