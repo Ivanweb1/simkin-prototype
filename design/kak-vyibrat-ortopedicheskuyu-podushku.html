@@ -15,6 +15,9 @@
 <link rel="stylesheet" href="design.css?v=339">
 <style>
 /* Локальные стили для статьи о выборе ортопедической подушки */
+.dcohero__media--prod{background:#fff;display:flex;align-items:center;justify-content:center;padding:clamp(16px,2vw,28px)}
+.dcohero__media--prod img{object-fit:contain;object-position:50% 50%}
+
 .art-author-top{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--d-line)}
 .art-author-top .dvoice__ava{width:48px;height:48px;flex:0 0 48px;box-shadow:inset 0 0 0 1px rgba(17,33,59,.08)}
 .art-author-top .dvoice__ava img{width:214px;left:-107px;top:-1px}
@@ -27,7 +30,7 @@
 .d .prose .art-fig figcaption{padding:14px 20px 16px;font-size:14.5px;line-height:1.5;color:var(--navy-2);border-top:1px solid var(--d-line);background:var(--tint)}
 
 .d .prose .art-fig--split{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:center;gap:24px;padding:20px;background:var(--tint);border:1px solid var(--d-line);border-radius:24px;margin:28px 0 32px}
-.d .prose .art-fig--split img{width:100%;height:auto;border-radius:16px;display:block}
+.d .prose .art-fig--split img{width:100%;height:auto;border-radius:16px;display:block;background:#fff;border:1px solid var(--d-line)}
 .d .prose .art-fig--split figcaption{padding:0;border:0;background:none;font-size:15.5px;line-height:1.6;color:var(--navy)}
 .d .prose .art-fig--split figcaption b{display:block;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:6px}
 
@@ -63,8 +66,16 @@
 .d .prose .foot__msg img{width:24px;height:24px;display:block}
 
 .dk-band__act--2{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.art-cta-tel{margin:18px 0 0;font-family:var(--d-disp);font-size:clamp(22px,2vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.art-cta-tel a{color:var(--navy);text-decoration:none;transition:color .18s}
+.art-cta-tel a:hover{color:var(--brand)}
+.art-cta-tel small{display:block;font-family:var(--d-body,inherit);font-size:13.5px;font-weight:500;letter-spacing:0;color:var(--navy-2);margin-bottom:4px}
+.art-cta-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 26px;margin-top:22px;padding-top:18px;border-top:1px solid var(--d-line)}
+.art-cta-links .dlink{margin:0;padding:0;font-size:15px}
+.dbtn img.dbtn__ico{width:18px;height:18px;display:block;flex:0 0 auto;border-radius:4px}
 
 @media (max-width:720px){
+  .art-cta-links{flex-direction:column;align-items:flex-start;gap:12px}
   .art-author-top{align-items:flex-start;gap:12px;margin-top:18px;padding-top:16px}
   .art-author-top .dvoice__ava{width:44px;height:44px;flex:0 0 44px;margin-top:2px}
   .art-author-top .dvoice__ava img{width:196px;left:-98px;top:-1px}
@@ -171,11 +182,11 @@
         <p class="dcohero__lead" data-rv style="--d:.12s">Рекомендации врача-остеопата Дмитрия Симкина.</p>
         <div class="art-author-top" data-rv style="--d:.16s">
           <span class="dvoice__ava"><img src="assets/hero.jpg" alt="Дмитрий Симкин" width="250" height="141"></span>
-          <span><b>Дмитрий Симкин</b><small>Врач-остеопат, автор подушки «Ночная Симфония»</small></span>
+          <span><b>Дмитрий Симкин</b><small>Врач-остеопат, эксперт в&nbsp;области эргономики с&nbsp;более чем 30-летним опытом, автор подушки «Ночная Симфония»</small></span>
         </div>
       </div>
-      <div class="dcohero__media" data-rv style="--d:.06s">
-        <img src="assets/products/symphony.jpg?v=2" alt="Ортопедическая подушка «Ночная Симфония» — авторская разработка Доктора Симкина" width="1440" height="1080" decoding="async">
+      <div class="dcohero__media dcohero__media--prod" data-rv style="--d:.06s">
+        <img src="assets/products/symphony.jpg?v=3" alt="Ортопедическая подушка «Ночная Симфония» — авторская разработка Доктора Симкина" width="1440" height="1080" decoding="async">
       </div>
     </div>
   </div>
@@ -233,7 +244,7 @@
               <span class="dstep__n">02</span>
             </span>
             <h3>Материалы с&nbsp;эффектом памяти</h3>
-            <p>Вязкоэластичный пенополиуретан под воздействием давления и&nbsp;тепла адаптируется к&nbsp;форме тела. Он&nbsp;не&nbsp;просто сжимается, а&nbsp;как&nbsp;бы расступается в&nbsp;стороны, распределяя давление по&nbsp;большей площади.</p>
+            <p>Вязкоэластичный пенополиуретан под воздействием давления и&nbsp;тепла адаптируется к&nbsp;форме тела. Он&nbsp;не&nbsp;просто сжимается, а&nbsp;как&nbsp;бы расступается в&nbsp;стороны. Благодаря этому давление на&nbsp;опорные поверхности головы и&nbsp;шеи распределяется более равномерно, чем при использовании обычных упругих материалов.</p>
           </div>
         </div>
 
@@ -241,7 +252,7 @@
         <p><b class="dk-strong">Именно эти принципы легли в&nbsp;основу моей авторской разработки&nbsp;— ортопедической подушки «Ночная Симфония».</b></p>
 
         <figure class="art-fig--split">
-          <img src="assets/photo/articles/pillow/nochnaya-simfoniya.png" alt="Дмитрий Симкин с упаковкой ортопедической подушки «Ночная Симфония»" width="600" height="600" loading="lazy" decoding="async">
+          <img src="assets/photo/articles/pillow/nochnaya-simfoniya.png?v=2" alt="Дмитрий Симкин с упаковкой ортопедической подушки «Ночная Симфония»" width="600" height="600" loading="lazy" decoding="async">
           <figcaption>
             <b>Авторская разработка Доктора Симкина</b>
             Подушка «Ночная Симфония» сочетает вязкоэластичный пенополиуретан с&nbsp;эффектом памяти и&nbsp;запатентованную форму для поддержки головы и&nbsp;шеи.
@@ -267,14 +278,14 @@
         <p>В&nbsp;конструкции подушки «Ночная Симфония» предусмотрены центральная зона для сна на&nbsp;спине и&nbsp;приподнятые боковые площадки для сна на&nbsp;боку.</p>
 
         <figure class="art-fig art-fig--white">
-          <img src="assets/products/symphony-front.jpg?v=1" alt="Подушка «Ночная Симфония», вид спереди: центральная зона для сна на спине и приподнятые боковые площадки для сна на боку" width="1440" height="1080" loading="lazy" decoding="async">
+          <img src="assets/products/symphony-front.jpg?v=2" alt="Подушка «Ночная Симфония», вид спереди: центральная зона для сна на спине и приподнятые боковые площадки для сна на боку" width="1440" height="1080" loading="lazy" decoding="async">
           <figcaption>Профиль подушки «Ночная Симфония»: более низкая центральная зона для сна на&nbsp;спине и&nbsp;приподнятые боковые площадки для сна на&nbsp;боку.</figcaption>
         </figure>
 
         <!-- Ссылка на товарную страницу подушки «Ночная Симфония» -->
         <a href="ortopedicheskaya-podushka.html" class="art-callout art-callout--prod">
           <div class="art-callout__img">
-            <img src="assets/products/symphony-white.jpg?v=2" alt="Подушка «Ночная Симфония»" width="1440" height="1080" loading="lazy" decoding="async">
+            <img src="assets/products/symphony-white.jpg?v=3" alt="Подушка «Ночная Симфония»" width="1440" height="1080" loading="lazy" decoding="async">
           </div>
           <div class="art-callout__body">
             <span class="art-callout__eyebrow">Авторская разработка</span>
@@ -292,8 +303,7 @@
         <p>При этом следует понимать, что далеко не&nbsp;все причины болевых ощущений в&nbsp;шее связаны с&nbsp;подушкой. Даже правильно подобранная подушка не&nbsp;всегда позволяет устранить дискомфорт, обусловленный имеющимися ограничениями подвижности позвоночника.</p>
 
         <!-- Ссылка на материал «Решение возможных проблем» -->
-        <!-- Когда материал «Решение возможных проблем» будет свёрстан в прототипе, заменить внешний URL на локальную страницу -->
-        <a href="https://simkin.ru/reshenie-vozmozhnyix-problem" target="_blank" rel="noopener" class="art-callout">
+        <a href="reshenie-vozmozhnyix-problem.html" class="art-callout">
           <div class="art-callout__body">
             <span class="art-callout__eyebrow">Полезный материал</span>
             <p class="art-callout__title">Решение возможных проблем</p>
@@ -312,7 +322,7 @@
         <p>При сне на&nbsp;боку важно, чтобы линия шейного отдела позвоночника естественно продолжала линию грудного отдела.</p>
 
         <figure class="art-fig art-fig--white">
-          <img src="assets/photo/articles/pillow/podushka-simkina.png" alt="Дмитрий Симкин демонстрирует правильное положение головы и шеи при сне на боку и на спине на ортопедической подушке «Ночная Симфония»" width="1200" height="450" loading="lazy" decoding="async">
+          <img src="assets/photo/articles/pillow/podushka-simkina.png?v=2" alt="Дмитрий Симкин демонстрирует правильное положение головы и шеи при сне на боку и на спине на ортопедической подушке «Ночная Симфония»" width="1200" height="450" loading="lazy" decoding="async">
           <figcaption>Положение головы и&nbsp;шеи на&nbsp;ортопедической подушке «Ночная Симфония» при сне на&nbsp;боку и&nbsp;на&nbsp;спине.</figcaption>
         </figure>
 
@@ -341,7 +351,7 @@
           <div class="art-author__body">
             <span class="art-author__lbl">Автор статьи</span>
             <p class="art-author__name">Дмитрий Симкин</p>
-            <p class="art-author__role">Врач-остеопат, руководитель Клиники Доктора Симкина, автор системы эргономики и&nbsp;ортопедической подушки «Ночная Симфония».</p>
+            <p class="art-author__role">Врач-остеопат, эксперт в&nbsp;области эргономики с&nbsp;более чем 30-летним опытом, руководитель Клиники Доктора Симкина, автор запатентованных эргономических разработок и&nbsp;ортопедической подушки «Ночная Симфония».</p>
             <a href="dmitriy-simkin.html" class="dlink">Подробнее об&nbsp;авторе<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
           </div>
         </div>
@@ -363,10 +373,15 @@
   <div class="dwrap">
     <div class="dband dk-band dlib-band" data-rv>
       <h2 class="dh2 dband__h2">Нужна помощь в&nbsp;выборе <span class="dband__soft">подушки?</span></h2>
-      <p class="dband__sub">Наши специалисты помогут подобрать подходящий размер с&nbsp;учётом ваших индивидуальных особенностей.</p>
+      <p class="dband__sub">Обратитесь к&nbsp;нашему специалисту по&nbsp;ортопедическим изделиям&nbsp;— поможем подобрать подходящий размер с&nbsp;учётом ваших индивидуальных особенностей.</p>
+      <p class="art-cta-tel"><small>Специалист по&nbsp;ортопедическим изделиям</small><a href="tel:+79216573909">+7 (921) 657-39-09</a></p>
       <div class="dk-band__act dk-band__act--2">
-        <button type="button" class="dbtn dbtn--brand" data-open="pillow-consult">Получить консультацию<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button>
-        <a href="ortopedicheskaya-podushka.html" class="dbtn dbtn--light">Выбрать подушку «Ночная Симфония»<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+        <a href="tel:+79216573909" class="dbtn dbtn--brand">Позвонить специалисту<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 3.2h2.7l1.2 3.2-1.6 1.2a8.4 8.4 0 0 0 3.9 3.9l1.2-1.6 3.2 1.2v2.7a1.5 1.5 0 0 1-1.6 1.5A12.4 12.4 0 0 1 2.7 4.8a1.5 1.5 0 0 1 1.5-1.6Z"/></svg></a>
+        <a href="https://t.me/+79216573909" target="_blank" rel="noopener" class="dbtn dbtn--light"><img src="assets/soc/telegram.svg" alt="" width="18" height="18" class="dbtn__ico">Написать специалисту в&nbsp;Telegram</a>
+      </div>
+      <div class="art-cta-links">
+        <a href="ortopedicheskaya-podushka.html" class="dlink">Ортопедическая подушка «Ночная Симфония»<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+        <a href="reshenie-vozmozhnyix-problem.html" class="dlink">Решение возможных проблем<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
       </div>
     </div>
   </div>
@@ -454,7 +469,7 @@
       <label class="magree"><input type="checkbox" name="agree" required><i></i><span>Согласие на обработку персональных данных</span></label>
       <button class="btn btn--fill">Получить консультацию</button>
     </form>
-    <p class="mspec">Или напрямую: <a href="https://t.me/+79216573909" target="_blank" rel="noopener"><img src="assets/soc/telegram.svg" alt="" width="18" height="18">Написать специалисту в&nbsp;Telegram</a></p>
+    <p class="mspec">Или напрямую: <a href="tel:+79216573909">+7 (921) 657-39-09</a> · <a href="https://t.me/+79216573909" target="_blank" rel="noopener"><img src="assets/soc/telegram.svg" alt="" width="18" height="18">Telegram</a></p>
   </div>
 </div>
 
