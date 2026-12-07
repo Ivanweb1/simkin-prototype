@@ -178,17 +178,23 @@ section[id],.ns-fold[id]{scroll-margin-top:calc(var(--hdr-h,88px) + 76px)}
 .ns-mat-panel__cap{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:var(--navy-2)}
 
 /* Блок 4: Подбор размера и таблица */
-.ns-size-intro{max-width:760px;margin-top:16px}
-.ns-size-intro p{font-size:16.5px;line-height:1.6;color:var(--navy-2);margin:0 0 12px}
-.ns-size-intro p:first-child{font-weight:600;color:var(--navy)}
-.ns-size-card{margin-top:28px;background:#fff;border:1px solid var(--d-line);border-radius:24px;overflow:hidden;box-shadow:0 8px 24px rgba(17,33,59,.04)}
+.ns-size-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,3vw,40px);align-items:end}
+.ns-size-intro{margin-top:16px}
+.ns-size-intro p{font-size:16px;line-height:1.58;color:var(--navy-2);margin:0 0 10px;max-width:52ch}
+.ns-size-intro p:first-child{font-size:17.5px;font-weight:600;color:var(--navy)}
+.ns-size-intro p:last-child{margin-bottom:0}
+.ns-axis-card{background:#fff;border:1px solid var(--d-line);border-radius:22px;padding:18px 22px 20px;box-shadow:0 8px 24px rgba(17,33,59,.04)}
+.ns-axis-card__lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);margin-bottom:10px}
+.ns-axis-card svg{display:block;width:100%;height:auto}
+.ns-axis-card p{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:var(--navy)}
+
+.ns-size-card{margin-top:26px;background:#fff;border:1px solid var(--d-line);border-radius:24px;overflow:hidden;box-shadow:0 8px 24px rgba(17,33,59,.04)}
 .ns-size-card__head{padding:22px 28px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .ns-size-card__head h3{font-family:var(--d-disp);font-size:21px;font-weight:700;color:var(--navy);margin:0}
-.ns-size-card__hint{font-size:13.5px;color:var(--navy-2)}
-.ns-table-wrap{overflow-x:auto;padding:16px 28px 22px}
+.ns-table-wrap{overflow-x:auto;padding:14px 28px 20px}
 .ns-table{width:100%;border-collapse:collapse;font-size:16px}
-.ns-table th{text-align:left;padding:12px 14px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--navy-2);border-bottom:1.5px solid var(--d-line)}
-.ns-table td{padding:15px 14px;border-bottom:1px solid var(--d-line);color:var(--navy);vertical-align:middle}
+.ns-table th{text-align:left;padding:11px 12px;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--navy-2);border-bottom:1.5px solid var(--d-line)}
+.ns-table td{padding:14px 12px;border-bottom:1px solid var(--d-line);color:var(--navy);vertical-align:middle}
 .ns-table tbody tr{cursor:pointer;transition:background .15s}
 .ns-table tbody tr:last-child td{border-bottom:0}
 .ns-table tbody tr:hover{background:#F6F9FF}
@@ -196,8 +202,19 @@ section[id],.ns-fold[id]{scroll-margin-top:calc(var(--hdr-h,88px) + 76px)}
 .ns-table__sz{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:32px;padding:0 10px;border-radius:9px;background:var(--tint);font-family:var(--d-disp);font-weight:800;font-size:15px;color:var(--navy);transition:background .15s,color .15s}
 .ns-table tbody tr.is-on .ns-table__sz{background:var(--brand);color:#fff}
 .ns-table__tag{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:rgba(21,94,239,.1);color:var(--brand);font-size:12.5px;font-weight:600;white-space:nowrap}
-.ns-size-notes{padding:18px 28px 24px;background:var(--tint);border-top:1px solid var(--d-line);display:grid;gap:8px}
-.ns-size-notes p{margin:0;font-size:14.5px;line-height:1.55;color:var(--navy-2)}
+.ns-table__dim{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ns-table__dim b{color:var(--navy);font-weight:700}
+.ns-hbar{display:inline-flex;align-items:center;width:64px;height:6px;border-radius:999px;background:#E5ECF7;overflow:hidden;vertical-align:middle}
+.ns-hbar i{display:block;height:100%;border-radius:999px;background:var(--brand);opacity:.55;transition:opacity .15s}
+.ns-table tbody tr.is-on .ns-hbar i{opacity:1}
+.ns-table__act{text-align:right;white-space:nowrap}
+.ns-row-state{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--navy-2);background:var(--tint);transition:background .15s,color .15s}
+.ns-table tbody tr:hover .ns-row-state{color:var(--brand);background:#E4EEFF}
+.ns-table tbody tr.is-on .ns-row-state{background:var(--brand);color:#fff}
+.ns-row-state::before{content:"Выбрать"}
+.ns-table tbody tr.is-on .ns-row-state::before{content:"Выбран ✓"}
+.ns-size-notes{padding:18px 28px 22px;background:var(--tint);border-top:1px solid var(--d-line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.ns-size-notes p{margin:0;font-size:14px;line-height:1.52;color:var(--navy-2);max-width:52ch}
 .ns-size-notes p strong{color:var(--navy);font-weight:600}
 .ns-help-strip{margin-top:18px;padding:22px 28px;border-radius:22px;background:#fff;border:1px solid var(--d-line);display:flex;align-items:center;justify-content:space-between;gap:24px}
 .ns-help-strip p{margin:0;font-size:16px;line-height:1.5;color:var(--navy);max-width:56ch}
@@ -258,11 +275,14 @@ section[id],.ns-fold[id]{scroll-margin-top:calc(var(--hdr-h,88px) + 76px)}
 .ns-metric__val{font-family:var(--d-disp);font-size:clamp(34px,3.2vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--brand)}
 .ns-metric p{font-size:16px;line-height:1.56;color:var(--navy-2);margin:0;max-width:44ch}
 
-/* Блок 9: История авторской разработки */
-.ns-history{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center;padding:24px 28px;border-radius:26px;background:var(--tint);border:1px solid var(--d-line)}
-.ns-history__img{aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--d-line)}
+/* Блок 9: История авторской разработки — компактная 3-колоночная полоса */
+.ns-history{display:grid;grid-template-columns:136px minmax(0,1fr) auto;gap:24px;align-items:center;padding:20px 26px;border-radius:24px;background:var(--tint);border:1px solid var(--d-line)}
+.ns-history__img{aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--d-line)}
 .ns-history__img img{width:100%;height:100%;object-fit:cover;display:block}
-.ns-history__body p{font-size:17px;line-height:1.58;color:var(--navy-2);margin:12px 0 20px;max-width:58ch}
+.ns-history__body{min-width:0}
+.ns-history__title{font-family:var(--d-disp);font-size:clamp(20px,1.75vw,24px);font-weight:700;line-height:1.25;letter-spacing:-.015em;color:var(--navy);margin:0 0 8px}
+.ns-history__body p{font-size:15.5px;line-height:1.54;color:var(--navy-2);margin:0;max-width:54ch}
+.ns-history__act{flex:none}
 
 /* Блок 11: Финальный CTA со специалистом */
 .art-cta-tel{margin:18px 0 0;font-family:var(--d-disp);font-size:clamp(22px,2vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
@@ -275,15 +295,20 @@ section[id],.ns-fold[id]{scroll-margin-top:calc(var(--hdr-h,88px) + 76px)}
   .ns-gallery{border-left:0;border-top:1px solid var(--d-line);order:-1}
   .ns-subnav__right{display:none}
   .ns-subnav__links{width:100%;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
-  .ns-anatomy,.ns-mat{grid-template-columns:1fr}
+  .ns-anatomy,.ns-mat,.ns-size-top{grid-template-columns:1fr}
+  .ns-size-notes{grid-template-columns:1fr}
+  .ns-history{grid-template-columns:120px minmax(0,1fr);gap:18px 20px}
+  .ns-history__act{grid-column:1 / -1}
   .ns-acc-grid,.ns-care-grid,.ns-warranty-grid,.ns-use-cards{grid-template-columns:1fr}
   .ns-help-strip{flex-direction:column;align-items:flex-start;gap:16px}
 }
 @media (max-width:720px){
   .ns-diagram{padding:14px}
   .ns-diagram__hint{display:none}
-  .ns-history{grid-template-columns:1fr;gap:18px;padding:20px}
-  .ns-history__img{max-width:220px}
+  .ns-history{grid-template-columns:1fr;gap:16px;padding:20px}
+  .ns-history__img{max-width:160px}
+  .ns-history__act .dbtn{width:100%;justify-content:center}
+  .ns-hbar,.ns-table__act,.ns-table th:last-child{display:none}
 }
 @media (max-width:600px){
   .ns-subnav__links a{height:44px;padding:0 10px;font-size:13.5px}
@@ -742,20 +767,43 @@ section[id],.ns-fold[id]{scroll-margin-top:calc(var(--hdr-h,88px) + 76px)}
 <!-- ============ БЛОК 4. КАК ПОДОБРАТЬ РАЗМЕР ПОДУШКИ ============ -->
 <section class="dsec dsec--tint" id="sizes">
   <div class="dwrap">
-    <div class="dhead">
-      <span class="deyebrow" data-rv>Подбор размера</span>
-      <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">Как подобрать <span class="dh2__soft">размер подушки</span></h2>
-    </div>
-    <div class="ns-size-intro" data-rv style="--d:.1s">
-      <p>Подушка должна подбираться индивидуально.</p>
-      <p>При выборе размера важно учитывать пропорции тела, ширину плеч, особенности строения и&nbsp;подвижности шейного отдела позвоночника, а&nbsp;также степень погружения плеча в&nbsp;матрас при сне на&nbsp;боку.</p>
-      <p>В&nbsp;положении на&nbsp;боку шейный отдел позвоночника должен естественно продолжать линию грудного отдела.</p>
+    <div class="ns-size-top">
+      <div>
+        <div class="dhead">
+          <span class="deyebrow" data-rv>Подбор размера</span>
+          <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">Как подобрать <span class="dh2__soft">размер подушки</span></h2>
+        </div>
+        <div class="ns-size-intro" data-rv style="--d:.1s">
+          <p>Подушка должна подбираться индивидуально.</p>
+          <p>При выборе размера важно учитывать пропорции тела, ширину плеч, особенности строения и&nbsp;подвижности шейного отдела позвоночника, а&nbsp;также степень погружения плеча в&nbsp;матрас при сне на&nbsp;боку.</p>
+        </div>
+      </div>
+
+      <!-- Карточка-ориентир правильной оси позвоночника на боку -->
+      <aside class="ns-axis-card" data-rv style="--d:.12s">
+        <span class="ns-axis-card__lbl">Главный критерий при сне на&nbsp;боку</span>
+        <svg viewBox="0 0 420 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема: при сне на боку шейный отдел позвоночника продолжает прямую линию грудного отдела">
+          <!-- Поверхность матраса -->
+          <rect x="8" y="72" width="404" height="16" rx="8" fill="#F1F5FA" stroke="#D5DFEE" stroke-width="1.4"/>
+          <!-- Профиль подушки под головой -->
+          <path d="M 24 72 L 24 52 Q 24 44 34 44 L 132 44 Q 142 44 142 52 L 142 72 Z" fill="#EAF2FF" stroke="#93B4FA" stroke-width="1.5"/>
+          <!-- Контур головы и корпуса (схематично, вид со спины/спереди лёжа на боку) -->
+          <ellipse cx="83" cy="30" rx="28" ry="18" fill="#FFFFFF" stroke="#155EEF" stroke-width="2"/>
+          <path d="M 148 58 Q 162 24 204 20 L 386 24 Q 398 25 398 38 L 398 62 Q 398 72 384 72 L 164 72 Q 148 72 148 58 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>
+          <!-- Прямая ось позвоночника -->
+          <line x1="58" y1="32" x2="378" y2="32" stroke="#155EEF" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round"/>
+          <circle cx="83" cy="32" r="4" fill="#155EEF"/>
+          <circle cx="136" cy="32" r="4" fill="#155EEF"/>
+          <circle cx="230" cy="32" r="4" fill="#155EEF"/>
+          <circle cx="330" cy="32" r="4" fill="#155EEF"/>
+        </svg>
+        <p>В&nbsp;положении на&nbsp;боку шейный отдел позвоночника должен естественно продолжать линию грудного отдела.</p>
+      </aside>
     </div>
 
     <div class="ns-size-card" data-rv style="--d:.14s">
       <div class="ns-size-card__head">
         <h3>Таблица подбора размеров</h3>
-        <span class="ns-size-card__hint">Нажмите на&nbsp;строку, чтобы выбрать размер</span>
       </div>
       <div class="ns-table-wrap">
         <table class="ns-table">
@@ -764,35 +812,39 @@ section[id],.ns-fold[id]{scroll-margin-top:calc(var(--hdr-h,88px) + 76px)}
               <th>Размер подушки</th>
               <th>Ориентировочные габариты, см</th>
               <th>Российский размер одежды</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
             <tr data-row-size="S">
               <td><span class="ns-table__sz">S</span></td>
-              <td>56 × 32 × 8</td>
+              <td><span class="ns-table__dim"><span>56 × 32 × <b>8&nbsp;см</b></span><span class="ns-hbar" aria-hidden="true"><i style="width:55%"></i></span></span></td>
               <td>38–42</td>
+              <td class="ns-table__act"><span class="ns-row-state"></span></td>
             </tr>
             <tr data-row-size="M" class="is-on">
               <td><span class="ns-table__sz">M</span></td>
-              <td>58 × 33 × 9</td>
+              <td><span class="ns-table__dim"><span>58 × 33 × <b>9&nbsp;см</b></span><span class="ns-hbar" aria-hidden="true"><i style="width:70%"></i></span></span></td>
               <td>42–46</td>
+              <td class="ns-table__act"><span class="ns-row-state"></span></td>
             </tr>
             <tr data-row-size="L">
               <td><span class="ns-table__sz">L</span></td>
-              <td>58 × 33 × 10</td>
+              <td><span class="ns-table__dim"><span>58 × 33 × <b>10&nbsp;см</b></span><span class="ns-hbar" aria-hidden="true"><i style="width:85%"></i></span></span></td>
               <td>48–52</td>
+              <td class="ns-table__act"><span class="ns-row-state"></span></td>
             </tr>
             <tr data-row-size="XL">
               <td><span class="ns-table__sz">XL</span><span class="ns-table__tag">L + подложка</span></td>
-              <td>58 × 33 × 11</td>
+              <td><span class="ns-table__dim"><span>58 × 33 × <b>11&nbsp;см</b></span><span class="ns-hbar" aria-hidden="true"><i style="width:100%"></i></span></span></td>
               <td>54 и&nbsp;более</td>
+              <td class="ns-table__act"><span class="ns-row-state"></span></td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="ns-size-notes">
-        <p>Фактические габариты изделий могут незначительно отличаться в&nbsp;зависимости от&nbsp;партии.</p>
-        <p><strong>Подушка размера XL формируется из&nbsp;подушки размера L с&nbsp;помощью дополнительной подложки.</strong></p>
+        <p><strong>Подушка размера XL формируется из&nbsp;подушки размера L с&nbsp;помощью дополнительной подложки.</strong> Фактические габариты изделий могут незначительно отличаться в&nbsp;зависимости от&nbsp;партии.</p>
         <p>Размер одежды является ориентиром для первоначального выбора. Для более точного подбора необходимо учитывать индивидуальные особенности человека и&nbsp;свойства матраса.</p>
       </div>
     </div>
@@ -1072,9 +1124,10 @@ section[id],.ns-fold[id]{scroll-margin-top:calc(var(--hdr-h,88px) + 76px)}
         <img src="assets/photo/articles/pillow/nochnaya-simfoniya.png?v=2" alt="Дмитрий Симкин с упаковкой ортопедической подушки «Ночная Симфония»" width="600" height="600" loading="lazy" decoding="async">
       </div>
       <div class="ns-history__body">
-        <span class="deyebrow">История авторской разработки</span>
-        <h3 class="dh2" style="margin-top:8px;font-size:clamp(22px,2vw,28px)">История <span class="dh2__soft">создания подушки</span></h3>
+        <h3 class="ns-history__title">История авторской разработки</h3>
         <p>«Ночная Симфония»&nbsp;— результат многолетней работы Дмитрия Симкина над совершенствованием конструкции ортопедических подушек для сна.</p>
+      </div>
+      <div class="ns-history__act">
         <a href="avtorskie-razrabotki.html#story-pillow" class="dbtn dbtn--light">История создания подушки<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
       </div>
     </div>
@@ -1104,7 +1157,7 @@ section[id],.ns-fold[id]{scroll-margin-top:calc(var(--hdr-h,88px) + 76px)}
     <div class="dhead dhead--split">
       <div>
         <span class="deyebrow" data-rv>Авторские разработки</span>
-        <h2 class="dh2" data-rv style="--d:.06s">Другие <span class="dh2__soft">разработки</span></h2>
+        <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">Другие <span class="dh2__soft">разработки</span></h2>
       </div>
       <div class="dhead__act" data-rv style="--d:.12s"><a href="avtorskie-razrabotki.html" class="dbtn dbtn--light">Все разработки<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a></div>
     </div>
