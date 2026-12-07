@@ -12,11 +12,252 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../styles.css?v=30">
-<link rel="stylesheet" href="design.css?v=342">
+<link rel="stylesheet" href="design.css?v=343">
+<style>
+/* Товарная страница ортопедической подушки «Ночная Симфония» */
+.ns-hero .dcohero__card{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-items:stretch;border:1px solid rgba(35,43,62,.06)}
+.ns-hero .dcohero__txt{display:flex;flex-direction:column;justify-content:center}
+.ns-hero .dcohero__txt h1{font-size:clamp(30px,3.1vw,44px);line-height:1.12}
+.ns-hero__author{margin:12px 0 0;font-size:15px;font-weight:600;color:var(--brand);line-height:1.4}
+.ns-hero .dcohero__sub{margin-top:14px;font-size:clamp(17px,1.45vw,20px);font-weight:600;color:var(--navy);line-height:1.38}
+.ns-hero .dcohero__lead{margin-top:10px}
+
+/* Выбор размера и слот под цену на первом экране */
+.ns-pick{margin-top:24px;padding-top:20px;border-top:1px solid var(--d-line)}
+.ns-pick__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.ns-pick__lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-2)}
+.ns-pick__guide{font-size:14px;font-weight:600;color:var(--brand);text-decoration:none;display:inline-flex;align-items:center;gap:4px;transition:opacity .18s}
+.ns-pick__guide:hover{opacity:.78}
+.ns-pick__sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:340px}
+.ns-size-btn{height:44px;border-radius:12px;border:1.5px solid var(--d-line);background:#fff;font-family:var(--d-disp);font-size:16px;font-weight:700;color:var(--navy);cursor:pointer;transition:border-color .18s,background .18s,color .18s,box-shadow .18s}
+.ns-size-btn:hover{border-color:rgba(21,94,239,.45);color:var(--brand)}
+.ns-size-btn.is-on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(21,94,239,.22)}
+.ns-pick__meta{margin:10px 0 0;font-size:14px;line-height:1.45;color:var(--navy-2)}
+.ns-pick__meta b{color:var(--navy);font-weight:600}
+.ns-price{margin:14px 0 0;display:flex;align-items:baseline;gap:10px}
+.ns-price[hidden]{display:none}
+.ns-price__val{font-family:var(--d-disp);font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.ns-price__note{font-size:14px;color:var(--navy-2)}
+.ns-hero .dcohero__btns{margin-top:22px}
+
+/* Галерея фотографий подушки */
+.ns-gallery{background:#fff;border-left:1px solid var(--d-line);padding:clamp(18px,2.2vw,28px);display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
+.ns-gallery__stage{position:relative;aspect-ratio:4/3;border-radius:18px;background:#fff;border:1px solid var(--d-line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ns-gallery__stage img{width:100%;height:100%;object-fit:contain;display:block;padding:8px;transition:opacity .2s}
+.ns-gallery__nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid var(--d-line);background:rgba(255,255,255,.92);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(17,33,59,.08);transition:border-color .18s,color .18s,background .18s}
+.ns-gallery__nav:hover{border-color:var(--brand);color:var(--brand);background:#fff}
+.ns-gallery__nav--prev{left:12px}
+.ns-gallery__nav--next{right:12px}
+.ns-gallery__nav svg{width:18px;height:18px}
+.ns-gallery__cap{margin:0;font-size:13.5px;color:var(--navy-2);text-align:center;line-height:1.4}
+.ns-gallery__thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ns-thumb{padding:4px;border-radius:12px;border:1.5px solid var(--d-line);background:#fff;aspect-ratio:4/3;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:border-color .18s,box-shadow .18s}
+.ns-thumb img{width:100%;height:100%;object-fit:contain;display:block;border-radius:8px}
+.ns-thumb:hover{border-color:rgba(21,94,239,.45)}
+.ns-thumb.is-on{border-color:var(--brand);box-shadow:0 0 0 2px rgba(21,94,239,.14)}
+
+/* Навигация по содержанию страницы */
+.ns-subnav{position:sticky;top:64px;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--d-line)}
+.ns-subnav__in{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.ns-subnav__in::-webkit-scrollbar{display:none}
+.ns-subnav a{flex:0 0 auto;display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--navy-2);text-decoration:none;white-space:nowrap;transition:background .16s,color .16s}
+.ns-subnav a:hover{background:var(--tint);color:var(--navy)}
+.ns-subnav a.is-on{background:#EAF2FF;color:var(--brand)}
+.ns-subnav__cta{margin-left:auto;background:var(--brand)!important;color:#fff!important}
+.ns-subnav__cta:hover{background:#124ECC!important;color:#fff!important}
+section[id]{scroll-margin-top:124px}
+
+/* Раскрывающиеся разделы (уход, гарантия, оплата и доставка) */
+.ns-acc-list{display:grid;gap:12px;margin-top:clamp(24px,2.8vw,34px)}
+.ns-fold{background:#fff;border:1px solid var(--d-line);border-radius:22px;overflow:hidden;transition:border-color .18s,box-shadow .18s}
+.ns-fold[open]{border-color:rgba(21,94,239,.28);box-shadow:0 10px 28px rgba(17,33,59,.05)}
+.ns-fold > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;user-select:none}
+.ns-fold > summary::-webkit-details-marker{display:none}
+.ns-fold__head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;min-width:0}
+.ns-fold__title{font-family:var(--d-disp);font-size:clamp(19px,1.6vw,22px);font-weight:700;line-height:1.25;color:var(--navy)}
+.ns-fold__hint{font-size:14px;font-weight:500;color:var(--navy-2)}
+.ns-fold__chev{width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;flex:none;transition:transform .2s,background .18s,color .18s}
+.ns-fold__chev svg{width:16px;height:16px}
+.ns-fold[open] > summary .ns-fold__chev{transform:rotate(180deg);background:#EAF2FF;color:var(--brand)}
+.ns-fold__body{padding:0 26px 26px;border-top:1px solid var(--d-line)}
+.ns-fold__body .ns-care-grid,.ns-fold__body .ns-warranty-grid,.ns-fold__body .dpay-grid{margin-top:20px}
+.ns-fold__body .dpay-card{background:var(--tint)}
+.ns-fold__body .dpay-card__ico{background:#fff}
+.ns-fold__body .ns-metric{background:var(--tint)}
+.ns-history--compact{margin-top:24px}
+
+/* Блок 2: Особенности конструкции — фото с графическими обозначениями + 5 карточек */
+.ns-subhead{margin:14px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:var(--navy-2);max-width:56ch}
+.ns-diagram{position:relative;margin-top:clamp(26px,3vw,40px);background:#fff;border:1px solid var(--d-line);border-radius:26px;overflow:hidden;box-shadow:0 10px 30px rgba(17,33,59,.04)}
+.ns-diagram__canvas{position:relative;aspect-ratio:4/3;max-height:580px;margin:0 auto}
+.ns-diagram__canvas img{width:100%;height:100%;object-fit:contain;display:block}
+.ns-diagram__svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto}
+.ns-pin{cursor:pointer;transition:opacity .2s}
+.ns-pin__dot{fill:var(--brand);stroke:#fff;stroke-width:4}
+.ns-pin__ring{fill:rgba(21,94,239,.14);transition:r .2s}
+.ns-pin__line{stroke:rgba(21,94,239,.55);stroke-width:2.5;stroke-dasharray:5 5;fill:none}
+.ns-pin__badge{fill:var(--brand);transition:fill .18s,transform .18s}
+.ns-pin__num{fill:#fff;font-family:Manrope,sans-serif;font-size:21px;font-weight:800;text-anchor:middle;dominant-baseline:central}
+.ns-pin__pill{fill:#fff;stroke:rgba(21,94,239,.22);stroke-width:2;filter:drop-shadow(0 6px 16px rgba(17,33,59,.08));transition:stroke .18s,fill .18s}
+.ns-pin__txt{fill:#11213B;font-family:Onest,sans-serif;font-size:21px;font-weight:600}
+.ns-pin__mob{display:none}
+.ns-pin.is-hl .ns-pin__pill{stroke:var(--brand);stroke-width:3;fill:#F5F9FF}
+.ns-pin.is-hl .ns-pin__line{stroke:var(--brand);stroke-width:3.2;stroke-dasharray:none}
+.ns-pin.is-hl .ns-pin__badge{fill:#0F48BD}
+
+.ns-feats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:18px}
+.ns-feat{grid-column:span 2;background:#fff;border:1px solid var(--d-line);border-radius:22px;padding:24px 24px 26px;transition:border-color .18s,box-shadow .18s,transform .18s;cursor:default}
+.ns-feat:nth-child(4),.ns-feat:nth-child(5){grid-column:span 3}
+.ns-feat.is-hl,.ns-feat:hover{border-color:rgba(21,94,239,.4);box-shadow:0 10px 26px rgba(17,33,59,.06);transform:translateY(-1px)}
+.ns-feat__top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ns-feat__num{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-family:var(--d-disp);font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ns-feat h3{font-family:var(--d-disp);font-size:18.5px;font-weight:700;line-height:1.25;color:var(--navy);margin:0}
+.ns-feat p{font-size:15.5px;line-height:1.55;color:var(--navy-2);margin:0}
+
+/* Блок 3: Материал */
+.ns-mat-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.ns-mat-chips span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--tint);border:1px solid var(--d-line);font-size:14px;font-weight:600;color:var(--navy)}
+.ns-mat-chips span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand);flex:none}
+
+/* Блок 4: Подбор размера и таблица */
+.ns-size-intro{max-width:760px;margin-top:16px}
+.ns-size-intro p{font-size:16.5px;line-height:1.6;color:var(--navy-2);margin:0 0 12px}
+.ns-size-intro p:first-child{font-weight:600;color:var(--navy)}
+.ns-size-card{margin-top:28px;background:#fff;border:1px solid var(--d-line);border-radius:24px;overflow:hidden;box-shadow:0 8px 24px rgba(17,33,59,.04)}
+.ns-size-card__head{padding:22px 28px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ns-size-card__head h3{font-family:var(--d-disp);font-size:21px;font-weight:700;color:var(--navy);margin:0}
+.ns-size-card__hint{font-size:13.5px;color:var(--navy-2)}
+.ns-table-wrap{overflow-x:auto;padding:16px 28px 22px}
+.ns-table{width:100%;border-collapse:collapse;font-size:16px}
+.ns-table th{text-align:left;padding:12px 14px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--navy-2);border-bottom:1.5px solid var(--d-line)}
+.ns-table td{padding:15px 14px;border-bottom:1px solid var(--d-line);color:var(--navy);vertical-align:middle}
+.ns-table tbody tr{cursor:pointer;transition:background .15s}
+.ns-table tbody tr:last-child td{border-bottom:0}
+.ns-table tbody tr:hover{background:#F6F9FF}
+.ns-table tbody tr.is-on{background:#EDF4FF}
+.ns-table__sz{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:32px;padding:0 10px;border-radius:9px;background:var(--tint);font-family:var(--d-disp);font-weight:800;font-size:15px;color:var(--navy);transition:background .15s,color .15s}
+.ns-table tbody tr.is-on .ns-table__sz{background:var(--brand);color:#fff}
+.ns-table__tag{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:rgba(21,94,239,.1);color:var(--brand);font-size:12.5px;font-weight:600;white-space:nowrap}
+.ns-size-notes{padding:18px 28px 24px;background:var(--tint);border-top:1px solid var(--d-line);display:grid;gap:8px}
+.ns-size-notes p{margin:0;font-size:14.5px;line-height:1.55;color:var(--navy-2)}
+.ns-size-notes p strong{color:var(--navy);font-weight:600}
+.ns-help-strip{margin-top:18px;padding:22px 28px;border-radius:22px;background:#fff;border:1px solid var(--d-line);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.ns-help-strip p{margin:0;font-size:16px;line-height:1.5;color:var(--navy);max-width:56ch}
+.ns-help-strip .dbtn{flex:none}
+
+/* Блок 5: Как правильно пользоваться */
+.ns-use-fig{margin:clamp(24px,2.8vw,36px) 0 0;background:#fff;border:1px solid var(--d-line);border-radius:24px;overflow:hidden}
+.ns-use-fig img{display:block;width:100%;height:auto}
+.ns-use-fig figcaption{padding:14px 22px 16px;font-size:14.5px;line-height:1.5;color:var(--navy-2);background:var(--tint);border-top:1px solid var(--d-line)}
+.ns-use-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.ns-use-rule{margin-top:18px;padding:20px 24px;border-radius:20px;background:var(--tint);border-left:3.5px solid var(--brand);font-size:16px;line-height:1.6;color:var(--navy)}
+
+/* Блок 6: Дополнительные принадлежности */
+.ns-acc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(28px,3vw,42px)}
+.ns-acc{background:#fff;border:1px solid var(--d-line);border-radius:26px;padding:28px 28px 30px;display:flex;flex-direction:column;gap:16px}
+.ns-acc__top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.ns-acc__eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
+.ns-acc h3{font-family:var(--d-disp);font-size:23px;font-weight:700;line-height:1.22;color:var(--navy);margin:0}
+.ns-acc__ico{width:46px;height:46px;border-radius:14px;background:var(--tint);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ns-acc__ico svg{width:22px;height:22px}
+.ns-acc p{font-size:15.5px;line-height:1.58;color:var(--navy-2);margin:0}
+.ns-acc__specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:2px 0 0;padding:14px;border-radius:16px;background:var(--tint)}
+.ns-acc__spec{display:flex;flex-direction:column;gap:2px}
+.ns-acc__spec dt{font-size:12.5px;color:var(--navy-2);font-weight:500}
+.ns-acc__spec dd{margin:0;font-size:15px;font-weight:700;color:var(--navy)}
+.ns-acc__note{font-size:14px;line-height:1.5;color:var(--navy-2);padding-top:12px;border-top:1px solid var(--d-line)}
+.ns-acc__notes{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--d-line)}
+.ns-acc__notes p{font-size:14.5px;line-height:1.52;color:var(--navy-2)}
+.ns-acc__foot{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+
+/* Палитра 12 цветов наволочек */
+.ns-colors__head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ns-colors__lbl{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy-2)}
+.ns-colors__cur{font-size:14px;font-weight:600;color:var(--navy)}
+.ns-swatches{display:flex;flex-wrap:wrap;gap:7px}
+.ns-sw{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px 0 8px;border-radius:999px;border:1.5px solid var(--d-line);background:#fff;font-size:13.5px;font-weight:500;color:var(--navy);cursor:pointer;transition:border-color .16s,box-shadow .16s,background .16s}
+.ns-sw:hover{border-color:rgba(21,94,239,.45)}
+.ns-sw.is-on{border-color:var(--brand);background:#F3F7FF;font-weight:600;box-shadow:0 0 0 2px rgba(21,94,239,.12)}
+.ns-sw i{width:15px;height:15px;border-radius:50%;flex:none;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(17,33,59,.18)}
+
+/* Блок 7: Уход и эксплуатация */
+.ns-care-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:24px;margin-top:clamp(28px,3vw,42px);align-items:stretch}
+.ns-care-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ns-care-list li{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;border-radius:18px;background:var(--tint);border:1px solid var(--d-line);font-size:16px;line-height:1.5;color:var(--navy)}
+.ns-care-ic{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.ns-care-ic--ok{background:#EAF2FF;color:var(--brand)}
+.ns-care-ic--no{background:#fff;color:var(--navy-2);border:1px solid var(--d-line)}
+.ns-care-ic svg{width:18px;height:18px}
+.ns-travel{background:var(--tint);border:1px solid var(--d-line);border-radius:24px;padding:28px 28px 30px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.ns-travel__ico{width:48px;height:48px;border-radius:15px;background:#fff;color:var(--brand);display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--d-line)}
+.ns-travel__ico svg{width:24px;height:24px}
+.ns-travel h3{font-family:var(--d-disp);font-size:21px;font-weight:700;line-height:1.28;color:var(--navy);margin:0}
+.ns-travel p{font-size:15.5px;line-height:1.58;color:var(--navy-2);margin:0}
+
+/* Блок 8: Гарантия и срок службы */
+.ns-warranty-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(26px,3vw,40px)}
+.ns-metric{background:#fff;border:1px solid var(--d-line);border-radius:24px;padding:28px 30px 30px;display:flex;flex-direction:column;gap:10px}
+.ns-metric__val{font-family:var(--d-disp);font-size:clamp(34px,3.2vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--brand)}
+.ns-metric p{font-size:16px;line-height:1.56;color:var(--navy-2);margin:0;max-width:44ch}
+
+/* Блок 9: История авторской разработки */
+.ns-history{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center;padding:24px 28px;border-radius:26px;background:var(--tint);border:1px solid var(--d-line)}
+.ns-history__img{aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--d-line)}
+.ns-history__img img{width:100%;height:100%;object-fit:cover;display:block}
+.ns-history__body p{font-size:17px;line-height:1.58;color:var(--navy-2);margin:12px 0 20px;max-width:58ch}
+
+/* Блок 11: Финальный CTA со специалистом */
+.art-cta-tel{margin:18px 0 0;font-family:var(--d-disp);font-size:clamp(22px,2vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.art-cta-tel a{color:var(--navy);text-decoration:none;transition:color .18s}
+.art-cta-tel a:hover{color:var(--brand)}
+.art-cta-tel small{display:block;font-family:var(--d-body,inherit);font-size:13.5px;font-weight:500;letter-spacing:0;color:var(--navy-2);margin-bottom:4px}
+
+@media (max-width:980px){
+  .ns-hero .dcohero__card{grid-template-columns:1fr}
+  .ns-gallery{border-left:0;border-top:1px solid var(--d-line);order:-1}
+  .ns-feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ns-feat,.ns-feat:nth-child(4),.ns-feat:nth-child(5){grid-column:span 1}
+  .ns-feat:nth-child(5){grid-column:span 2}
+  .ns-acc-grid,.ns-care-grid,.ns-warranty-grid,.ns-use-cards{grid-template-columns:1fr}
+  .ns-help-strip{flex-direction:column;align-items:flex-start;gap:16px}
+}
+@media (max-width:720px){
+  .ns-pin__desk{display:none}
+  .ns-pin__mob{display:inline}
+  .ns-history{grid-template-columns:1fr;gap:18px;padding:20px}
+  .ns-history__img{max-width:220px}
+  .ns-feats{grid-template-columns:1fr}
+  .ns-feat:nth-child(5){grid-column:span 1}
+}
+@media (max-width:600px){
+  .ns-subnav{top:56px}
+  .ns-subnav a{height:34px;padding:0 12px;font-size:13.5px}
+  .ns-subnav__cta{margin-left:0}
+  .ns-fold > summary{padding:18px 18px}
+  .ns-fold__body{padding:0 18px 20px}
+  .ns-pick__sizes{max-width:none}
+  .ns-hero .dcohero__btns .dbtn{width:100%;justify-content:center}
+  .ns-size-card__head{padding:18px 18px 0}
+  .ns-table-wrap{padding:12px 14px 16px}
+  .ns-table{font-size:14.5px}
+  .ns-table th{padding:10px 8px;font-size:11px;letter-spacing:.03em;line-height:1.3}
+  .ns-table td{padding:12px 8px}
+  .ns-table__tag{display:block;margin:6px 0 0;width:fit-content;font-size:11.5px}
+  .ns-size-notes{padding:16px 18px 20px}
+  .ns-help-strip{padding:18px}
+  .ns-help-strip .dbtn{width:100%;justify-content:center}
+  .ns-acc{padding:22px 20px 24px}
+  .ns-acc__specs{grid-template-columns:1fr}
+  .ns-acc__foot .dbtn{width:100%;justify-content:center}
+  .ns-metric{padding:22px 20px 24px}
+  .ns-travel{padding:22px 20px 24px}
+}
+</style>
 </head>
 <body class="d dco dprd">
 
-<!-- Страница разработки «Подушка под голову»: описание, конструкция, подбор, использование. Серые строки — места под текст заказчика. -->
+<!-- Товарная страница «Ортопедическая подушка „Ночная Симфония“».
+     Согласованная структура (11 блоков) и тексты заказчика с уточнениями от 07.12.2026. -->
 
 <!-- ============ ОБЩЕЕ: ШАПКА, ЗАКРЕПЛЕНА ПРИ ПРОКРУТКЕ ============ -->
 <header id="hdr">
@@ -67,7 +308,7 @@
         </div>
       </div>
       <div class="mnav__item">
-        <a href="ergonomika-dlya-sebya.html">Для себя</a>
+        <a href="ergonomika-dlya-sebya.html" class="is-current">Для себя</a>
         <div class="mnav__sub">
           <a href="kurs-po-ergonomike.html">Онлайн-курс</a>
           <a href="konsultaciya-po-ergonomike.html">Индивидуальная консультация</a>
@@ -87,142 +328,360 @@
 </header>
 
 <!-- ============ БЛОК 1. ПЕРВЫЙ ЭКРАН ============ -->
-<section class="dcohero" id="hero">
+<section class="dcohero ns-hero" id="hero">
   <div class="dwrap">
     <div class="dcohero__card">
       <div class="dcohero__txt">
         <a href="avtorskie-razrabotki.html" class="dback" data-rv><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 9H3M8 4 3 9l5 5"/></svg>Авторские разработки</a>
-        <h1 data-rv style="--d:.06s">Подушка <em>под голову</em></h1>
-        <p class="dcohero__h1sub" data-rv style="--d:.1s">Авторская разработка Доктора Симкина</p>
-        <p class="dcohero__sub" data-rv style="--d:.12s">Подушка поддерживает голову и&nbsp;шею так, чтобы во&nbsp;время сна позвоночник сохранял естественное положение.</p>
-        <p class="dcohero__lead" data-rv style="--d:.18s">Ниже&nbsp;– как появилась разработка, как устроена подушка, как подобрать ее&nbsp;под себя и&nbsp;как ею&nbsp;пользоваться.</p>
-        <div class="dcohero__btns" data-rv style="--d:.22s"><a href="#cta" class="dbtn dbtn--brand">Уточнить наличие и&nbsp;заказать<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a><a href="#fit" class="dbtn dbtn--light">Как подобрать<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a></div>
+        <p class="ns-hero__author" data-rv style="--d:.04s">Авторская запатентованная разработка врача-остеопата Дмитрия Симкина.</p>
+        <h1 data-rv style="--d:.06s">Ортопедическая подушка <em>«Ночная Симфония»</em></h1>
+        <p class="dcohero__sub" data-rv style="--d:.1s">Поддержка головы и&nbsp;шеи с&nbsp;учётом особенностей сна на&nbsp;спине и&nbsp;на&nbsp;боку</p>
+        <p class="dcohero__lead" data-rv style="--d:.14s">Конструкция подушки разработана с&nbsp;учётом анатомии человека, биомеханики шейного отдела позвоночника и&nbsp;различий в&nbsp;положении головы и&nbsp;шеи во&nbsp;время сна на&nbsp;спине и&nbsp;на&nbsp;боку.</p>
+
+        <!-- Выбор размера (слот цены заложен и скрыт до публикации цен) -->
+        <div class="ns-pick" data-rv style="--d:.18s">
+          <div class="ns-pick__head">
+            <span class="ns-pick__lbl">Размер подушки</span>
+            <a href="#sizes" class="ns-pick__guide">Таблица подбора размеров ↓</a>
+          </div>
+          <div class="ns-pick__sizes" role="radiogroup" aria-label="Выбор размера подушки">
+            <button type="button" class="ns-size-btn" data-size="S" data-dims="56 × 32 × 8 см" data-cloth="38–42" data-note="" data-price="" aria-checked="false" role="radio">S</button>
+            <button type="button" class="ns-size-btn is-on" data-size="M" data-dims="58 × 33 × 9 см" data-cloth="42–46" data-note="" data-price="" aria-checked="true" role="radio">M</button>
+            <button type="button" class="ns-size-btn" data-size="L" data-dims="58 × 33 × 10 см" data-cloth="48–52" data-note="" data-price="" aria-checked="false" role="radio">L</button>
+            <button type="button" class="ns-size-btn" data-size="XL" data-dims="58 × 33 × 11 см" data-cloth="54 и более" data-note=" · формируется из L + подложка" data-price="" aria-checked="false" role="radio">XL</button>
+          </div>
+          <p class="ns-pick__meta" id="nsSizeMeta">Ориентировочные габариты: <b>58 × 33 × 9&nbsp;см</b> · размер одежды 42–46</p>
+          <!-- Слот стоимости выбранного размера: на данном этапе скрыт (hidden). Чтобы показать цены, укажите data-price на кнопках размеров и уберите hidden. -->
+          <div class="ns-price" id="nsPriceBox" hidden>
+            <span class="ns-price__val" id="nsPriceVal"></span>
+            <span class="ns-price__note">за&nbsp;выбранный размер</span>
+          </div>
+        </div>
+
+        <div class="dcohero__btns" data-rv style="--d:.22s">
+          <a href="#cta" class="dbtn dbtn--brand">Уточнить стоимость и&nbsp;наличие<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+        </div>
       </div>
-      <div class="dcohero__media" data-rv style="--d:.06s">
-        <div class="dshot dshot--obj"><img style="inset:0;width:100%;height:100%" src="assets/products/symphony.jpg?v=3" alt="Подушка «Ночная Симфония», вид с угла" width="1440" height="1080"></div>
+
+      <!-- Галерея фотографий подушки с разных ракурсов -->
+      <div class="ns-gallery" data-rv style="--d:.06s" data-gallery>
+        <div class="ns-gallery__stage">
+          <img id="nsMainImg" src="assets/products/symphony.jpg?v=3" alt="Ортопедическая подушка «Ночная Симфония», вид в три четверти" width="1440" height="1080">
+          <button type="button" class="ns-gallery__nav ns-gallery__nav--prev" data-gal-prev aria-label="Предыдущее фото"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 6 9l5 5"/></svg></button>
+          <button type="button" class="ns-gallery__nav ns-gallery__nav--next" data-gal-next aria-label="Следующее фото"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l5 5-5 5"/></svg></button>
+        </div>
+        <p class="ns-gallery__cap" id="nsMainCap">Вид в&nbsp;три четверти&nbsp;— запатентованная эргономичная форма</p>
+        <div class="ns-gallery__thumbs" role="tablist" aria-label="Ракурсы подушки">
+          <button type="button" class="ns-thumb is-on" data-src="assets/products/symphony.jpg?v=3" data-alt="Ортопедическая подушка «Ночная Симфония», вид в три четверти" data-cap="Вид в&nbsp;три четверти&nbsp;— запатентованная эргономичная форма" aria-selected="true"><img src="assets/products/symphony.jpg?v=3" alt="Ракурс 1: вид в три четверти" width="360" height="270"></button>
+          <button type="button" class="ns-thumb" data-src="assets/products/symphony-front.jpg?v=3" data-alt="Ортопедическая подушка «Ночная Симфония», профиль спереди" data-cap="Профиль спереди&nbsp;— центральное углубление и&nbsp;приподнятые боковые площадки" aria-selected="false"><img src="assets/products/symphony-front.jpg?v=3" alt="Ракурс 2: профиль спереди" width="360" height="270"></button>
+          <button type="button" class="ns-thumb" data-src="assets/photo/articles/pillow/podushka-simkina.png?v=3" data-alt="Дмитрий Симкин демонстрирует правильное положение головы и шеи при сне на боку и на спине" data-cap="Положение головы и&nbsp;шеи во&nbsp;время сна на&nbsp;боку и&nbsp;на&nbsp;спине" aria-selected="false"><img src="assets/photo/articles/pillow/podushka-simkina.png?v=3" alt="Ракурс 3: положение во сне" width="360" height="135"></button>
+          <button type="button" class="ns-thumb" data-src="assets/photo/articles/pillow/nochnaya-simfoniya.png?v=2" data-alt="Дмитрий Симкин с фирменной упаковкой подушки «Ночная Симфония»" data-cap="Фирменная упаковка ортопедической подушки «Ночная Симфония»" aria-selected="false"><img src="assets/photo/articles/pillow/nochnaya-simfoniya.png?v=2" alt="Ракурс 4: фирменная упаковка" width="360" height="360"></button>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ БЛОК 2. О РАЗРАБОТКЕ ============ -->
-<!-- ЗАГЛУШКА: текст и фото пришлет заказчик -->
-<section class="dsec dsec--tint" id="idea">
+<!-- ============ НАВИГАЦИЯ ПО СОДЕРЖАНИЮ СТРАНИЦЫ ============ -->
+<nav class="ns-subnav" aria-label="Разделы страницы">
   <div class="dwrap">
-    <div class="dsplit">
-      <div>
-        <span class="deyebrow" data-rv>Разработка</span>
-        <h2 class="dh2" data-rv style="--d:.06s">Почему появилась <span class="dh2__soft">эта подушка</span></h2>
-        <div class="dtext" data-rv style="--d:.12s"><p><span class="dskel"></span><span class="dskel dskel--w80"></span><span class="dskel"></span><span class="dskel dskel--w60"></span></p><p><span class="dskel"></span><span class="dskel dskel--w80"></span><span class="dskel dskel--w60"></span></p></div>
-      </div>
-      <div class="dshot dshot--white" data-rv style="--d:.1s"><img src="assets/products/symphony-front.jpg?v=3" alt="Подушка «Ночная Симфония», вид спереди" width="1440" height="1080" loading="lazy" decoding="async"></div>
+    <div class="ns-subnav__in">
+      <a href="#design">Конструкция</a>
+      <a href="#material">Материал</a>
+      <a href="#sizes">Подбор размера</a>
+      <a href="#use">Как пользоваться</a>
+      <a href="#accessories">Принадлежности</a>
+      <a href="#details">Уход, гарантия и&nbsp;доставка</a>
+      <a href="#cta" class="ns-subnav__cta">Уточнить наличие</a>
     </div>
   </div>
-</section>
+</nav>
 
-<!-- ============ БЛОК 3. ОСОБЕННОСТИ КОНСТРУКЦИИ ============ -->
-<section class="dsec" id="design">
+<!-- ============ БЛОК 2. ОСОБЕННОСТИ КОНСТРУКЦИИ ============ -->
+<section class="dsec dsec--tint" id="design">
   <div class="dwrap">
     <div class="dhead">
       <span class="deyebrow" data-rv>Конструкция</span>
       <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">Особенности <span class="dh2__soft">конструкции</span></h2>
+      <p class="ns-subhead" data-rv style="--d:.1s">Разная высота и&nbsp;форма поддержки для сна на&nbsp;спине и&nbsp;на&nbsp;боку</p>
     </div>
-    <div class="dk-fit">
-      <article class="dstep" data-rv>
-        <span class="dstep__head">
-          <span class="dstep__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z"/><path d="M3 12.5 12 17l9-4.5M3 16.5 12 21l9-4.5"/></svg></span>
-          <span class="dstep__n">01</span>
-        </span>
-        <h3><span class="dskel dskel--w60 dskel--lg"></span></h3>
-        <p><span class="dskel"></span><span class="dskel dskel--w80"></span><span class="dskel dskel--w60"></span></p>
+
+    <!-- Оригинальная фотография подушки с графическими обозначениями 1–5 -->
+    <div class="ns-diagram" data-rv style="--d:.12s">
+      <div class="ns-diagram__canvas">
+        <img src="assets/products/symphony-front.jpg?v=3" alt="Конструкция ортопедической подушки «Ночная Симфония» с обозначением ключевых зон" width="1440" height="1080" loading="lazy" decoding="async">
+        <svg class="ns-diagram__svg" viewBox="0 0 1440 1080" aria-hidden="true">
+          <!-- 1. Центральное углубление для сна на спине -->
+          <g class="ns-pin" data-feat="1">
+            <line class="ns-pin__line" x1="720" y1="432" x2="720" y2="178"/>
+            <circle class="ns-pin__ring" cx="720" cy="432" r="20"/>
+            <circle class="ns-pin__dot" cx="720" cy="432" r="10"/>
+            <g class="ns-pin__desk">
+              <rect class="ns-pin__pill" x="518" y="106" width="404" height="72" rx="36"/>
+              <circle class="ns-pin__badge" cx="556" cy="142" r="22"/>
+              <text class="ns-pin__num" x="556" y="142">1</text>
+              <text class="ns-pin__txt" x="592" y="149">Центральное углубление</text>
+            </g>
+            <g class="ns-pin__mob">
+              <circle class="ns-pin__badge" cx="720" cy="178" r="32"/>
+              <text class="ns-pin__num" x="720" y="178" style="font-size:28px">1</text>
+            </g>
+          </g>
+
+          <!-- 2. Приподнятые боковые площадки для сна на боку -->
+          <g class="ns-pin" data-feat="2">
+            <line class="ns-pin__line" x1="286" y1="432" x2="236" y2="232"/>
+            <circle class="ns-pin__ring" cx="286" cy="432" r="20"/>
+            <circle class="ns-pin__dot" cx="286" cy="432" r="10"/>
+            <circle class="ns-pin__ring" cx="1154" cy="432" r="14"/>
+            <circle class="ns-pin__dot" cx="1154" cy="432" r="7"/>
+            <g class="ns-pin__desk">
+              <rect class="ns-pin__pill" x="58" y="160" width="398" height="72" rx="36"/>
+              <circle class="ns-pin__badge" cx="96" cy="196" r="22"/>
+              <text class="ns-pin__num" x="96" y="196">2</text>
+              <text class="ns-pin__txt" x="132" y="203">Боковые площадки</text>
+            </g>
+            <g class="ns-pin__mob">
+              <circle class="ns-pin__badge" cx="236" cy="232" r="32"/>
+              <text class="ns-pin__num" x="236" y="232" style="font-size:28px">2</text>
+            </g>
+          </g>
+
+          <!-- 3. Особая форма шейных валиков -->
+          <g class="ns-pin" data-feat="3">
+            <line class="ns-pin__line" x1="484" y1="518" x2="346" y2="790"/>
+            <circle class="ns-pin__ring" cx="484" cy="518" r="20"/>
+            <circle class="ns-pin__dot" cx="484" cy="518" r="10"/>
+            <circle class="ns-pin__ring" cx="956" cy="518" r="14"/>
+            <circle class="ns-pin__dot" cx="956" cy="518" r="7"/>
+            <g class="ns-pin__desk">
+              <rect class="ns-pin__pill" x="110" y="790" width="386" height="72" rx="36"/>
+              <circle class="ns-pin__badge" cx="148" cy="826" r="22"/>
+              <text class="ns-pin__num" x="148" y="826">3</text>
+              <text class="ns-pin__txt" x="184" y="833">Шейные валики</text>
+            </g>
+            <g class="ns-pin__mob">
+              <circle class="ns-pin__badge" cx="346" cy="790" r="32"/>
+              <text class="ns-pin__num" x="346" y="790" style="font-size:28px">3</text>
+            </g>
+          </g>
+
+          <!-- 4. Выемки для плеча -->
+          <g class="ns-pin" data-feat="4">
+            <line class="ns-pin__line" x1="720" y1="600" x2="720" y2="852"/>
+            <circle class="ns-pin__ring" cx="720" cy="600" r="20"/>
+            <circle class="ns-pin__dot" cx="720" cy="600" r="10"/>
+            <g class="ns-pin__desk">
+              <rect class="ns-pin__pill" x="556" y="852" width="328" height="72" rx="36"/>
+              <circle class="ns-pin__badge" cx="594" cy="888" r="22"/>
+              <text class="ns-pin__num" x="594" y="888">4</text>
+              <text class="ns-pin__txt" x="630" y="895">Выемки для плеча</text>
+            </g>
+            <g class="ns-pin__mob">
+              <circle class="ns-pin__badge" cx="720" cy="852" r="32"/>
+              <text class="ns-pin__num" x="720" y="852" style="font-size:28px">4</text>
+            </g>
+          </g>
+
+          <!-- 5. Симметричная конструкция (180°) -->
+          <g class="ns-pin" data-feat="5">
+            <line class="ns-pin__line" x1="1138" y1="354" x2="1174" y2="232"/>
+            <circle class="ns-pin__ring" cx="1138" cy="354" r="20"/>
+            <circle class="ns-pin__dot" cx="1138" cy="354" r="10"/>
+            <g class="ns-pin__desk">
+              <rect class="ns-pin__pill" x="974" y="160" width="408" height="72" rx="36"/>
+              <circle class="ns-pin__badge" cx="1012" cy="196" r="22"/>
+              <text class="ns-pin__num" x="1012" y="196">5</text>
+              <text class="ns-pin__txt" x="1048" y="203">Симметрия на 180°</text>
+            </g>
+            <g class="ns-pin__mob">
+              <circle class="ns-pin__badge" cx="1174" cy="232" r="32"/>
+              <text class="ns-pin__num" x="1174" y="232" style="font-size:28px">5</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 5 карточек особенностей конструкции -->
+    <div class="ns-feats">
+      <article class="ns-feat" data-feat="1" data-rv>
+        <div class="ns-feat__top">
+          <span class="ns-feat__num">1</span>
+          <h3>Центральное углубление для сна на&nbsp;спине</h3>
+        </div>
+        <p>Предназначено для размещения головы, а&nbsp;шейный валик обеспечивает поддержку шеи.</p>
       </article>
-      <article class="dstep" data-rv style="--d:0.06s">
-        <span class="dstep__head">
-          <span class="dstep__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="8" width="18.4" height="8" rx="1.4"/><path d="M6.5 8v3M10 8v4M13.5 8v3M17 8v4"/></svg></span>
-          <span class="dstep__n">02</span>
-        </span>
-        <h3><span class="dskel dskel--w60 dskel--lg"></span></h3>
-        <p><span class="dskel"></span><span class="dskel dskel--w80"></span><span class="dskel dskel--w60"></span></p>
+      <article class="ns-feat" data-feat="2" data-rv style="--d:.05s">
+        <div class="ns-feat__top">
+          <span class="ns-feat__num">2</span>
+          <h3>Приподнятые боковые площадки для сна на&nbsp;боку</h3>
+        </div>
+        <p>Компенсируют расстояние между головой и&nbsp;поверхностью матраса, помогая сохранять физиологичное положение шейного отдела позвоночника.</p>
       </article>
-      <article class="dstep" data-rv style="--d:0.12s">
-        <span class="dstep__head">
-          <span class="dstep__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.2" r="2.4"/><path d="M12 6.8v13M7.2 10h9.6M7.6 14h8.8M8.2 18h7.6"/></svg></span>
-          <span class="dstep__n">03</span>
-        </span>
-        <h3><span class="dskel dskel--w60 dskel--lg"></span></h3>
-        <p><span class="dskel"></span><span class="dskel dskel--w80"></span><span class="dskel dskel--w60"></span></p>
+      <article class="ns-feat" data-feat="3" data-rv style="--d:.1s">
+        <div class="ns-feat__top">
+          <span class="ns-feat__num">3</span>
+          <h3>Особая форма шейных валиков</h3>
+        </div>
+        <p>Их&nbsp;профиль и&nbsp;направление учитывают различия в&nbsp;положении шеи при сне на&nbsp;спине и&nbsp;на&nbsp;боку.</p>
       </article>
-      <article class="dstep" data-rv style="--d:0.18s">
-        <span class="dstep__head">
-          <span class="dstep__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>
-          <span class="dstep__n">04</span>
-        </span>
-        <h3><span class="dskel dskel--w60 dskel--lg"></span></h3>
-        <p><span class="dskel"></span><span class="dskel dskel--w80"></span><span class="dskel dskel--w60"></span></p>
+      <article class="ns-feat" data-feat="4" data-rv style="--d:.14s">
+        <div class="ns-feat__top">
+          <span class="ns-feat__num">4</span>
+          <h3>Выемки для плеча</h3>
+        </div>
+        <p>Позволяют удобнее расположить голову и&nbsp;шею при сне на&nbsp;боку.</p>
+      </article>
+      <article class="ns-feat" data-feat="5" data-rv style="--d:.18s">
+        <div class="ns-feat__top">
+          <span class="ns-feat__num">5</span>
+          <h3>Симметричная конструкция</h3>
+        </div>
+        <p>Позволяет развернуть подушку на&nbsp;180 градусов и&nbsp;использовать её&nbsp;с&nbsp;любой из&nbsp;двух противоположных сторон.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ БЛОК 4. ПОДБОР ============ -->
-<section class="dsec dsec--tint" id="fit">
+<!-- ============ БЛОК 3. МАТЕРИАЛ С ЭФФЕКТОМ ПАМЯТИ ============ -->
+<section class="dsec" id="material">
+  <div class="dwrap">
+    <div class="dsplit">
+      <div>
+        <span class="deyebrow" data-rv>Материал</span>
+        <h2 class="dh2" data-rv style="--d:.06s">Материал <span class="dh2__soft">с&nbsp;эффектом памяти</span></h2>
+        <div class="dtext" data-rv style="--d:.12s">
+          <p>Основа подушки изготовлена методом литья в&nbsp;пресс-форму из&nbsp;вязкоэластичного пенополиуретана с&nbsp;эффектом памяти (memory foam).</p>
+          <p>Под воздействием давления и&nbsp;тепла материал адаптируется к&nbsp;форме тела. Он&nbsp;не&nbsp;просто сжимается, а&nbsp;как&nbsp;бы расступается в&nbsp;стороны. Благодаря этому давление на&nbsp;опорные поверхности головы и&nbsp;шеи распределяется более равномерно, чем при использовании обычных упругих материалов.</p>
+          <p>Чтобы материал мог в&nbsp;полной мере проявлять свои свойства, рекомендуется использовать тонкую хлопковую трикотажную наволочку, которая хорошо растягивается и&nbsp;не&nbsp;препятствует деформации подушки под нагрузкой.</p>
+        </div>
+        <div class="ns-mat-chips" data-rv style="--d:.16s">
+          <span>Литьё в&nbsp;пресс-форму</span>
+          <span>Эффект памяти (memory foam)</span>
+          <span>Равномерное распределение давления</span>
+        </div>
+      </div>
+      <div class="dshot dshot--white" data-rv style="--d:.1s">
+        <img src="assets/products/symphony.jpg?v=3" alt="Вязкоэластичная основа подушки «Ночная Симфония»" width="1440" height="1080" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ БЛОК 4. КАК ПОДОБРАТЬ РАЗМЕР ПОДУШКИ ============ -->
+<section class="dsec dsec--tint" id="sizes">
   <div class="dwrap">
     <div class="dhead">
-      <span class="deyebrow" data-rv>Подбор</span>
-      <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">Как подобрать <span class="dh2__soft">подушку</span></h2>
+      <span class="deyebrow" data-rv>Подбор размера</span>
+      <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">Как подобрать <span class="dh2__soft">размер подушки</span></h2>
     </div>
-    <div class="dsteps">
-      <article class="dstep" data-rv>
-        <span class="dstep__head">
-          <span class="dstep__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg></span>
-          <span class="dstep__n">01</span>
-        </span>
-        <h3>Поза сна</h3>
-        <p><span class="dskel"></span><span class="dskel dskel--w80"></span><span class="dskel dskel--w60"></span></p>
-      </article>
-      <article class="dstep" data-rv style="--d:0.06s">
-        <span class="dstep__head">
-          <span class="dstep__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="8" width="18.4" height="8" rx="1.4"/><path d="M6.5 8v3M10 8v4M13.5 8v3M17 8v4"/></svg></span>
-          <span class="dstep__n">02</span>
-        </span>
-        <h3>Параметры тела</h3>
-        <p><span class="dskel"></span><span class="dskel dskel--w80"></span><span class="dskel dskel--w60"></span></p>
-      </article>
-      <article class="dstep" data-rv style="--d:0.12s">
-        <span class="dstep__head">
-          <span class="dstep__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.6l4.8 4.8L20 6.2"/></svg></span>
-          <span class="dstep__n">03</span>
-        </span>
-        <h3>Проверка</h3>
-        <p><span class="dskel"></span><span class="dskel dskel--w80"></span><span class="dskel dskel--w60"></span></p>
-      </article>
+    <div class="ns-size-intro" data-rv style="--d:.1s">
+      <p>Подушка должна подбираться индивидуально.</p>
+      <p>При выборе размера важно учитывать пропорции тела, ширину плеч, особенности строения и&nbsp;подвижности шейного отдела позвоночника, а&nbsp;также степень погружения плеча в&nbsp;матрас при сне на&nbsp;боку.</p>
+      <p>В&nbsp;положении на&nbsp;боку шейный отдел позвоночника должен естественно продолжать линию грудного отдела.</p>
     </div>
-    <div class="dart-guide" data-rv style="--d:.16s">
+
+    <div class="ns-size-card" data-rv style="--d:.14s">
+      <div class="ns-size-card__head">
+        <h3>Таблица подбора размеров</h3>
+        <span class="ns-size-card__hint">Нажмите на&nbsp;строку, чтобы выбрать размер</span>
+      </div>
+      <div class="ns-table-wrap">
+        <table class="ns-table">
+          <thead>
+            <tr>
+              <th>Размер подушки</th>
+              <th>Ориентировочные габариты, см</th>
+              <th>Российский размер одежды</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-row-size="S">
+              <td><span class="ns-table__sz">S</span></td>
+              <td>56 × 32 × 8</td>
+              <td>38–42</td>
+            </tr>
+            <tr data-row-size="M" class="is-on">
+              <td><span class="ns-table__sz">M</span></td>
+              <td>58 × 33 × 9</td>
+              <td>42–46</td>
+            </tr>
+            <tr data-row-size="L">
+              <td><span class="ns-table__sz">L</span></td>
+              <td>58 × 33 × 10</td>
+              <td>48–52</td>
+            </tr>
+            <tr data-row-size="XL">
+              <td><span class="ns-table__sz">XL</span><span class="ns-table__tag">L + подложка</span></td>
+              <td>58 × 33 × 11</td>
+              <td>54 и&nbsp;более</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ns-size-notes">
+        <p>Фактические габариты изделий могут незначительно отличаться в&nbsp;зависимости от&nbsp;партии.</p>
+        <p><strong>Подушка размера XL формируется из&nbsp;подушки размера L с&nbsp;помощью дополнительной подложки.</strong></p>
+        <p>Размер одежды является ориентиром для первоначального выбора. Для более точного подбора необходимо учитывать индивидуальные особенности человека и&nbsp;свойства матраса.</p>
+      </div>
+    </div>
+
+    <div class="ns-help-strip" data-rv style="--d:.16s">
+      <p>Если вы&nbsp;сомневаетесь в&nbsp;выборе размера, наш специалист поможет подобрать подходящий вариант.</p>
+      <a href="#cta" class="dbtn dbtn--brand">Помочь с&nbsp;выбором размера<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+    </div>
+
+    <div class="dart-guide" data-rv style="--d:.2s">
       <div class="dart-guide__body">
         <span class="dart-guide__eyebrow">Подробное руководство</span>
         <h3 class="dart-guide__title">Как выбрать ортопедическую подушку?</h3>
         <p class="dart-guide__txt">Рекомендации врача-остеопата Дмитрия Симкина: материал, пропорции тела, поза сна, связь с&nbsp;матрасом, уход и&nbsp;поездки.</p>
       </div>
       <div class="dart-guide__act">
-        <a href="kak-vyibrat-ortopedicheskuyu-podushku.html" class="dbtn dbtn--brand">Читать статью<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+        <a href="kak-vyibrat-ortopedicheskuyu-podushku.html" class="dbtn dbtn--light">Читать статью<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ БЛОК 5. ИСПОЛЬЗОВАНИЕ ============ -->
+<!-- ============ БЛОК 5. КАК ПРАВИЛЬНО ПОЛЬЗОВАТЬСЯ ПОДУШКОЙ ============ -->
 <section class="dsec" id="use">
   <div class="dwrap">
-    <div class="dsplit dsplit--rev">
-      <div>
-        <span class="deyebrow" data-rv>Использование</span>
-        <h2 class="dh2" data-rv style="--d:.06s">Как <span class="dh2__soft">пользоваться</span></h2>
-        <div class="dtext" data-rv style="--d:.1s"><p><span class="dskel"></span><span class="dskel dskel--w60"></span></p></div>
-        <ul class="dgain__list" data-rv style="--d:.14s"><li><span class="dgain__ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l3.8 3.8L16 6.2"/></svg></span><span style="display:block"><span class="dskel"></span><span class="dskel dskel--w60"></span></span></li><li><span class="dgain__ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l3.8 3.8L16 6.2"/></svg></span><span style="display:block"><span class="dskel"></span><span class="dskel dskel--w60"></span></span></li><li><span class="dgain__ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l3.8 3.8L16 6.2"/></svg></span><span style="display:block"><span class="dskel"></span><span class="dskel dskel--w60"></span></span></li><li><span class="dgain__ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l3.8 3.8L16 6.2"/></svg></span><span style="display:block"><span class="dskel"></span><span class="dskel dskel--w60"></span></span></li></ul>
-      </div>
-      <div class="dshot" data-rv style="--d:.1s"><span>Фото: как пользоваться</span></div>
+    <div class="dhead">
+      <span class="deyebrow" data-rv>Использование</span>
+      <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">Как правильно <span class="dh2__soft">пользоваться подушкой</span></h2>
     </div>
-    <div class="dart-guide" data-rv style="--d:.16s">
+
+    <figure class="ns-use-fig" data-rv style="--d:.1s">
+      <img src="assets/photo/articles/pillow/podushka-simkina.png?v=3" alt="Дмитрий Симкин демонстрирует правильное положение головы и шеи при сне на боку и на спине на подушке «Ночная Симфония»" width="1200" height="450" loading="lazy" decoding="async">
+      <figcaption>Дмитрий Симкин демонстрирует правильное положение головы и&nbsp;шеи на&nbsp;подушке «Ночная Симфония» при сне на&nbsp;боку и&nbsp;на&nbsp;спине.</figcaption>
+    </figure>
+
+    <div class="ns-use-cards">
+      <article class="dstep" data-rv style="--d:.12s">
+        <span class="dstep__head">
+          <span class="dstep__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 17c2-2.2 4.3-3.2 7-3.2s5 1 7 3.2"/></svg></span>
+          <span class="dstep__n">01</span>
+        </span>
+        <h3>При сне на&nbsp;спине</h3>
+        <p>Голова располагается в&nbsp;центральном углублении подушки, а&nbsp;валик обеспечивает поддержку шеи.</p>
+      </article>
+      <article class="dstep" data-rv style="--d:.16s">
+        <span class="dstep__head">
+          <span class="dstep__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg></span>
+          <span class="dstep__n">02</span>
+        </span>
+        <h3>При сне на&nbsp;боку</h3>
+        <p>Голова располагается на&nbsp;одной из&nbsp;приподнятых боковых площадок.</p>
+      </article>
+    </div>
+
+    <div class="ns-use-rule" data-rv style="--d:.18s">
+      При смене положения тела важно перекатываться с&nbsp;центральной части подушки на&nbsp;боковую площадку и&nbsp;обратно, не&nbsp;смещая голову и&nbsp;туловище к&nbsp;центру подушки, оставаясь на&nbsp;боку.
+    </div>
+
+    <div class="dart-guide" data-rv style="--d:.22s">
       <div class="dart-guide__body">
         <span class="dart-guide__eyebrow">Практические рекомендации</span>
         <h3 class="dart-guide__title">Решение возможных проблем с&nbsp;использованием подушки «Ночная Симфония»</h3>
@@ -235,75 +694,240 @@
   </div>
 </section>
 
-<!-- ============ БЛОК. ВОПРОСЫ И ОТВЕТЫ ============ -->
-<!-- ЗАГЛУШКА: вопросы примерные, ответы пришлет заказчик -->
-<section class="dsec" id="faq">
+<!-- ============ БЛОК 6. ДОПОЛНИТЕЛЬНЫЕ ПРИНАДЛЕЖНОСТИ ============ -->
+<!-- Для наволочек и подложек заложены data-addon атрибуты для отдельного заказа и добавления к заказу подушки при активации интернет-магазина. -->
+<section class="dsec dsec--tint" id="accessories">
   <div class="dwrap">
-    <div class="dk-faq">
-      <div>
-        <span class="deyebrow" data-rv>FAQ</span>
-        <h2 class="dh2" data-rv style="--d:.06s">Вопросы <span class="dh2__soft">и&nbsp;ответы</span></h2>
-      </div>
-      <div class="dk-faq__list" data-rv style="--d:.1s">
-        <details>
-          <summary>Как понять, что подушка подходит?</summary>
-          <div><p><span class="dskel"></span><span class="dskel dskel--w80"></span><span class="dskel dskel--w60"></span></p></div>
-        </details>
-        <details>
-          <summary>Сколько времени нужно, чтобы привыкнуть?</summary>
-          <div><p><span class="dskel"></span><span class="dskel dskel--w80"></span><span class="dskel dskel--w60"></span></p></div>
-        </details>
-        <details>
-          <summary>Подходит&nbsp;ли подушка, если я&nbsp;сплю на&nbsp;боку или на&nbsp;животе?</summary>
-          <div><p><span class="dskel"></span><span class="dskel dskel--w80"></span><span class="dskel dskel--w60"></span></p></div>
-        </details>
-        <details>
-          <summary>Как ухаживать за&nbsp;подушкой?</summary>
-          <div><p><span class="dskel"></span><span class="dskel dskel--w80"></span><span class="dskel dskel--w60"></span></p></div>
-        </details>
-        <details>
-          <summary>Где купить подушку?</summary>
-          <div><p><span class="dskel"></span><span class="dskel dskel--w80"></span><span class="dskel dskel--w60"></span></p></div>
-        </details>
-      </div>
+    <div class="dhead">
+      <span class="deyebrow" data-rv>Дополнительно</span>
+      <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">Дополнительные <span class="dh2__soft">принадлежности</span></h2>
     </div>
-  </div>
-</section>
-<section class="dsec dsec--cta" id="cta">
-  <div class="dwrap">
-    <div class="dband" data-rv>
-      <div class="dband__grid">
-        <div class="dband__left">
-          <h2 class="dh2 dband__h2">Поможем <span class="dband__soft">подобрать подушку</span></h2>
-          <p class="dband__sub">Расскажите, как вы&nbsp;спите и&nbsp;что беспокоит,&nbsp;– подскажем, подойдет&nbsp;ли подушка и&nbsp;как ее&nbsp;выбрать.</p>
-          <div class="ddirect">
-            <span class="ddirect__t">Специалист по&nbsp;ортопедическим изделиям</span>
-            <div class="ddirect__links">
-              <a href="tel:+79216573909"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 3.2h2.7l1.2 3.2-1.6 1.2a8.4 8.4 0 0 0 3.9 3.9l1.2-1.6 3.2 1.2v2.7a1.5 1.5 0 0 1-1.6 1.5A12.4 12.4 0 0 1 2.7 4.8a1.5 1.5 0 0 1 1.5-1.6Z"/></svg>+7 (921) 657-39-09</a>
-              <a href="https://t.me/+79216573909" target="_blank" rel="noopener"><img src="assets/soc/telegram.svg" alt="" width="20" height="20">Написать специалисту в&nbsp;Telegram</a>
-              <a href="mailto:mail@simkin.ru"><img src="assets/soc/email.svg" alt="" width="20" height="20">mail@simkin.ru</a>
-            </div>
+
+    <div class="ns-acc-grid">
+      <!-- Трикотажные наволочки -->
+      <article class="ns-acc" data-addon="pillowcases" data-rv>
+        <div class="ns-acc__top">
+          <div>
+            <span class="ns-acc__eyebrow">Аксессуар</span>
+            <h3>Трикотажные наволочки</h3>
+          </div>
+          <span class="ns-acc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10h10M7 14h6"/></svg></span>
+        </div>
+        <p>Для полноценного проявления свойств материала с&nbsp;эффектом памяти рекомендуется использовать тонкие эластичные трикотажные наволочки.</p>
+
+        <dl class="ns-acc__specs">
+          <div class="ns-acc__spec"><dt>Материал</dt><dd>100% хлопок</dd></div>
+          <div class="ns-acc__spec"><dt>Размер</dt><dd>50 × 70&nbsp;см</dd></div>
+          <div class="ns-acc__spec"><dt>Комплект</dt><dd>2&nbsp;наволочки</dd></div>
+          <div class="ns-acc__spec"><dt>Заказ</dt><dd>Приобретаются отдельно</dd></div>
+        </dl>
+
+        <div class="ns-colors">
+          <div class="ns-colors__head">
+            <span class="ns-colors__lbl">Варианты цветов (12)</span>
+            <span class="ns-colors__cur" id="nsColorCur">Белый</span>
+          </div>
+          <div class="ns-swatches" role="radiogroup" aria-label="Варианты цветов наволочек">
+            <button type="button" class="ns-sw is-on" style="--sw:#FFFFFF" data-color="Белый" role="radio" aria-checked="true"><i></i>Белый</button>
+            <button type="button" class="ns-sw" style="--sw:#EAB8C6" data-color="Розовый" role="radio" aria-checked="false"><i></i>Розовый</button>
+            <button type="button" class="ns-sw" style="--sw:#9BC4E2" data-color="Голубой" role="radio" aria-checked="false"><i></i>Голубой</button>
+            <button type="button" class="ns-sw" style="--sw:#2B5B9E" data-color="Синий" role="radio" aria-checked="false"><i></i>Синий</button>
+            <button type="button" class="ns-sw" style="--sw:#9AA1AB" data-color="Серый" role="radio" aria-checked="false"><i></i>Серый</button>
+            <button type="button" class="ns-sw" style="--sw:#F2D26B" data-color="Жёлтый" role="radio" aria-checked="false"><i></i>Жёлтый</button>
+            <button type="button" class="ns-sw" style="--sw:#B8A4D4" data-color="Сиреневый" role="radio" aria-checked="false"><i></i>Сиреневый</button>
+            <button type="button" class="ns-sw" style="--sw:#5C3B2E" data-color="Шоколадный" role="radio" aria-checked="false"><i></i>Шоколадный</button>
+            <button type="button" class="ns-sw" style="--sw:#C8AE95" data-color="Латте" role="radio" aria-checked="false"><i></i>Латте</button>
+            <button type="button" class="ns-sw" style="--sw:#7A2334" data-color="Бордовый" role="radio" aria-checked="false"><i></i>Бордовый</button>
+            <button type="button" class="ns-sw" style="--sw:#C7383B" data-color="Красный" role="radio" aria-checked="false"><i></i>Красный</button>
+            <button type="button" class="ns-sw" style="--sw:#7D8A52" data-color="Оливковый" role="radio" aria-checked="false"><i></i>Оливковый</button>
           </div>
         </div>
-        <form class="dform" data-thanks="contacts" data-channels>
-          <input class="dfield" placeholder="Имя" required>
-          <span class="dform__label">Как с вами связаться</span>
-          <div class="dchan" role="group" aria-label="Способ связи">
-            <button type="button" data-ch="tg">Telegram</button>
-            <button type="button" data-ch="max">MAX</button>
-            <button type="button" data-ch="wa">WhatsApp</button>
-            <button type="button" data-ch="mail">Почта</button>
-            <button type="button" data-ch="tel">Телефон</button>
+
+        <p class="ns-acc__note">Наволочки приобретаются отдельно и&nbsp;не&nbsp;входят в&nbsp;стоимость подушки.</p>
+        <div class="ns-price" hidden><span class="ns-price__val"></span></div>
+        <div class="ns-acc__foot">
+          <a href="#cta" class="dbtn dbtn--light">Уточнить стоимость и&nbsp;наличие<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+        </div>
+      </article>
+
+      <!-- Дополнительная подложка (с последними уточнениями по габаритам и свойствам) -->
+      <article class="ns-acc" data-addon="pad" data-rv style="--d:.08s">
+        <div class="ns-acc__top">
+          <div>
+            <span class="ns-acc__eyebrow">Коррекция высоты</span>
+            <h3>Дополнительная подложка</h3>
           </div>
-          <input class="dfield" data-contact hidden>
-          <textarea class="dfield dfield--area" placeholder="Коротко напишите, что вас интересует (необязательно)"></textarea>
-          <label class="dagree"><input type="checkbox" name="agree" required><i></i><span>Согласие на обработку персональных данных</span></label>
-          <button class="dbtn dbtn--brand dform__submit">Отправить</button>
-        </form>
+          <span class="ns-acc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z"/><path d="M3 14.5 12 19l9-4.5"/></svg></span>
+        </div>
+        <p>Для индивидуальной коррекции высоты подушки можно использовать специальную подложку из&nbsp;вязкоэластичного пенополиуретана с&nbsp;эффектом памяти, которая располагается под подушкой внутри наволочки.</p>
+
+        <dl class="ns-acc__specs">
+          <div class="ns-acc__spec"><dt>Длина подложки</dt><dd>58&nbsp;см</dd></div>
+          <div class="ns-acc__spec"><dt>Толщина</dt><dd>2&nbsp;см</dd></div>
+          <div class="ns-acc__spec"><dt>Под нагрузкой</dt><dd>≈ +1&nbsp;см к&nbsp;высоте</dd></div>
+          <div class="ns-acc__spec"><dt>Совместимость</dt><dd>Для размеров M и&nbsp;L</dd></div>
+        </dl>
+
+        <div class="ns-acc__notes">
+          <p>Материал подложки примерно вдвое мягче основного материала подушки, поэтому под нагрузкой она увеличивает эффективную высоту подушки примерно на&nbsp;1&nbsp;см.</p>
+          <p>Подложка предназначена для подушек размеров M и&nbsp;L. Для размера S подложка не&nbsp;используется.</p>
+          <p>Подушка размера XL формируется из&nbsp;подушки размера L с&nbsp;помощью дополнительной подложки.</p>
+        </div>
+
+        <div class="ns-price" hidden><span class="ns-price__val"></span></div>
+        <div class="ns-acc__foot">
+          <a href="#cta" class="dbtn dbtn--light">Уточнить стоимость и&nbsp;наличие<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ БЛОКИ 7–10. УХОД, ГАРАНТИЯ, ОПЛАТА И ДОСТАВКА + ИСТОРИЯ ============ -->
+<!-- Информация об уходе, гарантии, оплате и доставке представлена компактно в раскрывающихся разделах. -->
+<section class="dsec" id="details">
+  <div class="dwrap">
+    <div class="dhead">
+      <span class="deyebrow" data-rv>Информация о&nbsp;товаре и&nbsp;заказе</span>
+      <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">Уход, гарантия, <span class="dh2__soft">оплата и&nbsp;доставка</span></h2>
+    </div>
+
+    <div class="ns-acc-list" data-rv style="--d:.1s">
+      <!-- Блок 7: Уход и эксплуатация -->
+      <details class="ns-fold" id="care">
+        <summary>
+          <span class="ns-fold__head">
+            <span class="ns-fold__title">Уход и&nbsp;эксплуатация</span>
+            <span class="ns-fold__hint">Трикотажная наволочка · не&nbsp;стирать основу · удобно брать в&nbsp;путешествия</span>
+          </span>
+          <span class="ns-fold__chev" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.8 9 11.3l4.5-4.5"/></svg></span>
+        </summary>
+        <div class="ns-fold__body">
+          <div class="ns-care-grid">
+            <ul class="ns-care-list">
+              <li>
+                <span class="ns-care-ic ns-care-ic--ok" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l3.8 3.8L16 6.2"/></svg></span>
+                <span>Используйте тонкую эластичную трикотажную наволочку.</span>
+              </li>
+              <li>
+                <span class="ns-care-ic ns-care-ic--no" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="m7.2 7.2 5.6 5.6"/></svg></span>
+                <span>Не&nbsp;растягивайте, не&nbsp;скручивайте и&nbsp;не&nbsp;складывайте подушку пополам.</span>
+              </li>
+              <li>
+                <span class="ns-care-ic ns-care-ic--no" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="m7.2 7.2 5.6 5.6"/></svg></span>
+                <span>Не&nbsp;стирайте и&nbsp;не&nbsp;мочите основу подушки.</span>
+              </li>
+              <li>
+                <span class="ns-care-ic ns-care-ic--no" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="m7.2 7.2 5.6 5.6"/></svg></span>
+                <span>Храните подушку вдали от&nbsp;отопительных приборов и&nbsp;прямых солнечных лучей.</span>
+              </li>
+            </ul>
+
+            <aside class="ns-travel">
+              <span class="ns-travel__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M9 7v13M15 7v13"/></svg></span>
+              <h3>Подушку удобно брать с&nbsp;собой в&nbsp;путешествия</h3>
+              <p>Материал обладает высокой устойчивостью к&nbsp;многократному сжатию. Подушку можно сильно сжимать при транспортировке в&nbsp;чемодане. После извлечения она восстанавливает первоначальную форму.</p>
+              <p>При этом следует избегать растяжения материала, поскольку это может привести к&nbsp;его повреждению.</p>
+            </aside>
+          </div>
+        </div>
+      </details>
+
+      <!-- Блок 8: Гарантия и срок службы -->
+      <details class="ns-fold" id="warranty">
+        <summary>
+          <span class="ns-fold__head">
+            <span class="ns-fold__title">Гарантия и&nbsp;срок службы</span>
+            <span class="ns-fold__hint">Гарантия 2&nbsp;года · срок службы не&nbsp;менее 5&nbsp;лет</span>
+          </span>
+          <span class="ns-fold__chev" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.8 9 11.3l4.5-4.5"/></svg></span>
+        </summary>
+        <div class="ns-fold__body">
+          <div class="ns-warranty-grid">
+            <article class="ns-metric">
+              <span class="ns-metric__val">2&nbsp;года</span>
+              <p>Гарантия на&nbsp;сохранение формы подушки&nbsp;— 2&nbsp;года с&nbsp;момента покупки при соблюдении правил эксплуатации.</p>
+            </article>
+            <article class="ns-metric">
+              <span class="ns-metric__val">от&nbsp;5&nbsp;лет</span>
+              <p>Срок службы подушки при правильной эксплуатации&nbsp;— не&nbsp;менее 5&nbsp;лет.</p>
+            </article>
+          </div>
+        </div>
+      </details>
+
+      <!-- Блок 10: Оплата и доставка (общий блок для всех товарных страниц ортопедических изделий) -->
+      <details class="ns-fold" id="delivery">
+        <summary>
+          <span class="ns-fold__head">
+            <span class="ns-fold__title">Оплата и&nbsp;доставка</span>
+            <span class="ns-fold__hint">Карта, наличные, QR · СДЭК по&nbsp;России · самовывоз м.&nbsp;«Выборгская»</span>
+          </span>
+          <span class="ns-fold__chev" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.8 9 11.3l4.5-4.5"/></svg></span>
+        </summary>
+        <div class="ns-fold__body">
+          <div class="dpay-grid">
+            <article class="dpay-card">
+              <span class="dpay-card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span>
+              <h3>Оплата</h3>
+              <p>Оплатить заказ можно банковской картой, наличными, по&nbsp;QR-коду или дистанционно по&nbsp;ссылке на&nbsp;оплату.</p>
+              <p>Заказы с&nbsp;доставкой отправляются после полной оплаты товара.</p>
+            </article>
+            <article class="dpay-card">
+              <span class="dpay-card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span>
+              <h3>Доставка по&nbsp;России</h3>
+              <p>Отправляем заказы транспортной компанией СДЭК по&nbsp;всей России&nbsp;— до&nbsp;пункта выдачи или по&nbsp;адресу получателя.</p>
+              <p>Стоимость доставки рассчитывается индивидуально.</p>
+            </article>
+            <article class="dpay-card">
+              <span class="dpay-card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
+              <h3>Самовывоз</h3>
+              <p class="dpay-card__addr">Клиника остеопатии доктора Симкина</p>
+              <p>Санкт-Петербург, ул.&nbsp;Смолячкова, д.&nbsp;12, корпус&nbsp;2, метро&nbsp;«Выборгская».</p>
+              <ul class="dpay-hours">
+                <li><span>Понедельник</span><b>10:00–21:00</b></li>
+                <li><span>Вторник&nbsp;— пятница</span><b>08:00–21:00</b></li>
+                <li><span>Суббота&nbsp;— воскресенье</span><b>09:00–20:00</b></li>
+              </ul>
+            </article>
+          </div>
+          <p class="dpay-seller">Продавец: ООО «Доктор Симкин».</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Блок 9: История авторской разработки (компактный переход без дублирования) -->
+    <div class="ns-history ns-history--compact" id="history" data-rv style="--d:.16s">
+      <div class="ns-history__img">
+        <img src="assets/photo/articles/pillow/nochnaya-simfoniya.png?v=2" alt="Дмитрий Симкин с упаковкой ортопедической подушки «Ночная Симфония»" width="600" height="600" loading="lazy" decoding="async">
+      </div>
+      <div class="ns-history__body">
+        <span class="deyebrow">История авторской разработки</span>
+        <h3 class="dh2" style="margin-top:8px;font-size:clamp(22px,2vw,28px)">История <span class="dh2__soft">создания подушки</span></h3>
+        <p>«Ночная Симфония»&nbsp;— результат многолетней работы Дмитрия Симкина над совершенствованием конструкции ортопедических подушек для сна.</p>
+        <a href="avtorskie-razrabotki.html#story-pillow" class="dbtn dbtn--light">История создания подушки<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
       </div>
     </div>
   </div>
 </section>
+
+<!-- ============ БЛОК 11. ПОМОЖЕМ ПОДОБРАТЬ ПОДУШКУ ============ -->
+<section class="dsec dsec--cta" id="cta">
+  <div class="dwrap">
+    <div class="dband dk-band dlib-band" data-rv>
+      <h2 class="dh2 dband__h2">Поможем <span class="dband__soft">подобрать подушку</span></h2>
+      <p class="dband__sub">Если вы&nbsp;сомневаетесь в&nbsp;выборе размера, хотите уточнить особенности использования подушки, узнать её&nbsp;стоимость и&nbsp;наличие или оформить заказ, обратитесь к&nbsp;нашему специалисту по&nbsp;ортопедическим изделиям.</p>
+      <p class="art-cta-tel"><small>Специалист по&nbsp;ортопедическим изделиям</small><a href="tel:+79216573909">+7 (921) 657-39-09</a></p>
+      <div class="dk-band__act dk-band__act--3">
+        <a href="tel:+79216573909" class="dbtn dbtn--brand">Позвонить специалисту<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 3.2h2.7l1.2 3.2-1.6 1.2a8.4 8.4 0 0 0 3.9 3.9l1.2-1.6 3.2 1.2v2.7a1.5 1.5 0 0 1-1.6 1.5A12.4 12.4 0 0 1 2.7 4.8a1.5 1.5 0 0 1 1.5-1.6Z"/></svg></a>
+        <a href="https://t.me/+79216573909" target="_blank" rel="noopener" class="dbtn dbtn--light"><img src="assets/soc/telegram.svg" alt="" width="18" height="18" class="dbtn__ico">Написать в&nbsp;Telegram</a>
+        <!-- TODO: подставить прямую ссылку MAX специалиста по ортопедическим изделиям (+7 921 657-39-09) -->
+        <a href="#max-pending" data-max-specialist class="dbtn dbtn--light" title="Ссылка на MAX специалиста будет добавлена"><img src="assets/soc/max.svg" alt="" width="18" height="18" class="dbtn__ico">Написать в&nbsp;MAX</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ БЛОК. ДРУГИЕ РАЗРАБОТКИ ============ -->
 <section class="dsec" id="more">
   <div class="dwrap">
@@ -450,9 +1074,126 @@
   </div>
 </div>
 
-<!-- переключатель вариантов убран: заказчик утвердил вариант A (index-b.html / index-c.html остаются в репозитории) -->
-
 <script src="../script.js?v=41"></script>
+<script>
+/* Интерактивность товарной страницы «Ночная Симфония»:
+   галерея, синхронизация выбора размера (первый экран ↔ таблица),
+   подсветка узлов конструкции на фото и выбор цвета наволочек. */
+(function(){
+  /* 1. Галерея фотографий */
+  var gal = document.querySelector('[data-gallery]');
+  if(gal){
+    var mainImg = document.getElementById('nsMainImg');
+    var mainCap = document.getElementById('nsMainCap');
+    var thumbs = [].slice.call(gal.querySelectorAll('.ns-thumb'));
+    var idx = 0;
+    function setSlide(n){
+      idx = (n + thumbs.length) % thumbs.length;
+      var t = thumbs[idx];
+      mainImg.src = t.getAttribute('data-src');
+      mainImg.alt = t.getAttribute('data-alt') || '';
+      if(mainCap) mainCap.innerHTML = t.getAttribute('data-cap') || '';
+      thumbs.forEach(function(b, i){
+        b.classList.toggle('is-on', i === idx);
+        b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+    }
+    thumbs.forEach(function(b, i){ b.addEventListener('click', function(){ setSlide(i); }); });
+    var prev = gal.querySelector('[data-gal-prev]');
+    var next = gal.querySelector('[data-gal-next]');
+    if(prev) prev.addEventListener('click', function(){ setSlide(idx - 1); });
+    if(next) next.addEventListener('click', function(){ setSlide(idx + 1); });
+  }
+
+  /* 2. Выбор размера (кнопки на первом экране ↔ строки таблицы) */
+  var sizeBtns = [].slice.call(document.querySelectorAll('.ns-size-btn'));
+  var sizeRows = [].slice.call(document.querySelectorAll('[data-row-size]'));
+  var sizeMeta = document.getElementById('nsSizeMeta');
+  var priceBox = document.getElementById('nsPriceBox');
+  var priceVal = document.getElementById('nsPriceVal');
+
+  function selectSize(sz){
+    var activeBtn = null;
+    sizeBtns.forEach(function(b){
+      var on = b.getAttribute('data-size') === sz;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      if(on) activeBtn = b;
+    });
+    sizeRows.forEach(function(r){
+      r.classList.toggle('is-on', r.getAttribute('data-row-size') === sz);
+    });
+    if(activeBtn && sizeMeta){
+      var dims = activeBtn.getAttribute('data-dims') || '';
+      var cloth = activeBtn.getAttribute('data-cloth') || '';
+      var note = activeBtn.getAttribute('data-note') || '';
+      sizeMeta.innerHTML = 'Ориентировочные габариты: <b>' + dims + '</b> · размер одежды ' + cloth + note;
+    }
+    if(activeBtn && priceBox && priceVal){
+      var price = activeBtn.getAttribute('data-price');
+      if(price){
+        priceVal.textContent = price;
+        priceBox.hidden = false;
+      }
+    }
+  }
+  sizeBtns.forEach(function(b){ b.addEventListener('click', function(){ selectSize(b.getAttribute('data-size')); }); });
+  sizeRows.forEach(function(r){ r.addEventListener('click', function(){ selectSize(r.getAttribute('data-row-size')); }); });
+
+  /* 3. Подсветка особенностей конструкции на фото и в карточках */
+  var pins = [].slice.call(document.querySelectorAll('.ns-pin'));
+  var feats = [].slice.call(document.querySelectorAll('.ns-feat'));
+  function hlFeat(id){
+    pins.forEach(function(p){ p.classList.toggle('is-hl', id && p.getAttribute('data-feat') === id); });
+    feats.forEach(function(f){ f.classList.toggle('is-hl', id && f.getAttribute('data-feat') === id); });
+  }
+  pins.concat(feats).forEach(function(el){
+    var id = el.getAttribute('data-feat');
+    el.addEventListener('mouseenter', function(){ hlFeat(id); });
+    el.addEventListener('mouseleave', function(){ hlFeat(''); });
+    el.addEventListener('click', function(){ hlFeat(id); });
+  });
+
+  /* 4. Выбор цвета трикотажных наволочек */
+  var swatches = [].slice.call(document.querySelectorAll('.ns-sw'));
+  var colorCur = document.getElementById('nsColorCur');
+  swatches.forEach(function(sw){
+    sw.addEventListener('click', function(){
+      var name = sw.getAttribute('data-color') || '';
+      swatches.forEach(function(b){
+        var on = b === sw;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      if(colorCur) colorCur.textContent = name;
+    });
+  });
+
+  /* 5. Подсветка активного раздела в навигации и раскрытие details по якорю */
+  var navLinks = [].slice.call(document.querySelectorAll('.ns-subnav a[href^="#"]:not(.ns-subnav__cta)'));
+  var navSecs = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function syncNav(){
+    var y = window.scrollY + 150;
+    var active = navSecs[0];
+    navSecs.forEach(function(s){ if(s.offsetTop <= y) active = s; });
+    navLinks.forEach(function(a){
+      a.classList.toggle('is-on', active && a.getAttribute('href') === '#' + active.id);
+    });
+  }
+  if(navSecs.length){
+    window.addEventListener('scroll', syncNav, {passive: true});
+    syncNav();
+  }
+  function openFoldFromHash(){
+    var id = location.hash && location.hash.slice(1);
+    if(!id) return;
+    var el = document.getElementById(id);
+    if(el && el.tagName === 'DETAILS') el.open = true;
+  }
+  window.addEventListener('hashchange', openFoldFromHash);
+  openFoldFromHash();
+})();
+</script>
 
 </body>
 </html>

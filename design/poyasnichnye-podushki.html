@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../styles.css?v=30">
-<link rel="stylesheet" href="design.css?v=342">
+<link rel="stylesheet" href="design.css?v=343">
 </head>
 <body class="d dco dprd">
 
@@ -226,6 +226,42 @@
     </div>
   </div>
 </section>
+<!-- ============ ОБЩИЙ БЛОК. ОПЛАТА И ДОСТАВКА ============ -->
+<section class="dsec dsec--tint" id="delivery">
+  <div class="dwrap">
+    <div class="dhead">
+      <span class="deyebrow" data-rv>Условия заказа</span>
+      <h2 class="dh2 dh2--inline" data-rv style="--d:.06s">Оплата <span class="dh2__soft">и&nbsp;доставка</span></h2>
+    </div>
+    <div class="dpay-grid">
+      <article class="dpay-card" data-rv>
+        <span class="dpay-card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span>
+        <h3>Оплата</h3>
+        <p>Оплатить заказ можно банковской картой, наличными, по&nbsp;QR-коду или дистанционно по&nbsp;ссылке на&nbsp;оплату.</p>
+        <p>Заказы с&nbsp;доставкой отправляются после полной оплаты товара.</p>
+      </article>
+      <article class="dpay-card" data-rv style="--d:.06s">
+        <span class="dpay-card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span>
+        <h3>Доставка по&nbsp;России</h3>
+        <p>Отправляем заказы транспортной компанией СДЭК по&nbsp;всей России&nbsp;— до&nbsp;пункта выдачи или по&nbsp;адресу получателя.</p>
+        <p>Стоимость доставки рассчитывается индивидуально.</p>
+      </article>
+      <article class="dpay-card" data-rv style="--d:.12s">
+        <span class="dpay-card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
+        <h3>Самовывоз</h3>
+        <p class="dpay-card__addr">Клиника остеопатии доктора Симкина</p>
+        <p>Санкт-Петербург, ул.&nbsp;Смолячкова, д.&nbsp;12, корпус&nbsp;2, метро&nbsp;«Выборгская».</p>
+        <ul class="dpay-hours">
+          <li><span>Понедельник</span><b>10:00–21:00</b></li>
+          <li><span>Вторник&nbsp;— пятница</span><b>08:00–21:00</b></li>
+          <li><span>Суббота&nbsp;— воскресенье</span><b>09:00–20:00</b></li>
+        </ul>
+      </article>
+    </div>
+    <p class="dpay-seller" data-rv style="--d:.16s">Продавец: ООО «Доктор Симкин».</p>
+  </div>
+</section>
+
 <section class="dsec dsec--cta" id="cta">
   <div class="dwrap">
     <div class="dband" data-rv>
@@ -237,8 +273,9 @@
             <span class="ddirect__t">Специалист по&nbsp;ортопедическим изделиям</span>
             <div class="ddirect__links">
               <a href="tel:+79216573909"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 3.2h2.7l1.2 3.2-1.6 1.2a8.4 8.4 0 0 0 3.9 3.9l1.2-1.6 3.2 1.2v2.7a1.5 1.5 0 0 1-1.6 1.5A12.4 12.4 0 0 1 2.7 4.8a1.5 1.5 0 0 1 1.5-1.6Z"/></svg>+7 (921) 657-39-09</a>
-              <a href="https://t.me/+79216573909" target="_blank" rel="noopener"><img src="assets/soc/telegram.svg" alt="" width="20" height="20">Написать специалисту в&nbsp;Telegram</a>
-              <a href="mailto:mail@simkin.ru"><img src="assets/soc/email.svg" alt="" width="20" height="20">mail@simkin.ru</a>
+              <a href="https://t.me/+79216573909" target="_blank" rel="noopener"><img src="assets/soc/telegram.svg" alt="" width="20" height="20">Написать в&nbsp;Telegram</a>
+              <!-- TODO: подставить прямую ссылку MAX специалиста по ортопедическим изделиям (+7 921 657-39-09) -->
+              <a href="#max-pending" data-max-specialist title="Ссылка на MAX специалиста будет добавлена"><img src="assets/soc/max.svg" alt="" width="20" height="20">Написать в&nbsp;MAX</a>
             </div>
           </div>
         </div>
