@@ -15,44 +15,63 @@
 <link rel="stylesheet" href="design.css?v=343">
 <style>
 /* Товарная страница ортопедической подушки «Ночная Симфония» */
-.ns-hero .dcohero__card{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-items:stretch;border:1px solid rgba(35,43,62,.06)}
+.ns-hero .dcohero__card{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:stretch;border:1px solid rgba(35,43,62,.06)}
 .ns-hero .dcohero__txt{display:flex;flex-direction:column;justify-content:center}
-.ns-hero .dcohero__txt h1{font-size:clamp(30px,3.1vw,44px);line-height:1.12}
-.ns-hero__author{margin:12px 0 0;font-size:15px;font-weight:600;color:var(--brand);line-height:1.4}
-.ns-hero .dcohero__sub{margin-top:14px;font-size:clamp(17px,1.45vw,20px);font-weight:600;color:var(--navy);line-height:1.38}
-.ns-hero .dcohero__lead{margin-top:10px}
+.ns-hero .dback{color:var(--navy-2)}
+.ns-hero .dback:hover{color:var(--brand)}
+.ns-hero .dcohero__txt h1{font-size:clamp(30px,3vw,42px);line-height:1.12;margin-top:16px}
+.ns-hero__author{margin:10px 0 0;font-size:14.5px;font-weight:500;color:var(--navy-2);line-height:1.45}
+.ns-hero .dcohero__sub{margin-top:18px;font-size:clamp(16.5px,1.35vw,18.5px);font-weight:600;color:var(--navy);line-height:1.38;max-width:38ch}
+.ns-hero .dcohero__lead{margin-top:8px;max-width:46ch;font-size:15.5px;line-height:1.55}
 
 /* Выбор размера и слот под цену на первом экране */
-.ns-pick{margin-top:24px;padding-top:20px;border-top:1px solid var(--d-line)}
+.ns-pick{margin-top:22px;padding-top:18px;border-top:1px solid var(--d-line)}
 .ns-pick__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.ns-pick__lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-2)}
-.ns-pick__guide{font-size:14px;font-weight:600;color:var(--brand);text-decoration:none;display:inline-flex;align-items:center;gap:4px;transition:opacity .18s}
+.ns-pick__lbl{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-2)}
+.ns-pick__guide{font-size:13.5px;font-weight:600;color:var(--brand);text-decoration:none;display:inline-flex;align-items:center;gap:4px;transition:opacity .18s}
 .ns-pick__guide:hover{opacity:.78}
-.ns-pick__sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:340px}
-.ns-size-btn{height:44px;border-radius:12px;border:1.5px solid var(--d-line);background:#fff;font-family:var(--d-disp);font-size:16px;font-weight:700;color:var(--navy);cursor:pointer;transition:border-color .18s,background .18s,color .18s,box-shadow .18s}
-.ns-size-btn:hover{border-color:rgba(21,94,239,.45);color:var(--brand)}
-.ns-size-btn.is-on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(21,94,239,.22)}
-.ns-pick__meta{margin:10px 0 0;font-size:14px;line-height:1.45;color:var(--navy-2)}
+.ns-pick__sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ns-size-btn{height:56px;padding:4px 6px;border-radius:14px;border:1.5px solid var(--d-line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;transition:border-color .18s,background .18s,color .18s,box-shadow .18s}
+.ns-size-btn b{font-family:var(--d-disp);font-size:16px;font-weight:700;line-height:1.15;color:var(--navy);transition:color .18s}
+.ns-size-btn small{font-size:12px;font-weight:500;line-height:1.15;color:var(--navy-2);transition:color .18s}
+.ns-size-btn:hover{border-color:rgba(21,94,239,.45)}
+.ns-size-btn:hover b{color:var(--brand)}
+.ns-size-btn.is-on{background:var(--brand);border-color:var(--brand);box-shadow:0 6px 16px rgba(21,94,239,.22)}
+.ns-size-btn.is-on b{color:#fff}
+.ns-size-btn.is-on small{color:rgba(255,255,255,.84)}
+.ns-pick__meta{margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--navy-2)}
 .ns-pick__meta b{color:var(--navy);font-weight:600}
 .ns-price{margin:14px 0 0;display:flex;align-items:baseline;gap:10px}
 .ns-price[hidden]{display:none}
 .ns-price__val{font-family:var(--d-disp);font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
 .ns-price__note{font-size:14px;color:var(--navy-2)}
-.ns-hero .dcohero__btns{margin-top:22px}
 
-/* Галерея фотографий подушки */
-.ns-gallery{background:#fff;border-left:1px solid var(--d-line);padding:clamp(18px,2.2vw,28px);display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
-.ns-gallery__stage{position:relative;aspect-ratio:4/3;border-radius:18px;background:#fff;border:1px solid var(--d-line);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.ns-gallery__stage img{width:100%;height:100%;object-fit:contain;display:block;padding:8px;transition:opacity .2s}
-.ns-gallery__nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid var(--d-line);background:rgba(255,255,255,.92);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(17,33,59,.08);transition:border-color .18s,color .18s,background .18s}
-.ns-gallery__nav:hover{border-color:var(--brand);color:var(--brand);background:#fff}
-.ns-gallery__nav--prev{left:12px}
-.ns-gallery__nav--next{right:12px}
+.ns-hero__act{display:flex;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.ns-hero__act .dbtn--brand{flex:1 1 auto;justify-content:center;min-width:240px}
+.ns-hero__quick{display:inline-flex;align-items:center;gap:6px;flex:none}
+.ns-qbtn{width:48px;height:48px;border-radius:999px;border:1px solid var(--d-line);background:#fff;color:var(--navy);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:border-color .18s,color .18s,transform .18s,box-shadow .18s}
+.ns-qbtn:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px);box-shadow:0 6px 16px rgba(17,33,59,.07)}
+.ns-qbtn svg{width:19px;height:19px}
+.ns-qbtn img{width:20px;height:20px;display:block;border-radius:4px}
+
+/* Галерея фотографий подушки — без двойной рамки, акцент на изделии */
+.ns-gallery{background:#fff;border-left:1px solid var(--d-line);padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
+.ns-gallery__stage{position:relative;aspect-ratio:4/3;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ns-gallery__stage img{width:100%;height:100%;object-fit:contain;display:block;padding:0;transition:opacity .2s}
+.ns-gallery__nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid var(--d-line);background:rgba(255,255,255,.92);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;opacity:.78;box-shadow:0 4px 12px rgba(17,33,59,.06);transition:border-color .18s,color .18s,background .18s,opacity .18s}
+.ns-gallery__stage:hover .ns-gallery__nav{opacity:1}
+.ns-gallery__nav:hover{border-color:var(--brand);color:var(--brand);background:#fff;opacity:1}
+.ns-gallery__nav--prev{left:4px}
+.ns-gallery__nav--next{right:4px}
 .ns-gallery__nav svg{width:18px;height:18px}
-.ns-gallery__cap{margin:0;font-size:13.5px;color:var(--navy-2);text-align:center;line-height:1.4}
-.ns-gallery__thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.ns-thumb{padding:4px;border-radius:12px;border:1.5px solid var(--d-line);background:#fff;aspect-ratio:4/3;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:border-color .18s,box-shadow .18s}
-.ns-thumb img{width:100%;height:100%;object-fit:contain;display:block;border-radius:8px}
+.ns-gallery__bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:4px}
+.ns-gallery__cap{margin:0;font-size:13.5px;color:var(--navy-2);text-align:left;line-height:1.4}
+.ns-gallery__cnt{font-size:12.5px;font-weight:700;color:var(--navy-2);white-space:nowrap;letter-spacing:.04em}
+.ns-gallery__thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ns-thumb{padding:4px;border-radius:14px;border:1.5px solid var(--d-line);background:#fff;aspect-ratio:4/3;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:border-color .18s,box-shadow .18s}
+.ns-thumb img{width:100%;height:100%;object-fit:contain;display:block;border-radius:9px}
+.ns-thumb--cover{padding:0}
+.ns-thumb--cover img{object-fit:cover;object-position:50% 42%;border-radius:12px}
 .ns-thumb:hover{border-color:rgba(21,94,239,.45)}
 .ns-thumb.is-on{border-color:var(--brand);box-shadow:0 0 0 2px rgba(21,94,239,.14)}
 
@@ -86,33 +105,49 @@ section[id]{scroll-margin-top:124px}
 .ns-fold__body .ns-metric{background:var(--tint)}
 .ns-history--compact{margin-top:24px}
 
-/* Блок 2: Особенности конструкции — фото с графическими обозначениями + 5 карточек */
-.ns-subhead{margin:14px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:var(--navy-2);max-width:56ch}
-.ns-diagram{position:relative;margin-top:clamp(26px,3vw,40px);background:#fff;border:1px solid var(--d-line);border-radius:26px;overflow:hidden;box-shadow:0 10px 30px rgba(17,33,59,.04)}
-.ns-diagram__canvas{position:relative;aspect-ratio:4/3;max-height:580px;margin:0 auto}
-.ns-diagram__canvas img{width:100%;height:100%;object-fit:contain;display:block}
+/* Блок 2: Особенности конструкции — сплит «крупное фото со схемой + 5 интерактивных пунктов» */
+.ns-subhead{margin:12px 0 0;font-size:clamp(16.5px,1.4vw,19px);line-height:1.45;color:var(--navy-2);max-width:56ch}
+.ns-anatomy{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,.94fr);gap:20px;margin-top:clamp(24px,2.8vw,36px);align-items:stretch}
+.ns-diagram{background:#fff;border:1px solid var(--d-line);border-radius:26px;padding:18px 20px 20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 30px rgba(17,33,59,.04);min-width:0}
+.ns-diagram__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.ns-view-tabs{display:inline-flex;padding:3px;border-radius:999px;background:var(--tint);border:1px solid var(--d-line);gap:2px}
+.ns-view-tab{height:32px;padding:0 13px;border-radius:999px;border:0;background:transparent;font-size:13px;font-weight:600;color:var(--navy-2);cursor:pointer;transition:background .16s,color .16s,box-shadow .16s}
+.ns-view-tab:hover{color:var(--navy)}
+.ns-view-tab.is-on{background:#fff;color:var(--navy);box-shadow:0 2px 6px rgba(17,33,59,.08)}
+.ns-diagram__hint{font-size:12.5px;color:var(--navy-2)}
+.ns-diagram__canvas{position:relative;aspect-ratio:4/3;width:100%;margin:auto 0}
+.ns-diagram__view{position:relative;width:100%;height:100%}
+.ns-diagram__view[hidden]{display:none}
+.ns-diagram__view img{width:100%;height:100%;object-fit:contain;display:block}
 .ns-diagram__svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto}
-.ns-pin{cursor:pointer;transition:opacity .2s}
-.ns-pin__dot{fill:var(--brand);stroke:#fff;stroke-width:4}
-.ns-pin__ring{fill:rgba(21,94,239,.14);transition:r .2s}
-.ns-pin__line{stroke:rgba(21,94,239,.55);stroke-width:2.5;stroke-dasharray:5 5;fill:none}
-.ns-pin__badge{fill:var(--brand);transition:fill .18s,transform .18s}
-.ns-pin__num{fill:#fff;font-family:Manrope,sans-serif;font-size:21px;font-weight:800;text-anchor:middle;dominant-baseline:central}
-.ns-pin__pill{fill:#fff;stroke:rgba(21,94,239,.22);stroke-width:2;filter:drop-shadow(0 6px 16px rgba(17,33,59,.08));transition:stroke .18s,fill .18s}
-.ns-pin__txt{fill:#11213B;font-family:Onest,sans-serif;font-size:21px;font-weight:600}
-.ns-pin__mob{display:none}
-.ns-pin.is-hl .ns-pin__pill{stroke:var(--brand);stroke-width:3;fill:#F5F9FF}
-.ns-pin.is-hl .ns-pin__line{stroke:var(--brand);stroke-width:3.2;stroke-dasharray:none}
-.ns-pin.is-hl .ns-pin__badge{fill:#0F48BD}
 
-.ns-feats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:18px}
-.ns-feat{grid-column:span 2;background:#fff;border:1px solid var(--d-line);border-radius:22px;padding:24px 24px 26px;transition:border-color .18s,box-shadow .18s,transform .18s;cursor:default}
-.ns-feat:nth-child(4),.ns-feat:nth-child(5){grid-column:span 3}
-.ns-feat.is-hl,.ns-feat:hover{border-color:rgba(21,94,239,.4);box-shadow:0 10px 26px rgba(17,33,59,.06);transform:translateY(-1px)}
-.ns-feat__top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.ns-feat__num{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-family:var(--d-disp);font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.ns-feat h3{font-family:var(--d-disp);font-size:18.5px;font-weight:700;line-height:1.25;color:var(--navy);margin:0}
-.ns-feat p{font-size:15.5px;line-height:1.55;color:var(--navy-2);margin:0}
+.ns-pin{cursor:pointer;transition:opacity .2s}
+.ns-diagram__svg.has-hl .ns-pin:not(.is-hl){opacity:.3}
+.ns-pin__zone{fill:rgba(21,94,239,.05);stroke:rgba(21,94,239,.48);stroke-width:3;stroke-dasharray:8 7;transition:fill .2s,stroke .2s,stroke-width .2s}
+.ns-pin__arc{fill:none;stroke:rgba(21,94,239,.65);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:10 8;transition:stroke .2s,stroke-width .2s}
+.ns-pin__dot{fill:var(--brand);stroke:#fff;stroke-width:4.5}
+.ns-pin__ring{fill:rgba(21,94,239,.15)}
+.ns-pin__line{stroke:rgba(21,94,239,.6);stroke-width:3;stroke-dasharray:6 6;fill:none;transition:stroke .18s,stroke-width .18s}
+.ns-pin__badge{fill:var(--brand);stroke:#fff;stroke-width:4;filter:drop-shadow(0 6px 14px rgba(21,94,239,.25));transition:fill .18s}
+.ns-pin__num{fill:#fff;font-family:Manrope,sans-serif;font-size:28px;font-weight:800;text-anchor:middle;dominant-baseline:central}
+.ns-pin__sym-bg{fill:#F3F7FF;stroke:rgba(21,94,239,.35);stroke-width:2.5;transition:fill .18s,stroke .18s}
+.ns-pin__sym-arc{fill:none;stroke:var(--brand);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.ns-pin__sym-txt{fill:var(--brand);font-family:Manrope,sans-serif;font-size:22px;font-weight:800;text-anchor:middle;dominant-baseline:central}
+
+.ns-pin.is-hl .ns-pin__zone{fill:rgba(21,94,239,.14);stroke:var(--brand);stroke-width:4;stroke-dasharray:none}
+.ns-pin.is-hl .ns-pin__arc{stroke:var(--brand);stroke-width:6;stroke-dasharray:none}
+.ns-pin.is-hl .ns-pin__line{stroke:var(--brand);stroke-width:3.8;stroke-dasharray:none}
+.ns-pin.is-hl .ns-pin__badge{fill:#0F48BD}
+.ns-pin.is-hl .ns-pin__sym-bg{fill:#E4EEFF;stroke:var(--brand);stroke-width:3.5}
+
+.ns-feats{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ns-feat{background:#fff;border:1.5px solid var(--d-line);border-radius:18px;padding:15px 18px 16px;display:flex;align-items:flex-start;gap:14px;transition:border-color .18s,background .18s,box-shadow .18s;cursor:pointer;flex:1 1 auto}
+.ns-feat.is-hl,.ns-feat:hover{border-color:rgba(21,94,239,.48);background:#F7FAFF;box-shadow:0 8px 22px rgba(17,33,59,.06)}
+.ns-feat__num{width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--brand);border:1.5px solid rgba(21,94,239,.22);font-family:var(--d-disp);font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px;transition:background .18s,color .18s,border-color .18s}
+.ns-feat.is-hl .ns-feat__num,.ns-feat:hover .ns-feat__num{background:var(--brand);color:#fff;border-color:var(--brand)}
+.ns-feat__body{min-width:0}
+.ns-feat h3{font-family:var(--d-disp);font-size:16.5px;font-weight:700;line-height:1.28;color:var(--navy);margin:0 0 4px}
+.ns-feat p{font-size:14.5px;line-height:1.48;color:var(--navy-2);margin:0}
 
 /* Блок 3: Материал */
 .ns-mat-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
@@ -215,19 +250,15 @@ section[id]{scroll-margin-top:124px}
 @media (max-width:980px){
   .ns-hero .dcohero__card{grid-template-columns:1fr}
   .ns-gallery{border-left:0;border-top:1px solid var(--d-line);order:-1}
-  .ns-feats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ns-feat,.ns-feat:nth-child(4),.ns-feat:nth-child(5){grid-column:span 1}
-  .ns-feat:nth-child(5){grid-column:span 2}
+  .ns-anatomy{grid-template-columns:1fr}
   .ns-acc-grid,.ns-care-grid,.ns-warranty-grid,.ns-use-cards{grid-template-columns:1fr}
   .ns-help-strip{flex-direction:column;align-items:flex-start;gap:16px}
 }
 @media (max-width:720px){
-  .ns-pin__desk{display:none}
-  .ns-pin__mob{display:inline}
+  .ns-diagram{padding:14px}
+  .ns-diagram__hint{display:none}
   .ns-history{grid-template-columns:1fr;gap:18px;padding:20px}
   .ns-history__img{max-width:220px}
-  .ns-feats{grid-template-columns:1fr}
-  .ns-feat:nth-child(5){grid-column:span 1}
 }
 @media (max-width:600px){
   .ns-subnav{top:56px}
@@ -235,8 +266,9 @@ section[id]{scroll-margin-top:124px}
   .ns-subnav__cta{margin-left:0}
   .ns-fold > summary{padding:18px 18px}
   .ns-fold__body{padding:0 18px 20px}
-  .ns-pick__sizes{max-width:none}
-  .ns-hero .dcohero__btns .dbtn{width:100%;justify-content:center}
+  .ns-hero__act{flex-direction:column;align-items:stretch}
+  .ns-hero__act .dbtn--brand{width:100%;min-width:0}
+  .ns-hero__quick{justify-content:center}
   .ns-size-card__head{padding:18px 18px 0}
   .ns-table-wrap{padding:12px 14px 16px}
   .ns-table{font-size:14.5px}
@@ -333,10 +365,10 @@ section[id]{scroll-margin-top:124px}
     <div class="dcohero__card">
       <div class="dcohero__txt">
         <a href="avtorskie-razrabotki.html" class="dback" data-rv><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 9H3M8 4 3 9l5 5"/></svg>Авторские разработки</a>
-        <p class="ns-hero__author" data-rv style="--d:.04s">Авторская запатентованная разработка врача-остеопата Дмитрия Симкина.</p>
         <h1 data-rv style="--d:.06s">Ортопедическая подушка <em>«Ночная Симфония»</em></h1>
-        <p class="dcohero__sub" data-rv style="--d:.1s">Поддержка головы и&nbsp;шеи с&nbsp;учётом особенностей сна на&nbsp;спине и&nbsp;на&nbsp;боку</p>
-        <p class="dcohero__lead" data-rv style="--d:.14s">Конструкция подушки разработана с&nbsp;учётом анатомии человека, биомеханики шейного отдела позвоночника и&nbsp;различий в&nbsp;положении головы и&nbsp;шеи во&nbsp;время сна на&nbsp;спине и&nbsp;на&nbsp;боку.</p>
+        <p class="ns-hero__author" data-rv style="--d:.09s">Авторская запатентованная разработка врача-остеопата Дмитрия Симкина.</p>
+        <p class="dcohero__sub" data-rv style="--d:.12s">Поддержка головы и&nbsp;шеи с&nbsp;учётом особенностей сна на&nbsp;спине и&nbsp;на&nbsp;боку</p>
+        <p class="dcohero__lead" data-rv style="--d:.15s">Конструкция подушки разработана с&nbsp;учётом анатомии человека, биомеханики шейного отдела позвоночника и&nbsp;различий в&nbsp;положении головы и&nbsp;шеи во&nbsp;время сна на&nbsp;спине и&nbsp;на&nbsp;боку.</p>
 
         <!-- Выбор размера (слот цены заложен и скрыт до публикации цен) -->
         <div class="ns-pick" data-rv style="--d:.18s">
@@ -345,10 +377,10 @@ section[id]{scroll-margin-top:124px}
             <a href="#sizes" class="ns-pick__guide">Таблица подбора размеров ↓</a>
           </div>
           <div class="ns-pick__sizes" role="radiogroup" aria-label="Выбор размера подушки">
-            <button type="button" class="ns-size-btn" data-size="S" data-dims="56 × 32 × 8 см" data-cloth="38–42" data-note="" data-price="" aria-checked="false" role="radio">S</button>
-            <button type="button" class="ns-size-btn is-on" data-size="M" data-dims="58 × 33 × 9 см" data-cloth="42–46" data-note="" data-price="" aria-checked="true" role="radio">M</button>
-            <button type="button" class="ns-size-btn" data-size="L" data-dims="58 × 33 × 10 см" data-cloth="48–52" data-note="" data-price="" aria-checked="false" role="radio">L</button>
-            <button type="button" class="ns-size-btn" data-size="XL" data-dims="58 × 33 × 11 см" data-cloth="54 и более" data-note=" · формируется из L + подложка" data-price="" aria-checked="false" role="radio">XL</button>
+            <button type="button" class="ns-size-btn" data-size="S" data-dims="56 × 32 × 8 см" data-cloth="38–42" data-note="" data-price="" aria-checked="false" role="radio"><b>S</b><small>38–42</small></button>
+            <button type="button" class="ns-size-btn is-on" data-size="M" data-dims="58 × 33 × 9 см" data-cloth="42–46" data-note="" data-price="" aria-checked="true" role="radio"><b>M</b><small>42–46</small></button>
+            <button type="button" class="ns-size-btn" data-size="L" data-dims="58 × 33 × 10 см" data-cloth="48–52" data-note="" data-price="" aria-checked="false" role="radio"><b>L</b><small>48–52</small></button>
+            <button type="button" class="ns-size-btn" data-size="XL" data-dims="58 × 33 × 11 см" data-cloth="54 и более" data-note=" · формируется из L + подложка" data-price="" aria-checked="false" role="radio"><b>XL</b><small>54+</small></button>
           </div>
           <p class="ns-pick__meta" id="nsSizeMeta">Ориентировочные габариты: <b>58 × 33 × 9&nbsp;см</b> · размер одежды 42–46</p>
           <!-- Слот стоимости выбранного размера: на данном этапе скрыт (hidden). Чтобы показать цены, укажите data-price на кнопках размеров и уберите hidden. -->
@@ -358,8 +390,13 @@ section[id]{scroll-margin-top:124px}
           </div>
         </div>
 
-        <div class="dcohero__btns" data-rv style="--d:.22s">
+        <div class="ns-hero__act" data-rv style="--d:.22s">
           <a href="#cta" class="dbtn dbtn--brand">Уточнить стоимость и&nbsp;наличие<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+          <div class="ns-hero__quick" aria-label="Прямая связь со специалистом">
+            <a href="tel:+79216573909" class="ns-qbtn" aria-label="Позвонить специалисту +7 (921) 657-39-09" title="Позвонить: +7 (921) 657-39-09"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 3.2h2.7l1.2 3.2-1.6 1.2a8.4 8.4 0 0 0 3.9 3.9l1.2-1.6 3.2 1.2v2.7a1.5 1.5 0 0 1-1.6 1.5A12.4 12.4 0 0 1 2.7 4.8a1.5 1.5 0 0 1 1.5-1.6Z"/></svg></a>
+            <a href="https://t.me/+79216573909" target="_blank" rel="noopener" class="ns-qbtn" aria-label="Написать специалисту в Telegram" title="Написать в Telegram"><img src="assets/soc/telegram.svg" alt="" width="20" height="20"></a>
+            <a href="#max-pending" data-max-specialist class="ns-qbtn" aria-label="Написать специалисту в MAX" title="Написать в MAX (ссылка будет добавлена)"><img src="assets/soc/max.svg" alt="" width="20" height="20"></a>
+          </div>
         </div>
       </div>
 
@@ -370,12 +407,15 @@ section[id]{scroll-margin-top:124px}
           <button type="button" class="ns-gallery__nav ns-gallery__nav--prev" data-gal-prev aria-label="Предыдущее фото"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 6 9l5 5"/></svg></button>
           <button type="button" class="ns-gallery__nav ns-gallery__nav--next" data-gal-next aria-label="Следующее фото"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l5 5-5 5"/></svg></button>
         </div>
-        <p class="ns-gallery__cap" id="nsMainCap">Вид в&nbsp;три четверти&nbsp;— запатентованная эргономичная форма</p>
+        <div class="ns-gallery__bar">
+          <p class="ns-gallery__cap" id="nsMainCap">Вид в&nbsp;три четверти&nbsp;— запатентованная эргономичная форма</p>
+          <span class="ns-gallery__cnt" id="nsMainCnt">1 / 4</span>
+        </div>
         <div class="ns-gallery__thumbs" role="tablist" aria-label="Ракурсы подушки">
           <button type="button" class="ns-thumb is-on" data-src="assets/products/symphony.jpg?v=3" data-alt="Ортопедическая подушка «Ночная Симфония», вид в три четверти" data-cap="Вид в&nbsp;три четверти&nbsp;— запатентованная эргономичная форма" aria-selected="true"><img src="assets/products/symphony.jpg?v=3" alt="Ракурс 1: вид в три четверти" width="360" height="270"></button>
           <button type="button" class="ns-thumb" data-src="assets/products/symphony-front.jpg?v=3" data-alt="Ортопедическая подушка «Ночная Симфония», профиль спереди" data-cap="Профиль спереди&nbsp;— центральное углубление и&nbsp;приподнятые боковые площадки" aria-selected="false"><img src="assets/products/symphony-front.jpg?v=3" alt="Ракурс 2: профиль спереди" width="360" height="270"></button>
           <button type="button" class="ns-thumb" data-src="assets/photo/articles/pillow/podushka-simkina.png?v=3" data-alt="Дмитрий Симкин демонстрирует правильное положение головы и шеи при сне на боку и на спине" data-cap="Положение головы и&nbsp;шеи во&nbsp;время сна на&nbsp;боку и&nbsp;на&nbsp;спине" aria-selected="false"><img src="assets/photo/articles/pillow/podushka-simkina.png?v=3" alt="Ракурс 3: положение во сне" width="360" height="135"></button>
-          <button type="button" class="ns-thumb" data-src="assets/photo/articles/pillow/nochnaya-simfoniya.png?v=2" data-alt="Дмитрий Симкин с фирменной упаковкой подушки «Ночная Симфония»" data-cap="Фирменная упаковка ортопедической подушки «Ночная Симфония»" aria-selected="false"><img src="assets/photo/articles/pillow/nochnaya-simfoniya.png?v=2" alt="Ракурс 4: фирменная упаковка" width="360" height="360"></button>
+          <button type="button" class="ns-thumb ns-thumb--cover" data-src="assets/photo/articles/pillow/nochnaya-simfoniya.png?v=2" data-alt="Дмитрий Симкин с фирменной упаковкой подушки «Ночная Симфония»" data-cap="Фирменная упаковка ортопедической подушки «Ночная Симфония»" aria-selected="false"><img src="assets/photo/articles/pillow/nochnaya-simfoniya.png?v=2" alt="Ракурс 4: фирменная упаковка" width="360" height="360"></button>
         </div>
       </div>
     </div>
@@ -406,140 +446,177 @@ section[id]{scroll-margin-top:124px}
       <p class="ns-subhead" data-rv style="--d:.1s">Разная высота и&nbsp;форма поддержки для сна на&nbsp;спине и&nbsp;на&nbsp;боку</p>
     </div>
 
-    <!-- Оригинальная фотография подушки с графическими обозначениями 1–5 -->
-    <div class="ns-diagram" data-rv style="--d:.12s">
-      <div class="ns-diagram__canvas">
-        <img src="assets/products/symphony-front.jpg?v=3" alt="Конструкция ортопедической подушки «Ночная Симфония» с обозначением ключевых зон" width="1440" height="1080" loading="lazy" decoding="async">
-        <svg class="ns-diagram__svg" viewBox="0 0 1440 1080" aria-hidden="true">
-          <!-- 1. Центральное углубление для сна на спине -->
-          <g class="ns-pin" data-feat="1">
-            <line class="ns-pin__line" x1="720" y1="432" x2="720" y2="178"/>
-            <circle class="ns-pin__ring" cx="720" cy="432" r="20"/>
-            <circle class="ns-pin__dot" cx="720" cy="432" r="10"/>
-            <g class="ns-pin__desk">
-              <rect class="ns-pin__pill" x="518" y="106" width="404" height="72" rx="36"/>
-              <circle class="ns-pin__badge" cx="556" cy="142" r="22"/>
-              <text class="ns-pin__num" x="556" y="142">1</text>
-              <text class="ns-pin__txt" x="592" y="149">Центральное углубление</text>
-            </g>
-            <g class="ns-pin__mob">
-              <circle class="ns-pin__badge" cx="720" cy="178" r="32"/>
-              <text class="ns-pin__num" x="720" y="178" style="font-size:28px">1</text>
-            </g>
-          </g>
+    <!-- Сплит-композиция: крупное фото со схемой зон слева + 5 интерактивных пунктов справа -->
+    <div class="ns-anatomy" data-rv style="--d:.12s">
+      <div class="ns-diagram">
+        <div class="ns-diagram__bar">
+          <div class="ns-view-tabs" role="tablist" aria-label="Ракурс схемы">
+            <button type="button" class="ns-view-tab is-on" data-view-btn="front" role="tab" aria-selected="true">Профиль</button>
+            <button type="button" class="ns-view-tab" data-view-btn="angle" role="tab" aria-selected="false">В&nbsp;три четверти</button>
+          </div>
+          <span class="ns-diagram__hint">Наведите на&nbsp;пункт или метку</span>
+        </div>
 
-          <!-- 2. Приподнятые боковые площадки для сна на боку -->
-          <g class="ns-pin" data-feat="2">
-            <line class="ns-pin__line" x1="286" y1="432" x2="236" y2="232"/>
-            <circle class="ns-pin__ring" cx="286" cy="432" r="20"/>
-            <circle class="ns-pin__dot" cx="286" cy="432" r="10"/>
-            <circle class="ns-pin__ring" cx="1154" cy="432" r="14"/>
-            <circle class="ns-pin__dot" cx="1154" cy="432" r="7"/>
-            <g class="ns-pin__desk">
-              <rect class="ns-pin__pill" x="58" y="160" width="398" height="72" rx="36"/>
-              <circle class="ns-pin__badge" cx="96" cy="196" r="22"/>
-              <text class="ns-pin__num" x="96" y="196">2</text>
-              <text class="ns-pin__txt" x="132" y="203">Боковые площадки</text>
-            </g>
-            <g class="ns-pin__mob">
-              <circle class="ns-pin__badge" cx="236" cy="232" r="32"/>
-              <text class="ns-pin__num" x="236" y="232" style="font-size:28px">2</text>
-            </g>
-          </g>
+        <div class="ns-diagram__canvas">
+          <!-- Ракурс 1: Профиль спереди -->
+          <div class="ns-diagram__view" data-view="front">
+            <img src="assets/products/symphony-front.jpg?v=3" alt="Профиль ортопедической подушки «Ночная Симфония» с обозначением конструктивных зон 1–5" width="1440" height="1080" loading="lazy" decoding="async">
+            <svg class="ns-diagram__svg" viewBox="0 0 1440 1080" aria-hidden="true">
+              <!-- 1. Центральное углубление для сна на спине -->
+              <g class="ns-pin" data-feat="1">
+                <ellipse class="ns-pin__zone" cx="720" cy="430" rx="134" ry="44"/>
+                <line class="ns-pin__line" x1="720" y1="386" x2="720" y2="210"/>
+                <circle class="ns-pin__ring" cx="720" cy="430" r="18"/>
+                <circle class="ns-pin__dot" cx="720" cy="430" r="9"/>
+                <circle class="ns-pin__badge" cx="720" cy="182" r="32"/>
+                <text class="ns-pin__num" x="720" y="182">1</text>
+              </g>
 
-          <!-- 3. Особая форма шейных валиков -->
-          <g class="ns-pin" data-feat="3">
-            <line class="ns-pin__line" x1="484" y1="518" x2="346" y2="790"/>
-            <circle class="ns-pin__ring" cx="484" cy="518" r="20"/>
-            <circle class="ns-pin__dot" cx="484" cy="518" r="10"/>
-            <circle class="ns-pin__ring" cx="956" cy="518" r="14"/>
-            <circle class="ns-pin__dot" cx="956" cy="518" r="7"/>
-            <g class="ns-pin__desk">
-              <rect class="ns-pin__pill" x="110" y="790" width="386" height="72" rx="36"/>
-              <circle class="ns-pin__badge" cx="148" cy="826" r="22"/>
-              <text class="ns-pin__num" x="148" y="826">3</text>
-              <text class="ns-pin__txt" x="184" y="833">Шейные валики</text>
-            </g>
-            <g class="ns-pin__mob">
-              <circle class="ns-pin__badge" cx="346" cy="790" r="32"/>
-              <text class="ns-pin__num" x="346" y="790" style="font-size:28px">3</text>
-            </g>
-          </g>
+              <!-- 2. Приподнятые боковые площадки для сна на боку (обе стороны) -->
+              <g class="ns-pin" data-feat="2">
+                <ellipse class="ns-pin__zone" cx="288" cy="422" rx="126" ry="44"/>
+                <ellipse class="ns-pin__zone" cx="1152" cy="422" rx="126" ry="44"/>
+                <line class="ns-pin__line" x1="274" y1="378" x2="226" y2="234"/>
+                <circle class="ns-pin__badge" cx="216" cy="204" r="32"/>
+                <text class="ns-pin__num" x="216" y="204">2</text>
+              </g>
 
-          <!-- 4. Выемки для плеча -->
-          <g class="ns-pin" data-feat="4">
-            <line class="ns-pin__line" x1="720" y1="600" x2="720" y2="852"/>
-            <circle class="ns-pin__ring" cx="720" cy="600" r="20"/>
-            <circle class="ns-pin__dot" cx="720" cy="600" r="10"/>
-            <g class="ns-pin__desk">
-              <rect class="ns-pin__pill" x="556" y="852" width="328" height="72" rx="36"/>
-              <circle class="ns-pin__badge" cx="594" cy="888" r="22"/>
-              <text class="ns-pin__num" x="594" y="888">4</text>
-              <text class="ns-pin__txt" x="630" y="895">Выемки для плеча</text>
-            </g>
-            <g class="ns-pin__mob">
-              <circle class="ns-pin__badge" cx="720" cy="852" r="32"/>
-              <text class="ns-pin__num" x="720" y="852" style="font-size:28px">4</text>
-            </g>
-          </g>
+              <!-- 3. Особая форма шейных валиков (оба валика) -->
+              <g class="ns-pin" data-feat="3">
+                <path class="ns-pin__arc" d="M 352 496 Q 486 452 598 524"/>
+                <path class="ns-pin__arc" d="M 842 524 Q 954 452 1088 496"/>
+                <line class="ns-pin__line" x1="478" y1="490" x2="342" y2="796"/>
+                <circle class="ns-pin__ring" cx="478" cy="490" r="18"/>
+                <circle class="ns-pin__dot" cx="478" cy="490" r="9"/>
+                <circle class="ns-pin__badge" cx="330" cy="824" r="32"/>
+                <text class="ns-pin__num" x="330" y="824">3</text>
+              </g>
 
-          <!-- 5. Симметричная конструкция (180°) -->
-          <g class="ns-pin" data-feat="5">
-            <line class="ns-pin__line" x1="1138" y1="354" x2="1174" y2="232"/>
-            <circle class="ns-pin__ring" cx="1138" cy="354" r="20"/>
-            <circle class="ns-pin__dot" cx="1138" cy="354" r="10"/>
-            <g class="ns-pin__desk">
-              <rect class="ns-pin__pill" x="974" y="160" width="408" height="72" rx="36"/>
-              <circle class="ns-pin__badge" cx="1012" cy="196" r="22"/>
-              <text class="ns-pin__num" x="1012" y="196">5</text>
-              <text class="ns-pin__txt" x="1048" y="203">Симметрия на 180°</text>
-            </g>
-            <g class="ns-pin__mob">
-              <circle class="ns-pin__badge" cx="1174" cy="232" r="32"/>
-              <text class="ns-pin__num" x="1174" y="232" style="font-size:28px">5</text>
-            </g>
-          </g>
-        </svg>
+              <!-- 4. Выемки для плеча -->
+              <g class="ns-pin" data-feat="4">
+                <path class="ns-pin__arc" d="M 552 612 Q 720 554 888 612"/>
+                <line class="ns-pin__line" x1="720" y1="584" x2="720" y2="808"/>
+                <circle class="ns-pin__ring" cx="720" cy="584" r="18"/>
+                <circle class="ns-pin__dot" cx="720" cy="584" r="9"/>
+                <circle class="ns-pin__badge" cx="720" cy="838" r="32"/>
+                <text class="ns-pin__num" x="720" y="838">4</text>
+              </g>
+
+              <!-- 5. Симметричная конструкция (графический знак 180°) -->
+              <g class="ns-pin" data-feat="5">
+                <line class="ns-pin__line" x1="1152" y1="336" x2="1152" y2="254"/>
+                <rect class="ns-pin__sym-bg" x="1038" y="156" width="228" height="96" rx="48"/>
+                <circle class="ns-pin__badge" cx="1086" cy="204" r="30"/>
+                <text class="ns-pin__num" x="1086" y="204">5</text>
+                <!-- Дуга разворота 180° -->
+                <path class="ns-pin__sym-arc" d="M 1148 184 A 30 30 0 0 1 1208 184"/>
+                <path class="ns-pin__sym-arc" d="M 1201 174 L 1209 185 L 1196 187"/>
+                <path class="ns-pin__sym-arc" d="M 1208 224 A 30 30 0 0 1 1148 224"/>
+                <path class="ns-pin__sym-arc" d="M 1155 234 L 1147 223 L 1160 221"/>
+                <text class="ns-pin__sym-txt" x="1178" y="205">180°</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Ракурс 2: Вид в три четверти -->
+          <div class="ns-diagram__view" data-view="angle" hidden>
+            <img src="assets/products/symphony.jpg?v=3" alt="Подушка «Ночная Симфония» в три четверти с обозначением зон 1–5" width="1440" height="1080" loading="lazy" decoding="async">
+            <svg class="ns-diagram__svg" viewBox="0 0 1440 1080" aria-hidden="true">
+              <!-- 1. Центральное углубление -->
+              <g class="ns-pin" data-feat="1">
+                <ellipse class="ns-pin__zone" cx="670" cy="390" rx="135" ry="62" transform="rotate(26 670 390)"/>
+                <line class="ns-pin__line" x1="670" y1="330" x2="670" y2="178"/>
+                <circle class="ns-pin__ring" cx="670" cy="390" r="18"/>
+                <circle class="ns-pin__dot" cx="670" cy="390" r="9"/>
+                <circle class="ns-pin__badge" cx="670" cy="148" r="32"/>
+                <text class="ns-pin__num" x="670" y="148">1</text>
+              </g>
+
+              <!-- 2. Боковые площадки -->
+              <g class="ns-pin" data-feat="2">
+                <ellipse class="ns-pin__zone" cx="352" cy="236" rx="120" ry="52" transform="rotate(24 352 236)"/>
+                <ellipse class="ns-pin__zone" cx="1010" cy="542" rx="135" ry="56" transform="rotate(24 1010 542)"/>
+                <line class="ns-pin__line" x1="292" y1="200" x2="210" y2="148"/>
+                <circle class="ns-pin__badge" cx="182" cy="130" r="32"/>
+                <text class="ns-pin__num" x="182" y="130">2</text>
+              </g>
+
+              <!-- 3. Шейные валики (обе стороны) -->
+              <g class="ns-pin" data-feat="3">
+                <path class="ns-pin__arc" d="M 332 426 Q 468 424 576 516"/>
+                <path class="ns-pin__arc" d="M 762 232 Q 862 284 964 334"/>
+                <line class="ns-pin__line" x1="454" y1="456" x2="262" y2="594"/>
+                <circle class="ns-pin__ring" cx="454" cy="456" r="18"/>
+                <circle class="ns-pin__dot" cx="454" cy="456" r="9"/>
+                <circle class="ns-pin__badge" cx="236" cy="612" r="32"/>
+                <text class="ns-pin__num" x="236" y="612">3</text>
+              </g>
+
+              <!-- 4. Выемки для плеча -->
+              <g class="ns-pin" data-feat="4">
+                <path class="ns-pin__arc" d="M 480 492 Q 584 568 688 684"/>
+                <line class="ns-pin__line" x1="566" y1="572" x2="438" y2="764"/>
+                <circle class="ns-pin__ring" cx="566" cy="572" r="18"/>
+                <circle class="ns-pin__dot" cx="566" cy="572" r="9"/>
+                <circle class="ns-pin__badge" cx="420" cy="792" r="32"/>
+                <text class="ns-pin__num" x="420" y="792">4</text>
+              </g>
+
+              <!-- 5. Симметричная конструкция 180° -->
+              <g class="ns-pin" data-feat="5">
+                <line class="ns-pin__line" x1="1064" y1="354" x2="1126" y2="262"/>
+                <rect class="ns-pin__sym-bg" x="1038" y="166" width="228" height="96" rx="48"/>
+                <circle class="ns-pin__badge" cx="1086" cy="214" r="30"/>
+                <text class="ns-pin__num" x="1086" y="214">5</text>
+                <path class="ns-pin__sym-arc" d="M 1148 194 A 30 30 0 0 1 1208 194"/>
+                <path class="ns-pin__sym-arc" d="M 1201 184 L 1209 195 L 1196 197"/>
+                <path class="ns-pin__sym-arc" d="M 1208 234 A 30 30 0 0 1 1148 234"/>
+                <path class="ns-pin__sym-arc" d="M 1155 244 L 1147 233 L 1160 231"/>
+                <text class="ns-pin__sym-txt" x="1178" y="215">180°</text>
+              </g>
+            </svg>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <!-- 5 карточек особенностей конструкции -->
-    <div class="ns-feats">
-      <article class="ns-feat" data-feat="1" data-rv>
-        <div class="ns-feat__top">
+      <!-- 5 интерактивных пунктов расшифровки справа -->
+      <div class="ns-feats">
+        <article class="ns-feat" data-feat="1">
           <span class="ns-feat__num">1</span>
-          <h3>Центральное углубление для сна на&nbsp;спине</h3>
-        </div>
-        <p>Предназначено для размещения головы, а&nbsp;шейный валик обеспечивает поддержку шеи.</p>
-      </article>
-      <article class="ns-feat" data-feat="2" data-rv style="--d:.05s">
-        <div class="ns-feat__top">
+          <div class="ns-feat__body">
+            <h3>Центральное углубление для сна на&nbsp;спине</h3>
+            <p>Предназначено для размещения головы, а&nbsp;шейный валик обеспечивает поддержку шеи.</p>
+          </div>
+        </article>
+        <article class="ns-feat" data-feat="2">
           <span class="ns-feat__num">2</span>
-          <h3>Приподнятые боковые площадки для сна на&nbsp;боку</h3>
-        </div>
-        <p>Компенсируют расстояние между головой и&nbsp;поверхностью матраса, помогая сохранять физиологичное положение шейного отдела позвоночника.</p>
-      </article>
-      <article class="ns-feat" data-feat="3" data-rv style="--d:.1s">
-        <div class="ns-feat__top">
+          <div class="ns-feat__body">
+            <h3>Приподнятые боковые площадки для сна на&nbsp;боку</h3>
+            <p>Компенсируют расстояние между головой и&nbsp;поверхностью матраса, помогая сохранять физиологичное положение шейного отдела позвоночника.</p>
+          </div>
+        </article>
+        <article class="ns-feat" data-feat="3">
           <span class="ns-feat__num">3</span>
-          <h3>Особая форма шейных валиков</h3>
-        </div>
-        <p>Их&nbsp;профиль и&nbsp;направление учитывают различия в&nbsp;положении шеи при сне на&nbsp;спине и&nbsp;на&nbsp;боку.</p>
-      </article>
-      <article class="ns-feat" data-feat="4" data-rv style="--d:.14s">
-        <div class="ns-feat__top">
+          <div class="ns-feat__body">
+            <h3>Особая форма шейных валиков</h3>
+            <p>Их&nbsp;профиль и&nbsp;направление учитывают различия в&nbsp;положении шеи при сне на&nbsp;спине и&nbsp;на&nbsp;боку.</p>
+          </div>
+        </article>
+        <article class="ns-feat" data-feat="4">
           <span class="ns-feat__num">4</span>
-          <h3>Выемки для плеча</h3>
-        </div>
-        <p>Позволяют удобнее расположить голову и&nbsp;шею при сне на&nbsp;боку.</p>
-      </article>
-      <article class="ns-feat" data-feat="5" data-rv style="--d:.18s">
-        <div class="ns-feat__top">
+          <div class="ns-feat__body">
+            <h3>Выемки для плеча</h3>
+            <p>Позволяют удобнее расположить голову и&nbsp;шею при сне на&nbsp;боку.</p>
+          </div>
+        </article>
+        <article class="ns-feat" data-feat="5">
           <span class="ns-feat__num">5</span>
-          <h3>Симметричная конструкция</h3>
-        </div>
-        <p>Позволяет развернуть подушку на&nbsp;180 градусов и&nbsp;использовать её&nbsp;с&nbsp;любой из&nbsp;двух противоположных сторон.</p>
-      </article>
+          <div class="ns-feat__body">
+            <h3>Симметричная конструкция</h3>
+            <p>Позволяет развернуть подушку на&nbsp;180 градусов и&nbsp;использовать её&nbsp;с&nbsp;любой из&nbsp;двух противоположных сторон.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -1085,6 +1162,7 @@ section[id]{scroll-margin-top:124px}
   if(gal){
     var mainImg = document.getElementById('nsMainImg');
     var mainCap = document.getElementById('nsMainCap');
+    var mainCnt = document.getElementById('nsMainCnt');
     var thumbs = [].slice.call(gal.querySelectorAll('.ns-thumb'));
     var idx = 0;
     function setSlide(n){
@@ -1093,6 +1171,7 @@ section[id]{scroll-margin-top:124px}
       mainImg.src = t.getAttribute('data-src');
       mainImg.alt = t.getAttribute('data-alt') || '';
       if(mainCap) mainCap.innerHTML = t.getAttribute('data-cap') || '';
+      if(mainCnt) mainCnt.textContent = (idx + 1) + ' / ' + thumbs.length;
       thumbs.forEach(function(b, i){
         b.classList.toggle('is-on', i === idx);
         b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
@@ -1140,18 +1219,38 @@ section[id]{scroll-margin-top:124px}
   sizeBtns.forEach(function(b){ b.addEventListener('click', function(){ selectSize(b.getAttribute('data-size')); }); });
   sizeRows.forEach(function(r){ r.addEventListener('click', function(){ selectSize(r.getAttribute('data-row-size')); }); });
 
-  /* 3. Подсветка особенностей конструкции на фото и в карточках */
+  /* 3. Подсветка особенностей конструкции на фото (оба ракурса) и переключение ракурса */
+  var svgs = [].slice.call(document.querySelectorAll('.ns-diagram__svg'));
   var pins = [].slice.call(document.querySelectorAll('.ns-pin'));
   var feats = [].slice.call(document.querySelectorAll('.ns-feat'));
+  var lockedFeat = '';
   function hlFeat(id){
-    pins.forEach(function(p){ p.classList.toggle('is-hl', id && p.getAttribute('data-feat') === id); });
-    feats.forEach(function(f){ f.classList.toggle('is-hl', id && f.getAttribute('data-feat') === id); });
+    svgs.forEach(function(s){ s.classList.toggle('has-hl', Boolean(id)); });
+    pins.forEach(function(p){ p.classList.toggle('is-hl', Boolean(id) && p.getAttribute('data-feat') === id); });
+    feats.forEach(function(f){ f.classList.toggle('is-hl', Boolean(id) && f.getAttribute('data-feat') === id); });
   }
   pins.concat(feats).forEach(function(el){
     var id = el.getAttribute('data-feat');
     el.addEventListener('mouseenter', function(){ hlFeat(id); });
-    el.addEventListener('mouseleave', function(){ hlFeat(''); });
-    el.addEventListener('click', function(){ hlFeat(id); });
+    el.addEventListener('mouseleave', function(){ hlFeat(lockedFeat); });
+    el.addEventListener('click', function(){
+      lockedFeat = lockedFeat === id ? '' : id;
+      hlFeat(lockedFeat);
+    });
+  });
+
+  var viewBtns = [].slice.call(document.querySelectorAll('[data-view-btn]'));
+  var views = [].slice.call(document.querySelectorAll('[data-view]'));
+  viewBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-view-btn');
+      viewBtns.forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      views.forEach(function(v){ v.hidden = v.getAttribute('data-view') !== key; });
+    });
   });
 
   /* 4. Выбор цвета трикотажных наволочек */
