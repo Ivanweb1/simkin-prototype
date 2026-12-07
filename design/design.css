@@ -4393,6 +4393,7 @@ a.dprod:hover h3{color:var(--brand)}
 
 /* «Ночная Симфония»: вырез на белом с мягкой тенью (тень в самом файле) */
 .dshot--white{background:#fff;box-shadow:inset 0 0 0 1px var(--d-line)}
+.dprd .dcohero__card,.dcohero__card--framed{border:1px solid var(--d-line)}
 .dpost__ph--white{background:#fff;border-bottom:1px solid var(--d-line);padding:8px 14px}
 .dpost__ph--white img{object-fit:contain}
 
