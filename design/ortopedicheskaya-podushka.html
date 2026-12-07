@@ -235,22 +235,32 @@ section[id],.ns-fold[id]{scroll-margin-top:calc(var(--hdr-h,88px) + 76px)}
 .ns-acc h3{font-family:var(--d-disp);font-size:23px;font-weight:700;line-height:1.22;color:var(--navy);margin:0}
 .ns-acc__ico{width:46px;height:46px;border-radius:14px;background:var(--tint);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .ns-acc__ico svg{width:22px;height:22px}
-.ns-acc p{font-size:15.5px;line-height:1.58;color:var(--navy-2);margin:0}
-.ns-acc__specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:2px 0 0;padding:14px;border-radius:16px;background:var(--tint)}
-.ns-acc__spec{display:flex;flex-direction:column;gap:2px}
-.ns-acc__spec dt{font-size:12.5px;color:var(--navy-2);font-weight:500}
-.ns-acc__spec dd{margin:0;font-size:15px;font-weight:700;color:var(--navy)}
+.ns-acc p{font-size:15.5px;line-height:1.56;color:var(--navy-2);margin:0}
+.ns-acc__lead{min-height:74px}
+.ns-acc__specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin:0;padding:14px 16px;border-radius:16px;background:var(--tint)}
+.ns-acc__specs--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ns-acc__spec{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ns-acc__spec dt{font-size:12px;color:var(--navy-2);font-weight:500;white-space:nowrap}
+.ns-acc__spec dd{margin:0;font-size:14.5px;font-weight:700;color:var(--navy);white-space:nowrap}
 .ns-acc__note{font-size:14px;line-height:1.5;color:var(--navy-2);padding-top:12px;border-top:1px solid var(--d-line)}
 .ns-acc__notes{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--d-line)}
-.ns-acc__notes p{font-size:14.5px;line-height:1.52;color:var(--navy-2)}
-.ns-acc__foot{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ns-acc__notes p{font-size:14px;line-height:1.52;color:var(--navy-2)}
+.ns-acc__foot{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;gap:10px}
+.ns-acc__foot .dbtn{width:100%;justify-content:center}
 
-/* Палитра 12 цветов наволочек */
-.ns-colors__head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.ns-colors__lbl{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy-2)}
-.ns-colors__cur{font-size:14px;font-weight:600;color:var(--navy)}
-.ns-swatches{display:flex;flex-wrap:wrap;gap:7px}
-.ns-sw{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px 0 8px;border-radius:999px;border:1.5px solid var(--d-line);background:#fff;font-size:13.5px;font-weight:500;color:var(--navy);cursor:pointer;transition:border-color .16s,box-shadow .16s,background .16s}
+/* Мини-схема слоёв подложки внутри наволочки */
+.ns-pad-fig{border-radius:18px;background:var(--tint);border:1px solid var(--d-line);padding:14px 16px 12px}
+.ns-pad-fig svg{display:block;width:100%;height:auto}
+
+/* Палитра 12 цветов наволочек — ровная сетка 4×3 */
+.ns-colors{display:flex;flex-direction:column;gap:10px}
+.ns-colors__head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ns-colors__lbl{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy-2)}
+.ns-colors__cur{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--navy)}
+.ns-colors__cur i{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(17,33,59,.2)}
+.ns-swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.ns-sw{display:flex;align-items:center;gap:7px;height:36px;padding:0 9px;border-radius:11px;border:1.5px solid var(--d-line);background:#fff;font-size:13px;font-weight:500;color:var(--navy);cursor:pointer;min-width:0;transition:border-color .16s,box-shadow .16s,background .16s}
+.ns-sw span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ns-sw:hover{border-color:rgba(21,94,239,.45)}
 .ns-sw.is-on{border-color:var(--brand);background:#F3F7FF;font-weight:600;box-shadow:0 0 0 2px rgba(21,94,239,.12)}
 .ns-sw i{width:15px;height:15px;border-radius:50%;flex:none;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(17,33,59,.18)}
@@ -329,7 +339,9 @@ section[id],.ns-fold[id]{scroll-margin-top:calc(var(--hdr-h,88px) + 76px)}
   .ns-help-strip{padding:18px}
   .ns-help-strip .dbtn{width:100%;justify-content:center}
   .ns-acc{padding:22px 20px 24px}
-  .ns-acc__specs{grid-template-columns:1fr}
+  .ns-acc__lead{min-height:0}
+  .ns-acc__specs,.ns-acc__specs--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ns-swatches{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ns-acc__foot .dbtn{width:100%;justify-content:center}
   .ns-metric{padding:22px 20px 24px}
   .ns-travel{padding:22px 20px 24px}
@@ -935,33 +947,32 @@ section[id],.ns-fold[id]{scroll-margin-top:calc(var(--hdr-h,88px) + 76px)}
           </div>
           <span class="ns-acc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10h10M7 14h6"/></svg></span>
         </div>
-        <p>Для полноценного проявления свойств материала с&nbsp;эффектом памяти рекомендуется использовать тонкие эластичные трикотажные наволочки.</p>
+        <p class="ns-acc__lead">Для полноценного проявления свойств материала с&nbsp;эффектом памяти рекомендуется использовать тонкие эластичные трикотажные наволочки.</p>
 
         <dl class="ns-acc__specs">
           <div class="ns-acc__spec"><dt>Материал</dt><dd>100% хлопок</dd></div>
           <div class="ns-acc__spec"><dt>Размер</dt><dd>50 × 70&nbsp;см</dd></div>
           <div class="ns-acc__spec"><dt>Комплект</dt><dd>2&nbsp;наволочки</dd></div>
-          <div class="ns-acc__spec"><dt>Заказ</dt><dd>Приобретаются отдельно</dd></div>
         </dl>
 
         <div class="ns-colors">
           <div class="ns-colors__head">
             <span class="ns-colors__lbl">Варианты цветов (12)</span>
-            <span class="ns-colors__cur" id="nsColorCur">Белый</span>
+            <span class="ns-colors__cur"><i id="nsColorDot" style="background:#FFFFFF"></i><span id="nsColorCur">Белый</span></span>
           </div>
           <div class="ns-swatches" role="radiogroup" aria-label="Варианты цветов наволочек">
-            <button type="button" class="ns-sw is-on" style="--sw:#FFFFFF" data-color="Белый" role="radio" aria-checked="true"><i></i>Белый</button>
-            <button type="button" class="ns-sw" style="--sw:#EAB8C6" data-color="Розовый" role="radio" aria-checked="false"><i></i>Розовый</button>
-            <button type="button" class="ns-sw" style="--sw:#9BC4E2" data-color="Голубой" role="radio" aria-checked="false"><i></i>Голубой</button>
-            <button type="button" class="ns-sw" style="--sw:#2B5B9E" data-color="Синий" role="radio" aria-checked="false"><i></i>Синий</button>
-            <button type="button" class="ns-sw" style="--sw:#9AA1AB" data-color="Серый" role="radio" aria-checked="false"><i></i>Серый</button>
-            <button type="button" class="ns-sw" style="--sw:#F2D26B" data-color="Жёлтый" role="radio" aria-checked="false"><i></i>Жёлтый</button>
-            <button type="button" class="ns-sw" style="--sw:#B8A4D4" data-color="Сиреневый" role="radio" aria-checked="false"><i></i>Сиреневый</button>
-            <button type="button" class="ns-sw" style="--sw:#5C3B2E" data-color="Шоколадный" role="radio" aria-checked="false"><i></i>Шоколадный</button>
-            <button type="button" class="ns-sw" style="--sw:#C8AE95" data-color="Латте" role="radio" aria-checked="false"><i></i>Латте</button>
-            <button type="button" class="ns-sw" style="--sw:#7A2334" data-color="Бордовый" role="radio" aria-checked="false"><i></i>Бордовый</button>
-            <button type="button" class="ns-sw" style="--sw:#C7383B" data-color="Красный" role="radio" aria-checked="false"><i></i>Красный</button>
-            <button type="button" class="ns-sw" style="--sw:#7D8A52" data-color="Оливковый" role="radio" aria-checked="false"><i></i>Оливковый</button>
+            <button type="button" class="ns-sw is-on" style="--sw:#FFFFFF" data-color="Белый" data-hex="#FFFFFF" role="radio" aria-checked="true"><i></i><span>Белый</span></button>
+            <button type="button" class="ns-sw" style="--sw:#EAB8C6" data-color="Розовый" data-hex="#EAB8C6" role="radio" aria-checked="false"><i></i><span>Розовый</span></button>
+            <button type="button" class="ns-sw" style="--sw:#9BC4E2" data-color="Голубой" data-hex="#9BC4E2" role="radio" aria-checked="false"><i></i><span>Голубой</span></button>
+            <button type="button" class="ns-sw" style="--sw:#2B5B9E" data-color="Синий" data-hex="#2B5B9E" role="radio" aria-checked="false"><i></i><span>Синий</span></button>
+            <button type="button" class="ns-sw" style="--sw:#9AA1AB" data-color="Серый" data-hex="#9AA1AB" role="radio" aria-checked="false"><i></i><span>Серый</span></button>
+            <button type="button" class="ns-sw" style="--sw:#F2D26B" data-color="Жёлтый" data-hex="#F2D26B" role="radio" aria-checked="false"><i></i><span>Жёлтый</span></button>
+            <button type="button" class="ns-sw" style="--sw:#B8A4D4" data-color="Сиреневый" data-hex="#B8A4D4" role="radio" aria-checked="false"><i></i><span>Сиреневый</span></button>
+            <button type="button" class="ns-sw" style="--sw:#5C3B2E" data-color="Шоколадный" data-hex="#5C3B2E" role="radio" aria-checked="false"><i></i><span>Шоколадный</span></button>
+            <button type="button" class="ns-sw" style="--sw:#C8AE95" data-color="Латте" data-hex="#C8AE95" role="radio" aria-checked="false"><i></i><span>Латте</span></button>
+            <button type="button" class="ns-sw" style="--sw:#7A2334" data-color="Бордовый" data-hex="#7A2334" role="radio" aria-checked="false"><i></i><span>Бордовый</span></button>
+            <button type="button" class="ns-sw" style="--sw:#C7383B" data-color="Красный" data-hex="#C7383B" role="radio" aria-checked="false"><i></i><span>Красный</span></button>
+            <button type="button" class="ns-sw" style="--sw:#7D8A52" data-color="Оливковый" data-hex="#7D8A52" role="radio" aria-checked="false"><i></i><span>Оливковый</span></button>
           </div>
         </div>
 
@@ -981,19 +992,40 @@ section[id],.ns-fold[id]{scroll-margin-top:calc(var(--hdr-h,88px) + 76px)}
           </div>
           <span class="ns-acc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z"/><path d="M3 14.5 12 19l9-4.5"/></svg></span>
         </div>
-        <p>Для индивидуальной коррекции высоты подушки можно использовать специальную подложку из&nbsp;вязкоэластичного пенополиуретана с&nbsp;эффектом памяти, которая располагается под подушкой внутри наволочки.</p>
+        <p class="ns-acc__lead">Для индивидуальной коррекции высоты подушки можно использовать специальную подложку из&nbsp;вязкоэластичного пенополиуретана с&nbsp;эффектом памяти, которая располагается под подушкой внутри наволочки.</p>
 
-        <dl class="ns-acc__specs">
-          <div class="ns-acc__spec"><dt>Длина подложки</dt><dd>58&nbsp;см</dd></div>
+        <dl class="ns-acc__specs ns-acc__specs--4">
+          <div class="ns-acc__spec"><dt>Длина</dt><dd>58&nbsp;см</dd></div>
           <div class="ns-acc__spec"><dt>Толщина</dt><dd>2&nbsp;см</dd></div>
-          <div class="ns-acc__spec"><dt>Под нагрузкой</dt><dd>≈ +1&nbsp;см к&nbsp;высоте</dd></div>
-          <div class="ns-acc__spec"><dt>Совместимость</dt><dd>Для размеров M и&nbsp;L</dd></div>
+          <div class="ns-acc__spec"><dt>Эффект</dt><dd>≈ +1&nbsp;см</dd></div>
+          <div class="ns-acc__spec"><dt>Размеры</dt><dd>M и&nbsp;L</dd></div>
         </dl>
+
+        <!-- Схема расположения подложки внутри наволочки -->
+        <div class="ns-pad-fig">
+          <svg viewBox="0 0 480 108" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема: дополнительная подложка толщиной 2 см располагается под подушкой M или L внутри наволочки и добавляет около 1 см высоты под нагрузкой">
+            <!-- Контур трикотажной наволочки -->
+            <rect x="8" y="8" width="292" height="92" rx="18" fill="#FFFFFF" stroke="#B6C6DF" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="20" y="24" fill="#64748B" font-family="Onest,sans-serif" font-size="10.5" font-weight="600">ВНУТРИ НАВОЛОЧКИ</text>
+            <!-- Верхний слой: подушка M / L -->
+            <path d="M 22 44 Q 68 32 108 44 Q 154 54 200 44 Q 240 32 286 44 L 286 66 Q 286 70 282 70 L 26 70 Q 22 70 22 66 Z" fill="#F1F5FA" stroke="#94A3B8" stroke-width="1.5"/>
+            <text x="154" y="60" text-anchor="middle" fill="#11213B" font-family="Onest,sans-serif" font-size="11.5" font-weight="600">Подушка M или L</text>
+            <!-- Нижний слой: дополнительная подложка 2 см -->
+            <rect x="22" y="75" width="264" height="17" rx="6" fill="#DCEAFF" stroke="#155EEF" stroke-width="1.5"/>
+            <text x="154" y="87" text-anchor="middle" fill="#155EEF" font-family="Onest,sans-serif" font-size="10.5" font-weight="700">Подложка 58 × 2 см (≈ +1 см под нагрузкой)</text>
+            <!-- Формула справа: L + подложка = XL -->
+            <rect x="314" y="18" width="158" height="44" rx="12" fill="#FFFFFF" stroke="rgba(21,94,239,.28)" stroke-width="1.4"/>
+            <text x="393" y="37" text-anchor="middle" fill="#155EEF" font-family="Manrope,sans-serif" font-size="13" font-weight="800">L + подложка = XL</text>
+            <text x="393" y="53" text-anchor="middle" fill="#475569" font-family="Onest,sans-serif" font-size="10.5" font-weight="500">58 × 33 × 11 см</text>
+            <!-- Пометка для размера S -->
+            <rect x="314" y="69" width="158" height="24" rx="8" fill="#FFFFFF" stroke="#D5DFEE" stroke-width="1.2"/>
+            <text x="393" y="84.5" text-anchor="middle" fill="#64748B" font-family="Onest,sans-serif" font-size="10.5" font-weight="600">Для S не используется</text>
+          </svg>
+        </div>
 
         <div class="ns-acc__notes">
           <p>Материал подложки примерно вдвое мягче основного материала подушки, поэтому под нагрузкой она увеличивает эффективную высоту подушки примерно на&nbsp;1&nbsp;см.</p>
-          <p>Подложка предназначена для подушек размеров M и&nbsp;L. Для размера S подложка не&nbsp;используется.</p>
-          <p>Подушка размера XL формируется из&nbsp;подушки размера L с&nbsp;помощью дополнительной подложки.</p>
+          <p>Подложка предназначена для подушек размеров M и&nbsp;L. Для размера S подложка не&nbsp;используется. Подушка размера XL формируется из&nbsp;подушки размера L с&nbsp;помощью дополнительной подложки.</p>
         </div>
 
         <div class="ns-price" hidden><span class="ns-price__val"></span></div>
@@ -1404,15 +1436,18 @@ section[id],.ns-fold[id]{scroll-margin-top:calc(var(--hdr-h,88px) + 76px)}
   /* 4. Выбор цвета трикотажных наволочек */
   var swatches = [].slice.call(document.querySelectorAll('.ns-sw'));
   var colorCur = document.getElementById('nsColorCur');
+  var colorDot = document.getElementById('nsColorDot');
   swatches.forEach(function(sw){
     sw.addEventListener('click', function(){
       var name = sw.getAttribute('data-color') || '';
+      var hex = sw.getAttribute('data-hex') || '#FFFFFF';
       swatches.forEach(function(b){
         var on = b === sw;
         b.classList.toggle('is-on', on);
         b.setAttribute('aria-checked', on ? 'true' : 'false');
       });
       if(colorCur) colorCur.textContent = name;
+      if(colorDot) colorDot.style.background = hex;
     });
   });
 
