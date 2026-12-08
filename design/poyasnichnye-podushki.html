@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../styles.css?v=30">
-<link rel="stylesheet" href="design.css?v=343">
+<link rel="stylesheet" href="design.css?v=344">
 </head>
 <body class="d dco dprd">
 
@@ -235,22 +235,39 @@
     </div>
     <div class="dpay-grid">
       <article class="dpay-card" data-rv>
-        <span class="dpay-card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span>
-        <h3>Оплата</h3>
+        <div class="dpay-card__head">
+          <span class="dpay-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span>
+          <h3>Оплата</h3>
+        </div>
         <p>Оплатить заказ можно банковской картой, наличными, по&nbsp;QR-коду или дистанционно по&nbsp;ссылке на&nbsp;оплату.</p>
-        <p>Заказы с&nbsp;доставкой отправляются после полной оплаты товара.</p>
+        <div class="dpay-tags" aria-hidden="true">
+          <span>Карта</span>
+          <span>Наличные</span>
+          <span>QR-код</span>
+          <span>По&nbsp;ссылке</span>
+        </div>
+        <p class="dpay-card__foot">Заказы с&nbsp;доставкой отправляются после полной оплаты товара.</p>
       </article>
       <article class="dpay-card" data-rv style="--d:.06s">
-        <span class="dpay-card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span>
-        <h3>Доставка по&nbsp;России</h3>
+        <div class="dpay-card__head">
+          <span class="dpay-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span>
+          <h3>Доставка по&nbsp;России</h3>
+        </div>
         <p>Отправляем заказы транспортной компанией СДЭК по&nbsp;всей России&nbsp;— до&nbsp;пункта выдачи или по&nbsp;адресу получателя.</p>
-        <p>Стоимость доставки рассчитывается индивидуально.</p>
+        <div class="dpay-tags" aria-hidden="true">
+          <span>СДЭК · пункт выдачи</span>
+          <span>СДЭК · до&nbsp;адреса</span>
+        </div>
+        <p class="dpay-card__foot">Стоимость доставки рассчитывается индивидуально.</p>
       </article>
       <article class="dpay-card" data-rv style="--d:.12s">
-        <span class="dpay-card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
-        <h3>Самовывоз</h3>
+        <div class="dpay-card__head">
+          <span class="dpay-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
+          <h3>Самовывоз</h3>
+        </div>
         <p class="dpay-card__addr">Клиника остеопатии доктора Симкина</p>
-        <p>Санкт-Петербург, ул.&nbsp;Смолячкова, д.&nbsp;12, корпус&nbsp;2, метро&nbsp;«Выборгская».</p>
+        <p>Санкт-Петербург, ул.&nbsp;Смолячкова, д.&nbsp;12, корпус&nbsp;2.</p>
+        <span class="dpay-metro"><i></i>м.&nbsp;«Выборгская»</span>
         <ul class="dpay-hours">
           <li><span>Понедельник</span><b>10:00–21:00</b></li>
           <li><span>Вторник&nbsp;— пятница</span><b>08:00–21:00</b></li>
