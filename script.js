@@ -145,7 +145,7 @@ document.querySelectorAll('form[data-thanks]').forEach(function(f){
 
 // MAX: прямой ссылки на чат по номеру у мессенджера нет, контакт ищут по
 // телефону. Поэтому ссылка открывает окно с номером и кнопками «Скопировать»
-// и «Открыть MAX». Без скрипта ссылка просто ведет в веб-версию MAX.
+// и «Позвонить». Без скрипта ссылка не ведёт на публичный канал MAX.
 document.querySelectorAll('[data-max]').forEach(function(a){
   a.addEventListener('click', function(e){
     var m = document.getElementById('maxinfo');
@@ -157,6 +157,50 @@ document.querySelectorAll('[data-max]').forEach(function(a){
     document.body.style.overflow = 'hidden';
   });
 });
+
+(function(){
+  var links = [].slice.call(document.querySelectorAll('[data-max-specialist]'));
+  if (!links.length) return;
+  var modal = document.getElementById('maxspec');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'modal';
+    modal.id = 'maxspec';
+    modal.innerHTML =
+      '<div class="modal__back" data-close></div>' +
+      '<div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="msTitle">' +
+        '<button class="modal__x" data-close aria-label="Закрыть">&times;</button>' +
+        '<h2 id="msTitle">Связаться в&nbsp;MAX</h2>' +
+        '<p>Контакт специалиста по&nbsp;ортопедическим изделиям в&nbsp;мессенджере MAX привязан к&nbsp;номеру телефона:</p>' +
+        '<p style="margin:14px 0 6px;font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--navy)"><a href="tel:+79216573909" style="color:inherit;text-decoration:none">+7 (921) 657-39-09</a></p>' +
+        '<p data-max-sel hidden style="margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--tint,#F2F5FB);font-size:14px;line-height:1.45;color:var(--navy)"></p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">' +
+          '<button type="button" class="btn btn--fill" data-copy="+79216573909" style="flex:1 1 180px">Скопировать номер</button>' +
+          '<a href="tel:+79216573909" class="btn" style="flex:1 1 140px;text-align:center">Позвонить</a>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(modal);
+    modal.querySelectorAll('[data-close]').forEach(function(el){ el.addEventListener('click', closeModals); });
+  }
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      if (mnav) mnav.classList.remove('is-open');
+      if (burger) burger.classList.remove('is-on');
+      var selEl = modal.querySelector('[data-max-sel]');
+      if (selEl) {
+        if (window.__nsSelectionText) {
+          selEl.textContent = 'Ваш выбор: ' + window.__nsSelectionText;
+          selEl.hidden = false;
+        } else {
+          selEl.hidden = true;
+        }
+      }
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+})();
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', function(){
     var text = b.getAttribute('data-copy');
