@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../styles.css?v=31">
-<link rel="stylesheet" href="design.css?v=343">
+<link rel="stylesheet" href="design.css?v=344">
 </head>
 <body class="d dco dlib">
 
@@ -105,12 +105,12 @@
             <button type="button" class="dlib-fnav dlib-fnav--prev" aria-label="Предыдущие темы" tabindex="-1"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 6 9l5 5"/></svg></button>
             <div class="dlib-filters" role="group" aria-label="Темы">
               <button type="button" class="dlib-f is-on" data-filter="all" aria-pressed="true">Все</button>
-              <button type="button" class="dlib-f" data-filter="poza" aria-pressed="false">Рабочая поза</button>
+              <button type="button" class="dlib-f" data-filter="poza" aria-pressed="false" hidden>Рабочая поза</button>
               <button type="button" class="dlib-f" data-filter="mesto" aria-pressed="false">Рабочее место</button>
               <button type="button" class="dlib-f" data-filter="mebel" aria-pressed="false">Мебель и&nbsp;оборудование</button>
-              <button type="button" class="dlib-f" data-filter="noutbuk" aria-pressed="false">Ноутбук и&nbsp;мобильная работа</button>
-              <button type="button" class="dlib-f" data-filter="zdorovie" aria-pressed="false">Здоровье и&nbsp;работа</button>
-              <button type="button" class="dlib-f" data-filter="kompanii" aria-pressed="false">Для компаний</button>
+              <button type="button" class="dlib-f" data-filter="noutbuk" aria-pressed="false" hidden>Ноутбук и&nbsp;мобильная работа</button>
+              <button type="button" class="dlib-f" data-filter="zdorovie" aria-pressed="false" hidden>Здоровье и&nbsp;работа</button>
+              <button type="button" class="dlib-f" data-filter="kompanii" aria-pressed="false" hidden>Для компаний</button>
               <button type="button" class="dlib-f" data-filter="issled" aria-pressed="false">Исследования</button>
             </div>
             <button type="button" class="dlib-fnav dlib-fnav--next" aria-label="Следующие темы" tabindex="-1"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l5 5-5 5"/></svg></button>
@@ -193,7 +193,7 @@
           <div class="dpost__foot"><span class="dlink">Читать<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></div>
         </div>
       </a>
-      <a href="../statya.html" class="dpost" data-topic="zdorovie" data-tmp>
+      <a href="../statya.html" class="dpost" data-topic="zdorovie" data-tmp hidden>
         <picture class="dpost__ph">
           <source srcset="assets/photo/neck.webp" type="image/webp">
           <img src="assets/photo/neck.jpg" alt="Человек за монитором, вид со спины" width="1600" height="1000" loading="lazy" decoding="async">
@@ -205,7 +205,7 @@
           <div class="dpost__foot"><span class="dlink">Читать<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></div>
         </div>
       </a>
-      <a href="../statya.html" class="dpost" data-topic="mebel" data-tmp>
+      <a href="../statya.html" class="dpost" data-topic="mebel" data-tmp hidden>
         <picture class="dpost__ph">
           <source srcset="assets/photo/articles/geymerskoe-kreslo.webp?v=1" type="image/webp">
           <img src="assets/photo/articles/geymerskoe-kreslo.jpg?v=1" alt="Красно-черное геймерское кресло с ковшеобразной спинкой и подушками на ремнях" width="1600" height="1000" loading="lazy" decoding="async">
@@ -217,7 +217,7 @@
           <div class="dpost__foot"><span class="dlink">Читать<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></div>
         </div>
       </a>
-      <a href="../statya.html" class="dpost" data-topic="noutbuk" data-tmp>
+      <a href="../statya.html" class="dpost" data-topic="noutbuk" data-tmp hidden>
         <picture class="dpost__ph">
           <source srcset="assets/photo/method-hero.webp?v=2" type="image/webp">
           <img src="assets/photo/method-hero.jpg?v=2" alt="Работа с ноутбуком на подставке и с отдельной клавиатурой" width="1600" height="1000" loading="lazy" decoding="async">
@@ -229,7 +229,7 @@
           <div class="dpost__foot"><span class="dlink">Читать<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></div>
         </div>
       </a>
-      <a href="../statya.html" class="dpost" data-topic="poza" data-tmp>
+      <a href="../statya.html" class="dpost" data-topic="poza" data-tmp hidden>
         <picture class="dpost__ph">
           <source srcset="assets/photo/posture.webp" type="image/webp">
           <img src="assets/photo/posture.jpg" alt="Женщина за ноутбуком, сидит боком к камере" width="1600" height="1000" loading="lazy" decoding="async">
@@ -241,7 +241,7 @@
           <div class="dpost__foot"><span class="dlink">Читать<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></div>
         </div>
       </a>
-      <a href="../statya.html" class="dpost" data-topic="mesto" data-tmp>
+      <a href="../statya.html" class="dpost" data-topic="mesto" data-tmp hidden>
         <picture class="dpost__ph">
           <source srcset="assets/photo/articles/monitor.webp?v=1" type="image/webp">
           <img src="assets/photo/articles/monitor.jpg?v=1" alt="Настройка высоты тонкого монитора на кронштейне" width="1600" height="1000" loading="lazy" decoding="async">
@@ -253,7 +253,7 @@
           <div class="dpost__foot"><span class="dlink">Читать<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></div>
         </div>
       </a>
-      <a href="../statya.html" class="dpost" data-topic="issled" data-tmp>
+      <a href="../statya.html" class="dpost" data-topic="issled" data-tmp hidden>
         <picture class="dpost__ph">
           <img src="assets/photo/articles/stoya-sidya.jpg?v=1" alt="Работа стоя за регулируемым столом" width="1600" height="1000" loading="lazy" decoding="async">
         </picture>
@@ -264,7 +264,7 @@
           <div class="dpost__foot"><span class="dlink">Читать<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></div>
         </div>
       </a>
-      <a href="../statya.html" class="dpost" data-topic="kompanii" data-tmp>
+      <a href="../statya.html" class="dpost" data-topic="kompanii" data-tmp hidden>
         <picture class="dpost__ph">
           <source srcset="assets/photo/articles/ofis.webp?v=1" type="image/webp">
           <img src="assets/photo/articles/ofis.jpg?v=1" alt="Современный офис: сотрудники работают за столами с мониторами" width="1600" height="1000" loading="lazy" decoding="async">
@@ -276,7 +276,7 @@
           <div class="dpost__foot"><span class="dlink">Читать<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></div>
         </div>
       </a>
-      <a href="../statya.html" class="dpost" data-topic="zdorovie" data-tmp>
+      <a href="../statya.html" class="dpost" data-topic="zdorovie" data-tmp hidden>
         <picture class="dpost__ph">
           <img src="assets/photo/articles/pereryvy.jpg?v=1" alt="Перерыв в работе: женщина встала из-за стола и потягивается" width="1600" height="1000" loading="lazy" decoding="async">
         </picture>
@@ -287,7 +287,7 @@
           <div class="dpost__foot"><span class="dlink">Читать<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></div>
         </div>
       </a>
-      <a href="../statya.html" class="dpost" data-topic="issled" data-tmp>
+      <a href="../statya.html" class="dpost" data-topic="issled" data-tmp hidden>
         <picture class="dpost__ph">
           <img src="assets/photo/articles/monitory.jpg?v=1" alt="Рабочее место с несколькими мониторами, вид из-за спины" width="1600" height="1000" loading="lazy" decoding="async">
         </picture>
@@ -298,7 +298,7 @@
           <div class="dpost__foot"><span class="dlink">Читать<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></div>
         </div>
       </a>
-      <a href="../statya.html" class="dpost" data-topic="mebel" data-tmp>
+      <a href="../statya.html" class="dpost" data-topic="mebel" data-tmp hidden>
         <picture class="dpost__ph">
           <img src="assets/photo/articles/stol.jpg?v=1" alt="Рабочий стол с регулировкой высоты, монитор и офисное кресло" width="1600" height="1000" loading="lazy" decoding="async">
         </picture>
@@ -309,7 +309,7 @@
           <div class="dpost__foot"><span class="dlink">Читать<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></div>
         </div>
       </a>
-      <a href="../statya.html" class="dpost" data-topic="mebel" data-tmp>
+      <a href="../statya.html" class="dpost" data-topic="mebel" data-tmp hidden>
         <picture class="dpost__ph">
           <img src="assets/photo/articles/kreslo-regulirovki.jpg?v=1" alt="Женщина регулирует высоту сиденья офисного кресла" width="1600" height="1000" loading="lazy" decoding="async">
         </picture>
@@ -320,7 +320,7 @@
           <div class="dpost__foot"><span class="dlink">Читать<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></div>
         </div>
       </a>
-      <a href="../statya.html" class="dpost" data-topic="kompanii" data-tmp>
+      <a href="../statya.html" class="dpost" data-topic="kompanii" data-tmp hidden>
         <picture class="dpost__ph">
           <source srcset="assets/photo/co-training.webp" type="image/webp">
           <img src="assets/photo/co-training.jpg" alt="Корпоративное занятие по эргономике" width="1600" height="1000" loading="lazy" decoding="async">
@@ -473,8 +473,16 @@
    по 9 карточек. Лента тем на узких экранах показывает стрелки и полосу прокрутки. */
 (function(){
   var grid = document.querySelector('.dlib-grid'); if(!grid) return;
-  var cards = [].slice.call(grid.querySelectorAll('.dpost'));
+  grid.querySelectorAll('.dpost[data-tmp]').forEach(function(c){ c.hidden = true; });
+  var cards = [].slice.call(grid.querySelectorAll('.dpost:not([data-tmp])'));
   var btns  = [].slice.call(document.querySelectorAll('[data-filter]'));
+  // скрываем темы, по которым пока нет готовых опубликованных материалов
+  btns.forEach(function(b){
+    var f = b.dataset.filter;
+    if (f === 'all') { b.hidden = false; return; }
+    var has = cards.some(function(c){ return (c.dataset.topic || '').split(/\s+/).indexOf(f) !== -1; });
+    b.hidden = !has;
+  });
   var input = document.getElementById('libq');
   var sbtn  = document.querySelector('.dlib-search__btn');
   var more  = document.querySelector('[data-lib-more]');

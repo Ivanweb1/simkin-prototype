@@ -3869,6 +3869,7 @@ a.dprod:hover h3{color:var(--brand)}
 .dlib-filters-wrap.has-right .dlib-filters{padding-right:calc(var(--px) + 28px)}
 .dlib-filters::-webkit-scrollbar{display:none}
 .dlib-f{flex:none}
+.dlib-f[hidden]{display:none}
 .dlib-f{
   -webkit-appearance:none;appearance:none;border:0;cursor:pointer;font:inherit;
   height:42px;padding:0 15px;border-radius:100px;background:#fff;color:var(--navy);
