@@ -174,6 +174,16 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
 .ns-pin.is-hl .ns-pin__badge{fill:#0F48BD}
 .ns-pin.is-hl .ns-pin__sym-bg{fill:#DCEAFF}
 
+/* Подсказка-расшифровка выбранного номера прямо под схемой (для мобильных) */
+.ns-diagram__info{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:#F3F7FF;border:1px solid rgba(21,94,239,.22);align-items:flex-start;gap:10px}
+.ns-diagram__info[hidden]{display:none !important}
+.ns-diagram__info-num{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-family:var(--d-disp);font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.ns-diagram__info-body{min-width:0;flex:1 1 auto}
+.ns-diagram__info-body b{display:block;font-family:var(--d-disp);font-size:14.5px;font-weight:700;line-height:1.25;color:var(--navy);margin-bottom:3px}
+.ns-diagram__info-body p{margin:0;font-size:13.5px;line-height:1.42;color:var(--navy-2)}
+.ns-diagram__info-x{width:28px;height:28px;border-radius:50%;border:0;background:rgba(17,33,59,.06);color:var(--navy-2);font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ns-diagram__info-x:hover{background:rgba(17,33,59,.12);color:var(--navy)}
+
 .ns-feats{display:flex;flex-direction:column;gap:8px;min-width:0}
 .ns-feat{background:#fff;border:1.5px solid var(--d-line);border-radius:16px;padding:12px 15px 13px;display:flex;align-items:flex-start;gap:12px;transition:border-color .18s,background .18s,box-shadow .18s;cursor:pointer;flex:1 1 auto}
 .ns-feat.is-hl,.ns-feat:hover{border-color:rgba(21,94,239,.48);background:#F7FAFF;box-shadow:0 8px 22px rgba(17,33,59,.06)}
@@ -359,6 +369,7 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
   .ns-subnav__right{display:none}
   .ns-subnav__links{width:100%;padding-right:28px}
   .ns-anatomy,.ns-mat,.ns-size-top{grid-template-columns:1fr}
+  .ns-diagram__info{display:flex}
   .ns-size-notes{grid-template-columns:1fr}
   .ns-history{grid-template-columns:120px minmax(0,1fr);gap:18px 20px}
   .ns-history__act{grid-column:1 / -1}
@@ -642,22 +653,22 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
 
               <!-- 5. Дугообразные выступы шейных валиков (поддержка основания шеи при сне на спине) -->
               <g class="ns-pin" data-feat="5">
-                <path class="ns-pin__arc" d="M 564 620 Q 720 584 876 620"/>
-                <line class="ns-pin__line" x1="814" y1="606" x2="962" y2="810"/>
-                <circle class="ns-pin__ring" cx="814" cy="606" r="17"/>
-                <circle class="ns-pin__dot" cx="814" cy="606" r="8.5"/>
-                <circle class="ns-pin__badge" cx="980" cy="836" r="32"/>
-                <text class="ns-pin__num" x="980" y="836">5</text>
+                <path class="ns-pin__arc" d="M 556 656 C 620 638 682 630 742 630 C 802 630 854 638 904 658"/>
+                <line class="ns-pin__line" x1="742" y1="630" x2="742" y2="808"/>
+                <circle class="ns-pin__ring" cx="742" cy="630" r="17"/>
+                <circle class="ns-pin__dot" cx="742" cy="630" r="8.5"/>
+                <circle class="ns-pin__badge" cx="742" cy="838" r="32"/>
+                <text class="ns-pin__num" x="742" y="838">5</text>
               </g>
 
               <!-- 6. Дополнительная выемка для плавной смены положения головы (в центральной части края) -->
               <g class="ns-pin" data-feat="6">
-                <path class="ns-pin__arc" d="M 548 506 Q 720 598 892 506"/>
-                <line class="ns-pin__line" x1="720" y1="554" x2="660" y2="810"/>
-                <circle class="ns-pin__ring" cx="720" cy="554" r="17"/>
-                <circle class="ns-pin__dot" cx="720" cy="554" r="8.5"/>
-                <circle class="ns-pin__badge" cx="652" cy="842" r="32"/>
-                <text class="ns-pin__num" x="652" y="842">6</text>
+                <path class="ns-pin__arc" d="M 552 518 Q 720 602 888 518"/>
+                <line class="ns-pin__line" x1="596" y1="538" x2="486" y2="808"/>
+                <circle class="ns-pin__ring" cx="596" cy="538" r="17"/>
+                <circle class="ns-pin__dot" cx="596" cy="538" r="8.5"/>
+                <circle class="ns-pin__badge" cx="476" cy="838" r="32"/>
+                <text class="ns-pin__num" x="476" y="838">6</text>
               </g>
 
               <!-- 7. Симметричная конструкция (графический знак 180°) -->
@@ -702,11 +713,11 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
               <g class="ns-pin" data-feat="3">
                 <path class="ns-pin__arc" d="M 358 340 Q 372 424 500 456"/>
                 <path class="ns-pin__arc" d="M 970 306 Q 1100 364 1236 408"/>
-                <line class="ns-pin__line" x1="406" y1="418" x2="212" y2="546"/>
-                <circle class="ns-pin__ring" cx="406" cy="418" r="17"/>
-                <circle class="ns-pin__dot" cx="406" cy="418" r="8.5"/>
-                <circle class="ns-pin__badge" cx="186" cy="564" r="32"/>
-                <text class="ns-pin__num" x="186" y="564">3</text>
+                <line class="ns-pin__line" x1="392" y1="414" x2="216" y2="478"/>
+                <circle class="ns-pin__ring" cx="392" cy="414" r="17"/>
+                <circle class="ns-pin__dot" cx="392" cy="414" r="8.5"/>
+                <circle class="ns-pin__badge" cx="186" cy="488" r="32"/>
+                <text class="ns-pin__num" x="186" y="488">3</text>
               </g>
 
               <!-- 4. Выемки для плеча (вогнутые боковые грани с обеих сторон) -->
@@ -722,11 +733,11 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
 
               <!-- 5. Дугообразные выступы шейных валиков -->
               <g class="ns-pin" data-feat="5">
-                <path class="ns-pin__arc" d="M 334 434 Q 436 456 528 532"/>
+                <path class="ns-pin__arc" d="M 332 450 C 358 482 396 494 434 512 C 458 524 476 538 494 554"/>
                 <path class="ns-pin__arc" d="M 702 184 Q 782 204 868 266"/>
-                <line class="ns-pin__line" x1="432" y1="468" x2="288" y2="718"/>
-                <circle class="ns-pin__ring" cx="432" cy="468" r="17"/>
-                <circle class="ns-pin__dot" cx="432" cy="468" r="8.5"/>
+                <line class="ns-pin__line" x1="414" y1="502" x2="286" y2="718"/>
+                <circle class="ns-pin__ring" cx="414" cy="502" r="17"/>
+                <circle class="ns-pin__dot" cx="414" cy="502" r="8.5"/>
                 <circle class="ns-pin__badge" cx="272" cy="746" r="32"/>
                 <text class="ns-pin__num" x="272" y="746">5</text>
               </g>
@@ -866,6 +877,14 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
               </g>
             </svg>
           </div>
+        </div>
+        <div class="ns-diagram__info" id="nsDiagramInfo" hidden aria-live="polite">
+          <span class="ns-diagram__info-num" id="nsDiagramInfoNum"></span>
+          <div class="ns-diagram__info-body">
+            <b id="nsDiagramInfoTitle"></b>
+            <p id="nsDiagramInfoText"></p>
+          </div>
+          <button type="button" class="ns-diagram__info-x" id="nsDiagramInfoClose" aria-label="Снять выделение">&times;</button>
         </div>
       </div>
 
@@ -1800,24 +1819,63 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
   });
 
   /* 3. Подсветка особенностей конструкции на фото (все 3 ракурса) и переключение ракурса */
+  var diagramBox = document.querySelector('.ns-diagram');
   var svgs = [].slice.call(document.querySelectorAll('.ns-diagram__svg'));
   var pins = [].slice.call(document.querySelectorAll('.ns-pin'));
   var feats = [].slice.call(document.querySelectorAll('.ns-feat'));
+  var infoBox = document.getElementById('nsDiagramInfo');
+  var infoNum = document.getElementById('nsDiagramInfoNum');
+  var infoTitle = document.getElementById('nsDiagramInfoTitle');
+  var infoText = document.getElementById('nsDiagramInfoText');
+  var infoClose = document.getElementById('nsDiagramInfoClose');
   var lockedFeat = '';
+  function syncDiagramInfo(id){
+    if(!infoBox) return;
+    if(!id){
+      infoBox.hidden = true;
+      return;
+    }
+    var card = feats.find(function(f){ return f.getAttribute('data-feat') === id; });
+    if(!card){
+      infoBox.hidden = true;
+      return;
+    }
+    var nEl = card.querySelector('.ns-feat__num');
+    var hEl = card.querySelector('h3');
+    var pEl = card.querySelector('p');
+    if(infoNum) infoNum.textContent = nEl ? nEl.textContent : id;
+    if(infoTitle) infoTitle.textContent = hEl ? hEl.textContent : '';
+    if(infoText) infoText.textContent = pEl ? pEl.textContent : '';
+    infoBox.hidden = false;
+  }
   function hlFeat(id){
     svgs.forEach(function(s){ s.classList.toggle('has-hl', Boolean(id)); });
     pins.forEach(function(p){ p.classList.toggle('is-hl', Boolean(id) && p.getAttribute('data-feat') === id); });
     feats.forEach(function(f){ f.classList.toggle('is-hl', Boolean(id) && f.getAttribute('data-feat') === id); });
+    syncDiagramInfo(id);
+  }
+  if(infoClose){
+    infoClose.addEventListener('click', function(){
+      lockedFeat = '';
+      hlFeat('');
+    });
   }
   pins.concat(feats).forEach(function(el){
     var id = el.getAttribute('data-feat');
-    el.addEventListener('mouseenter', function(){ hlFeat(id); });
-    el.addEventListener('mouseleave', function(){ hlFeat(lockedFeat); });
+    var isCard = el.classList.contains('ns-feat');
+    el.addEventListener('mouseenter', function(){ if(window.innerWidth > 980) hlFeat(id); });
+    el.addEventListener('mouseleave', function(){ if(window.innerWidth > 980) hlFeat(lockedFeat); });
     el.addEventListener('click', function(){
       lockedFeat = lockedFeat === id ? '' : id;
       hlFeat(lockedFeat);
+      if(isCard && lockedFeat && window.innerWidth <= 980 && diagramBox){
+        var r = diagramBox.getBoundingClientRect();
+        if(r.top < 110 || r.bottom > window.innerHeight){
+          diagramBox.scrollIntoView({behavior: 'smooth', block: 'center'});
+        }
+      }
     });
-    if(el.classList.contains('ns-feat')){
+    if(isCard){
       el.addEventListener('keydown', function(e){
         if(e.key === 'Enter' || e.key === ' '){
           e.preventDefault();
