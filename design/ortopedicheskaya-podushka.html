@@ -326,27 +326,29 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
 .ns-history__body p{font-size:15.5px;line-height:1.54;color:var(--navy-2);margin:0;max-width:54ch}
 .ns-history__act{flex:none}
 
-/* Блок 11: Финальный CTA со специалистом — 2 колонки (текст + белая карточка связи) */
+/* Блок 11: Финальный CTA со специалистом — 2 колонки равной высоты (текст + белая карточка связи) */
 .ns-cta-band{text-align:left}
-.ns-cta-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,3.8vw,56px);align-items:center}
-.ns-cta-info{min-width:0}
+.ns-cta-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,3.8vw,56px);align-items:stretch}
+.ns-cta-info{min-width:0;display:flex;flex-direction:column}
 .ns-cta-info .dband__h2{margin:0;max-width:14em}
 .ns-cta-info .dband__soft{display:inline}
 .ns-cta-txt{margin:16px 0 0;font-size:clamp(16px,1.25vw,17.5px);line-height:1.58;color:var(--navy-2);max-width:48ch}
 .ns-cta-txt + .ns-cta-txt{margin-top:11px}
-.ns-cta-sel{margin-top:20px;display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:10px 16px;border-radius:14px;background:#fff;border:1px solid var(--d-line);font-size:14px;line-height:1.4;color:var(--navy-2);max-width:100%}
+.ns-cta-sel{margin-top:22px;align-self:flex-start;display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:10px 16px;border-radius:14px;background:#fff;border:1px solid var(--d-line);font-size:14px;line-height:1.4;color:var(--navy-2);max-width:100%}
 .ns-cta-sel strong{color:var(--navy);font-weight:700}
 .ns-cta-sel__item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .ns-cta-sel__dot{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(17,33,59,.22)}
 .ns-cta-sel__sep{color:var(--d-line)}
 
-.ns-cta-card{background:#fff;border:1px solid var(--d-line);border-radius:24px;padding:clamp(22px,2.4vw,30px);box-shadow:0 12px 30px rgba(17,33,59,.05);display:flex;flex-direction:column;min-width:0}
+.ns-cta-card{background:#fff;border:1px solid var(--d-line);border-radius:24px;padding:clamp(24px,2.6vw,34px);box-shadow:0 12px 30px rgba(17,33,59,.05);display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-width:0}
+.ns-cta-card__top{display:flex;flex-direction:column}
 .ns-cta-card__lbl{font-size:13px;font-weight:600;color:var(--navy-2);line-height:1.35}
-.ns-cta-phone{margin-top:6px;font-family:var(--d-disp);font-size:clamp(24px,2.1vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.15;color:var(--navy);text-decoration:none;transition:color .18s;align-self:flex-start}
+.ns-cta-phone{margin-top:8px;font-family:var(--d-disp);font-size:clamp(26px,2.2vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.15;color:var(--navy);text-decoration:none;transition:color .18s;align-self:flex-start}
 .ns-cta-phone:hover{color:var(--brand)}
-.ns-cta-card__hint{margin:6px 0 0;font-size:13.5px;line-height:1.4;color:var(--navy-2)}
-.ns-cta-card__main{margin-top:20px;width:100%;height:54px;justify-content:center}
-.ns-cta-messengers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.ns-cta-card__hint{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--navy-2)}
+.ns-cta-card__acts{margin-top:auto;padding-top:20px;border-top:1px solid var(--d-line);display:flex;flex-direction:column;gap:10px}
+.ns-cta-card__main{width:100%;height:54px;justify-content:center}
+.ns-cta-messengers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ns-cta-messengers .dbtn{width:100%;height:48px;padding:0 16px;font-size:15px;justify-content:center}
 
 @media (max-width:980px){
@@ -1505,13 +1507,17 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
         </div>
 
         <aside class="ns-cta-card" aria-label="Контакты специалиста по ортопедическим изделиям">
-          <span class="ns-cta-card__lbl">Специалист по&nbsp;ортопедическим изделиям</span>
-          <a href="tel:+79216573909" class="ns-cta-phone">+7 (921) 657-39-09</a>
-          <p class="ns-cta-card__hint">Звонок, Telegram и&nbsp;MAX по&nbsp;этому номеру</p>
-          <a href="tel:+79216573909" class="dbtn dbtn--brand ns-cta-card__main">Позвонить специалисту<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 3.2h2.7l1.2 3.2-1.6 1.2a8.4 8.4 0 0 0 3.9 3.9l1.2-1.6 3.2 1.2v2.7a1.5 1.5 0 0 1-1.6 1.5A12.4 12.4 0 0 1 2.7 4.8a1.5 1.5 0 0 1 1.5-1.6Z"/></svg></a>
-          <div class="ns-cta-messengers">
-            <a href="https://t.me/+79216573909" target="_blank" rel="noopener" class="dbtn dbtn--light"><img src="assets/soc/telegram.svg" alt="" width="18" height="18" class="dbtn__ico">Telegram</a>
-            <a href="#max-specialist" data-max-specialist class="dbtn dbtn--light" title="Написать специалисту в MAX по номеру +7 (921) 657-39-09"><img src="assets/soc/max.svg" alt="" width="18" height="18" class="dbtn__ico">MAX</a>
+          <div class="ns-cta-card__top">
+            <span class="ns-cta-card__lbl">Специалист по&nbsp;ортопедическим изделиям</span>
+            <a href="tel:+79216573909" class="ns-cta-phone">+7 (921) 657-39-09</a>
+            <p class="ns-cta-card__hint">Звонок, Telegram и&nbsp;MAX по&nbsp;этому номеру</p>
+          </div>
+          <div class="ns-cta-card__acts">
+            <a href="tel:+79216573909" class="dbtn dbtn--brand ns-cta-card__main">Позвонить специалисту<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 3.2h2.7l1.2 3.2-1.6 1.2a8.4 8.4 0 0 0 3.9 3.9l1.2-1.6 3.2 1.2v2.7a1.5 1.5 0 0 1-1.6 1.5A12.4 12.4 0 0 1 2.7 4.8a1.5 1.5 0 0 1 1.5-1.6Z"/></svg></a>
+            <div class="ns-cta-messengers">
+              <a href="https://t.me/+79216573909" target="_blank" rel="noopener" class="dbtn dbtn--light"><img src="assets/soc/telegram.svg" alt="" width="18" height="18" class="dbtn__ico">Telegram</a>
+              <a href="#max-specialist" data-max-specialist class="dbtn dbtn--light" title="Написать специалисту в MAX по номеру +7 (921) 657-39-09"><img src="assets/soc/max.svg" alt="" width="18" height="18" class="dbtn__ico">MAX</a>
+            </div>
           </div>
         </aside>
       </div>
