@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../styles.css?v=30">
-<link rel="stylesheet" href="design.css?v=338">
+<link rel="stylesheet" href="../styles.css?v=31">
+<link rel="stylesheet" href="design.css?v=343">
 </head>
 <body class="d dco dlib">
 
@@ -161,7 +161,7 @@
     </div>
     <div class="dposts">
       <a href="issledovanie-spbgmu-2000.html" class="dpost" data-topic="issled" data-rv>
-        <picture class="dpost__ph">
+        <picture class="dpost__ph dpost__ph--white">
           <img src="assets/products/lumbar-pair.jpg?v=2" alt="Ортопедические подушки «Доктор Симкин»" width="1440" height="1080" loading="lazy" decoding="async">
         </picture>
         <div class="dpost__body">
@@ -283,16 +283,7 @@
 </div>
 
 <!-- переключатель вариантов убран: заказчик утвердил вариант A (index-b.html / index-c.html остаются в репозитории) -->
-<script src="../script.js?v=41"></script>
-
-<script>
-/* «Поделиться»: ссылки собираются из адреса страницы */
-(function(){
-  var u = encodeURIComponent(location.href), t = encodeURIComponent(document.querySelector('h1').textContent);
-  var map = {vk:'https://vk.com/share.php?url=' + u, tg:'https://t.me/share/url?url=' + u + '&text=' + t, wa:'https://wa.me/?text=' + t + '%20' + u};
-  document.querySelectorAll('[data-share]').forEach(function(a){ a.href = map[a.dataset.share]; });
-})();
-</script>
+<script src="../script.js?v=43"></script>
 
 </body>
 </html>

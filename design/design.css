@@ -3827,10 +3827,46 @@ a.dprod:hover h3{color:var(--brand)}
 .dlib-hero .dcohero__lead{max-width:44em}
 .dlib-bar{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:12px;margin-top:clamp(26px,2.8vw,38px)}
 /* темы всегда одной строкой: если не помещаются — прокрутка вбок, лента
-   доходит до краев карточки */
-.dlib-filters{display:flex;flex-wrap:nowrap;gap:6px;width:calc(100% + 2 * var(--px));min-width:0;
+   доходит до краев карточки; при переполнении видны мягкое затухание,
+   кнопки прокрутки и полоса-индикатор под списком категорий */
+.dlib-filters-wrap{position:relative;width:calc(100% + 2 * var(--px));min-width:0;margin:0 calc(-1 * var(--px))}
+.dlib-filters-wrap::before,.dlib-filters-wrap::after{
+  content:"";position:absolute;top:0;bottom:14px;width:54px;z-index:2;pointer-events:none;
+  opacity:0;transition:opacity .2s var(--ease);
+}
+.dlib-filters-wrap::before{left:0;background:linear-gradient(90deg,var(--tint) 30%,rgba(242,245,251,0))}
+.dlib-filters-wrap::after{right:0;background:linear-gradient(270deg,var(--tint) 30%,rgba(242,245,251,0))}
+.dlib-filters-wrap.has-left::before{opacity:1}
+.dlib-filters-wrap.has-right::after{opacity:1}
+.dlib-fnav{
+  -webkit-appearance:none;appearance:none;position:absolute;top:21px;transform:translateY(-50%);z-index:3;
+  width:32px;height:32px;padding:0;border-radius:50%;border:1px solid var(--d-line);
+  background:rgba(255,255,255,.96);color:var(--navy);cursor:pointer;
+  display:grid;place-items:center;box-shadow:0 4px 12px rgba(17,33,59,.10);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .2s var(--ease),color .16s,border-color .16s,transform .16s,visibility .2s;
+}
+.dlib-fnav svg{width:16px;height:16px;display:block}
+.dlib-fnav:hover{color:var(--brand);border-color:rgba(21,94,239,.35)}
+.dlib-fnav:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.dlib-fnav--prev{left:8px}
+.dlib-fnav--next{right:8px}
+.dlib-filters-wrap.has-left .dlib-fnav--prev,
+.dlib-filters-wrap.has-right .dlib-fnav--next{opacity:1;visibility:visible;pointer-events:auto}
+.dlib-ftrack{
+  display:none;position:relative;height:3px;border-radius:999px;
+  background:rgba(17,33,59,.10);margin:10px var(--px) 0;overflow:hidden;
+}
+.dlib-filters-wrap.is-scrollable .dlib-ftrack{display:block}
+.dlib-fthumb{
+  position:absolute;top:0;left:0;bottom:0;border-radius:999px;
+  background:var(--brand);opacity:.65;min-width:28px;
+  transition:opacity .2s;
+}
+.dlib-filters{display:flex;flex-wrap:nowrap;gap:6px;width:100%;min-width:0;
   overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-  margin:0 calc(-1 * var(--px));padding:0 var(--px);scroll-padding-inline:var(--px)}
+  margin:0;padding:0 var(--px);scroll-padding-inline:var(--px)}
+.dlib-filters-wrap.has-right .dlib-filters{padding-right:calc(var(--px) + 28px)}
 .dlib-filters::-webkit-scrollbar{display:none}
 .dlib-f{flex:none}
 .dlib-f{
@@ -3881,6 +3917,7 @@ a.dprod:hover h3{color:var(--brand)}
 @media (max-width:600px){
   .dlib-hero h1{font-size:clamp(27px,7.6vw,32px)}
   .dlib-f{height:38px;padding:0 14px;font-size:14px}
+  .dlib-fnav{top:19px;width:30px;height:30px}
   .dlib-hero .dcohero__txt{--px:20px}
 }
 
@@ -3892,7 +3929,10 @@ a.dprod:hover h3{color:var(--brand)}
    для компаний), .dgain__list, .dvoice__end, .dk-strong, .foot__msg.
    ===================================================================== */
 .d .art{grid-template-columns:260px minmax(0,740px);gap:clamp(48px,6vw,120px);justify-content:center}
-.d .toc{top:112px}
+.d .toc{top:112px;scroll-margin-top:96px}
+.art-hero-act{margin-top:16px}
+.art-jump-toc{margin:0;padding:0;font-size:15.5px;font-weight:600}
+.toc-fab{display:none}
 .d .toc ol{padding:0;border-left-color:var(--d-line)}
 .d .toc a{font-size:15px;font-weight:500;color:var(--navy-2)}
 .d .toc a:hover{color:var(--navy)}
@@ -3920,6 +3960,20 @@ a.dprod:hover h3{color:var(--brand)}
   .d .toc ol{border-left:0;margin-top:12px}
   .d .toc a{margin-left:0;padding:8px 0;border-left:0}
   .d .toc a.is-on{color:var(--navy-2)}
+  .toc-fab{
+    position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom, 0px));z-index:55;
+    display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 16px 0 13px;
+    border-radius:999px;background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid var(--d-line);box-shadow:0 8px 24px rgba(17,33,59,.14);
+    color:var(--navy);font-size:14px;font-weight:600;text-decoration:none;
+    opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;
+    transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s,color .18s,border-color .18s;
+  }
+  .toc-fab svg{width:16px;height:16px;flex:none;color:var(--brand)}
+  .toc-fab:hover,.toc-fab:focus-visible{color:var(--brand);border-color:rgba(21,94,239,.35)}
+  .toc-fab:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .toc-fab.is-show{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
 }
 @media (max-width:600px){
   .d .prose p{font-size:17px}
@@ -4394,8 +4448,8 @@ a.dprod:hover h3{color:var(--brand)}
 /* «Ночная Симфония»: вырез на белом с мягкой тенью (тень в самом файле) */
 .dshot--white{background:#fff;box-shadow:inset 0 0 0 1px var(--d-line)}
 .dprd .dcohero__card,.dcohero__card--framed{border:1px solid rgba(35,43,62,.06)}
-.dpost__ph--white{background:#fff;border-bottom:1px solid var(--d-line);padding:8px 14px}
-.dpost__ph--white img{object-fit:contain}
+.dpost__ph--white{background:#fff;border-bottom:1px solid var(--d-line);padding:12px 16px;box-sizing:border-box}
+.dpost__ph--white img{object-fit:contain;object-position:50% 50%}
 
 
 /* ШАПКА НА ТЕЛЕФОНЕ: в Safari, когда при прокрутке сворачивается панель

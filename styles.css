@@ -160,15 +160,23 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.88);backdro
 .navitem > a i{
   display:inline-block;width:0;height:0;border-left:3.5px solid transparent;
   border-right:3.5px solid transparent;border-top:4px solid var(--ink-3);
+  transition:transform .2s var(--ease);
+}
+.navitem.is-open > a i{transform:rotate(180deg)}
+.navitem > a:focus-visible,.sub a:focus-visible,.burger:focus-visible{
+  outline:2px solid var(--brand,#155EEF);outline-offset:2px;border-radius:6px;
 }
 .sub{
   position:absolute;top:100%;left:-14px;min-width:272px;z-index:70;
   background:var(--paper);border-radius:var(--r);padding:10px;
   opacity:0;visibility:hidden;transform:translateY(8px);
-  transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s;
+  transition:opacity .22s var(--ease),transform .22s var(--ease),visibility 0s linear .22s;
   box-shadow:0 18px 44px rgba(0,0,0,.11);
 }
-.navitem:hover .sub{opacity:1;visibility:visible;transform:translateY(0)}
+.navitem:hover:not(.is-dismissed) .sub,.navitem.is-open .sub{
+  opacity:1;visibility:visible;transform:translateY(0);
+  transition-delay:0s;
+}
 .sub a{
   display:block;padding:10px 14px;font-size:14px;font-weight:550;color:var(--ink-2);
   text-decoration:none;white-space:nowrap;border-radius:var(--r-sm);

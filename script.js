@@ -5,18 +5,145 @@ window.addEventListener('scroll', function(){
 
 var burger = document.getElementById('burger');
 var mnav = document.getElementById('mnav');
-burger.addEventListener('click', function(){
-  var open = mnav.classList.toggle('is-open');
-  burger.classList.toggle('is-on', open);
-  burger.setAttribute('aria-expanded', open);
-});
-mnav.querySelectorAll('a').forEach(function(a){
-  a.addEventListener('click', function(){
-    mnav.classList.remove('is-open');
+function closeMnav(returnFocus){
+  if (!mnav || !mnav.classList.contains('is-open')) return;
+  mnav.classList.remove('is-open');
+  if (burger) {
     burger.classList.remove('is-on');
-    burger.setAttribute('aria-expanded', false);
+    burger.setAttribute('aria-expanded', 'false');
+    if (returnFocus) burger.focus();
+  }
+}
+if (burger && mnav) {
+  burger.addEventListener('click', function(){
+    var open = mnav.classList.toggle('is-open');
+    burger.classList.toggle('is-on', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
-});
+  mnav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ closeMnav(false); });
+  });
+}
+
+// Клавиатурная навигация по выпадающим подменю шапки («Для компаний», «Для себя»):
+// раскрытие при фокусе с клавиатуры, по ArrowDown / Space; переход по пунктам
+// стрелками и Tab; закрытие по Escape (включая подменю, открытое мышью, и mnav).
+(function(){
+  var items = [].slice.call(document.querySelectorAll('.mainnav .navitem')).filter(function(it){
+    return !!it.querySelector(':scope > .sub');
+  });
+  if (!items.length) return;
+  var usingPointer = false;
+  document.addEventListener('pointerdown', function(){ usingPointer = true; }, true);
+  document.addEventListener('keydown', function(){ usingPointer = false; }, true);
+
+  function setOpen(it, open){
+    var trigger = it.querySelector(':scope > a');
+    it.classList.toggle('is-open', open);
+    if (open) it.classList.remove('is-dismissed');
+    if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function closeAll(except, dismissHover){
+    items.forEach(function(it){
+      if (it === except) return;
+      var wasActive = it.classList.contains('is-open') || it.matches(':hover') || it.contains(document.activeElement);
+      setOpen(it, false);
+      if (dismissHover && wasActive) it.classList.add('is-dismissed');
+    });
+  }
+
+  items.forEach(function(it, idx){
+    var trigger = it.querySelector(':scope > a');
+    var sub = it.querySelector(':scope > .sub');
+    var links = [].slice.call(sub.querySelectorAll('a'));
+    if (!sub.id) sub.id = 'navsub-' + (idx + 1);
+    if (trigger) {
+      trigger.setAttribute('aria-haspopup', 'true');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-controls', sub.id);
+    }
+
+    it.addEventListener('mouseleave', function(){
+      it.classList.remove('is-dismissed');
+    });
+
+    it.addEventListener('focusin', function(){
+      if (!usingPointer && !it.classList.contains('is-dismissed')) {
+        closeAll(it, false);
+        setOpen(it, true);
+      }
+    });
+
+    it.addEventListener('focusout', function(e){
+      var next = e.relatedTarget;
+      if (!next || !it.contains(next)) {
+        setOpen(it, false);
+        it.classList.remove('is-dismissed');
+      }
+    });
+
+    if (trigger) {
+      trigger.addEventListener('keydown', function(e){
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          closeAll(it, false);
+          setOpen(it, true);
+          void sub.offsetHeight;
+          if (links[0]) links[0].focus();
+        } else if (e.key === 'ArrowUp') {
+          if (it.classList.contains('is-open')) {
+            e.preventDefault();
+            void sub.offsetHeight;
+            if (links.length) links[links.length - 1].focus();
+          }
+        } else if (e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          var willOpen = !it.classList.contains('is-open');
+          closeAll(it, false);
+          setOpen(it, willOpen);
+          if (!willOpen) it.classList.add('is-dismissed');
+        }
+      });
+    }
+
+    sub.addEventListener('keydown', function(e){
+      var i = links.indexOf(document.activeElement);
+      if (i < 0) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        links[(i + 1) % links.length].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (i === 0 && trigger) trigger.focus();
+        else links[(i - 1 + links.length) % links.length].focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        links[0].focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        links[links.length - 1].focus();
+      }
+    });
+  });
+
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('.mainnav .navitem')) closeAll(null, false);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    var activeItem = document.activeElement && document.activeElement.closest('.mainnav .navitem');
+    var hadOpen = items.some(function(it){ return it.classList.contains('is-open') || it.matches(':hover'); });
+    if (hadOpen || activeItem) {
+      closeAll(null, true);
+      if (activeItem) {
+        var trig = activeItem.querySelector(':scope > a');
+        if (trig && document.activeElement !== trig) trig.focus();
+      }
+    }
+    closeMnav(true);
+  });
+})();
 
 function closeModals(){
   document.querySelectorAll('.modal.is-open').forEach(function(m){ m.classList.remove('is-open'); });
@@ -88,19 +215,58 @@ document.querySelectorAll('[data-more]').forEach(function(btn){
   });
 });
 
-// содержание статьи подсвечивает текущий раздел
+// содержание статьи подсвечивает текущий раздел + быстрый возврат к оглавлению на мобильной
 var toc = document.querySelector('[data-toc]');
 if (toc) {
+  if (!toc.id) toc.id = 'toc';
   var tocLinks = toc.querySelectorAll('a');
   var tocHeads = Array.prototype.map.call(tocLinks, function(a){ return document.querySelector(a.getAttribute('href')); });
+  var tocFab = document.querySelector('.toc-fab');
+  if (!tocFab) {
+    tocFab = document.createElement('a');
+    tocFab.href = '#' + toc.id;
+    tocFab.className = 'toc-fab';
+    tocFab.setAttribute('aria-label', 'Вернуться к содержанию');
+    tocFab.innerHTML =
+      '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M9 14V4M4.5 8.5 9 4l4.5 4.5"/></svg><span>К&nbsp;содержанию</span>';
+    document.body.appendChild(tocFab);
+  }
+  var artSec = toc.closest('section') || document.querySelector('article.prose');
   var syncToc = function(){
     var cur = 0;
     tocHeads.forEach(function(h, i){ if (h && h.getBoundingClientRect().top < 170) cur = i; });
     tocLinks.forEach(function(a, i){ a.classList.toggle('is-on', i === cur); });
+    var tocRect = toc.getBoundingClientRect();
+    var artRect = artSec ? artSec.getBoundingClientRect() : null;
+    var passedToc = tocRect.bottom < 72;
+    var stillInArticle = !artRect || artRect.bottom > 180;
+    tocFab.classList.toggle('is-show', passedToc && stillInArticle);
   };
   window.addEventListener('scroll', syncToc, {passive:true});
+  window.addEventListener('resize', syncToc, {passive:true});
   syncToc();
 }
+
+// «Поделиться»: единая сборка ссылок VK, Telegram, WhatsApp для всех статей
+(function(){
+  var shareLinks = document.querySelectorAll('[data-share]');
+  if (!shareLinks.length) return;
+  var cleanUrl = location.href.split('#')[0];
+  var h1 = document.querySelector('h1');
+  var title = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : document.title;
+  var u = encodeURIComponent(cleanUrl);
+  var t = encodeURIComponent(title);
+  var map = {
+    vk: 'https://vk.com/share.php?url=' + u + '&title=' + t,
+    tg: 'https://t.me/share/url?url=' + u + '&text=' + t,
+    wa: 'https://wa.me/?text=' + t + '%20' + u
+  };
+  shareLinks.forEach(function(a){
+    var k = a.getAttribute('data-share');
+    if (map[k]) a.href = map[k];
+  });
+})();
 
 // переключатель внутри формы: «для себя / для компании» показывает свой набор полей
 document.querySelectorAll('[data-switch]').forEach(function(seg){
