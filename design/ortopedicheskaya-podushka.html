@@ -326,17 +326,28 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
 .ns-history__body p{font-size:15.5px;line-height:1.54;color:var(--navy-2);margin:0;max-width:54ch}
 .ns-history__act{flex:none}
 
-/* Блок 11: Финальный CTA со специалистом */
-.ns-cta-preorder{margin:10px auto 0;font-size:15.5px;line-height:1.54;color:var(--navy-2);max-width:56ch}
-.ns-cta-sel{margin:16px auto 0;display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;padding:10px 18px;border-radius:16px;background:#fff;border:1px solid var(--d-line);font-size:14px;line-height:1.4;color:var(--navy-2);max-width:100%}
+/* Блок 11: Финальный CTA со специалистом — 2 колонки (текст + белая карточка связи) */
+.ns-cta-band{text-align:left}
+.ns-cta-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,3.8vw,56px);align-items:center}
+.ns-cta-info{min-width:0}
+.ns-cta-info .dband__h2{margin:0;max-width:14em}
+.ns-cta-info .dband__soft{display:inline}
+.ns-cta-txt{margin:16px 0 0;font-size:clamp(16px,1.25vw,17.5px);line-height:1.58;color:var(--navy-2);max-width:48ch}
+.ns-cta-txt + .ns-cta-txt{margin-top:11px}
+.ns-cta-sel{margin-top:20px;display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:10px 16px;border-radius:14px;background:#fff;border:1px solid var(--d-line);font-size:14px;line-height:1.4;color:var(--navy-2);max-width:100%}
 .ns-cta-sel strong{color:var(--navy);font-weight:700}
 .ns-cta-sel__item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .ns-cta-sel__dot{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(17,33,59,.22)}
 .ns-cta-sel__sep{color:var(--d-line)}
-.art-cta-tel{margin:18px 0 0;font-family:var(--d-disp);font-size:clamp(22px,2vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
-.art-cta-tel a{color:var(--navy);text-decoration:none;transition:color .18s}
-.art-cta-tel a:hover{color:var(--brand)}
-.art-cta-tel small{display:block;font-family:var(--d-body,inherit);font-size:13.5px;font-weight:500;letter-spacing:0;color:var(--navy-2);margin-bottom:4px}
+
+.ns-cta-card{background:#fff;border:1px solid var(--d-line);border-radius:24px;padding:clamp(22px,2.4vw,30px);box-shadow:0 12px 30px rgba(17,33,59,.05);display:flex;flex-direction:column;min-width:0}
+.ns-cta-card__lbl{font-size:13px;font-weight:600;color:var(--navy-2);line-height:1.35}
+.ns-cta-phone{margin-top:6px;font-family:var(--d-disp);font-size:clamp(24px,2.1vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.15;color:var(--navy);text-decoration:none;transition:color .18s;align-self:flex-start}
+.ns-cta-phone:hover{color:var(--brand)}
+.ns-cta-card__hint{margin:6px 0 0;font-size:13.5px;line-height:1.4;color:var(--navy-2)}
+.ns-cta-card__main{margin-top:20px;width:100%;height:54px;justify-content:center}
+.ns-cta-messengers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.ns-cta-messengers .dbtn{width:100%;height:48px;padding:0 16px;font-size:15px;justify-content:center}
 
 @media (max-width:980px){
   .ns-hero .dcohero__card{grid-template-columns:1fr}
@@ -349,7 +360,8 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
   .ns-size-notes{grid-template-columns:1fr}
   .ns-history{grid-template-columns:120px minmax(0,1fr);gap:18px 20px}
   .ns-history__act{grid-column:1 / -1}
-  .ns-acc-grid,.ns-care-grid,.ns-warranty-grid,.ns-use-cards{grid-template-columns:1fr}
+  .ns-acc-grid,.ns-care-grid,.ns-warranty-grid,.ns-use-cards,.ns-cta-grid{grid-template-columns:1fr}
+  .ns-cta-grid{gap:22px}
   .ns-help-strip{flex-direction:column;align-items:flex-start;gap:16px}
 }
 @media (max-width:720px){
@@ -393,8 +405,9 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
   .ns-care-list{padding:4px 18px;border-radius:20px}
   .ns-care-list li{padding:14px 0;gap:13px;font-size:15px}
   .ns-travel{padding:22px 20px 24px;border-radius:20px}
-  .ns-cta-preorder{margin-left:0;margin-right:0}
-  .ns-cta-sel{margin-left:0;margin-right:0;justify-content:flex-start}
+  .ns-cta-card{padding:20px 18px;border-radius:20px}
+  .ns-cta-messengers{gap:8px}
+  .ns-cta-messengers .dbtn{padding:0 12px;font-size:14.5px}
 }
 </style>
 </head>
@@ -1476,22 +1489,31 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
 <!-- ============ БЛОК 11. ПОМОЖЕМ ПОДОБРАТЬ ПОДУШКУ ============ -->
 <section class="dsec dsec--cta" id="cta">
   <div class="dwrap">
-    <div class="dband dk-band dlib-band" data-rv>
-      <h2 class="dh2 dband__h2">Поможем <span class="dband__soft">подобрать подушку</span></h2>
-      <p class="dband__sub">Если вы&nbsp;сомневаетесь в&nbsp;выборе размера, хотите уточнить особенности использования подушки, узнать её&nbsp;стоимость и&nbsp;наличие или оформить заказ, обратитесь к&nbsp;нашему специалисту по&nbsp;ортопедическим изделиям.</p>
-      <p class="ns-cta-preorder">Если нужного изделия нет в&nbsp;наличии, наш специалист может включить вас в&nbsp;список предзаказа и&nbsp;сообщить о&nbsp;поступлении.</p>
-      <div class="ns-cta-sel" id="nsCtaSel" aria-live="polite">
-        <span class="ns-cta-sel__item">Выбранный размер: <strong id="nsCtaSize">M (58 × 33 × 9&nbsp;см)</strong></span>
-        <span class="ns-cta-sel__sep" id="nsCtaSep" aria-hidden="true" hidden>·</span>
-        <span class="ns-cta-sel__item" id="nsCtaColorWrap" hidden>Наволочки: <i class="ns-cta-sel__dot" id="nsCtaColorDot"></i><strong id="nsCtaColor">Белый</strong></span>
-        <span class="ns-cta-sel__sep" id="nsCtaPadSep" aria-hidden="true" hidden>·</span>
-        <span class="ns-cta-sel__item" id="nsCtaPadWrap" hidden><strong>Дополнительная подложка</strong></span>
-      </div>
-      <p class="art-cta-tel"><small>Специалист по&nbsp;ортопедическим изделиям · звонок, Telegram, MAX</small><a href="tel:+79216573909">+7 (921) 657-39-09</a></p>
-      <div class="dk-band__act dk-band__act--3">
-        <a href="tel:+79216573909" class="dbtn dbtn--brand">Позвонить специалисту<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 3.2h2.7l1.2 3.2-1.6 1.2a8.4 8.4 0 0 0 3.9 3.9l1.2-1.6 3.2 1.2v2.7a1.5 1.5 0 0 1-1.6 1.5A12.4 12.4 0 0 1 2.7 4.8a1.5 1.5 0 0 1 1.5-1.6Z"/></svg></a>
-        <a href="https://t.me/+79216573909" target="_blank" rel="noopener" class="dbtn dbtn--light"><img src="assets/soc/telegram.svg" alt="" width="18" height="18" class="dbtn__ico">Написать в&nbsp;Telegram</a>
-        <a href="#max-specialist" data-max-specialist class="dbtn dbtn--light" title="Написать специалисту в MAX по номеру +7 (921) 657-39-09"><img src="assets/soc/max.svg" alt="" width="18" height="18" class="dbtn__ico">MAX · +7 (921) 657-39-09</a>
+    <div class="dband ns-cta-band" data-rv>
+      <div class="ns-cta-grid">
+        <div class="ns-cta-info">
+          <h2 class="dh2 dband__h2">Поможем <span class="dband__soft">подобрать подушку</span></h2>
+          <p class="ns-cta-txt">Если вы&nbsp;сомневаетесь в&nbsp;выборе размера, хотите уточнить особенности использования подушки, узнать её&nbsp;стоимость и&nbsp;наличие или оформить заказ, обратитесь к&nbsp;нашему специалисту по&nbsp;ортопедическим изделиям.</p>
+          <p class="ns-cta-txt">Если нужного изделия нет в&nbsp;наличии, наш специалист может включить вас в&nbsp;список предзаказа и&nbsp;сообщить о&nbsp;поступлении.</p>
+          <div class="ns-cta-sel" id="nsCtaSel" aria-live="polite">
+            <span class="ns-cta-sel__item">Выбранный размер: <strong id="nsCtaSize">M (58 × 33 × 9&nbsp;см)</strong></span>
+            <span class="ns-cta-sel__sep" id="nsCtaSep" aria-hidden="true" hidden>·</span>
+            <span class="ns-cta-sel__item" id="nsCtaColorWrap" hidden>Наволочки: <i class="ns-cta-sel__dot" id="nsCtaColorDot"></i><strong id="nsCtaColor">Белый</strong></span>
+            <span class="ns-cta-sel__sep" id="nsCtaPadSep" aria-hidden="true" hidden>·</span>
+            <span class="ns-cta-sel__item" id="nsCtaPadWrap" hidden><strong>Дополнительная подложка</strong></span>
+          </div>
+        </div>
+
+        <aside class="ns-cta-card" aria-label="Контакты специалиста по ортопедическим изделиям">
+          <span class="ns-cta-card__lbl">Специалист по&nbsp;ортопедическим изделиям</span>
+          <a href="tel:+79216573909" class="ns-cta-phone">+7 (921) 657-39-09</a>
+          <p class="ns-cta-card__hint">Звонок, Telegram и&nbsp;MAX по&nbsp;этому номеру</p>
+          <a href="tel:+79216573909" class="dbtn dbtn--brand ns-cta-card__main">Позвонить специалисту<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 3.2h2.7l1.2 3.2-1.6 1.2a8.4 8.4 0 0 0 3.9 3.9l1.2-1.6 3.2 1.2v2.7a1.5 1.5 0 0 1-1.6 1.5A12.4 12.4 0 0 1 2.7 4.8a1.5 1.5 0 0 1 1.5-1.6Z"/></svg></a>
+          <div class="ns-cta-messengers">
+            <a href="https://t.me/+79216573909" target="_blank" rel="noopener" class="dbtn dbtn--light"><img src="assets/soc/telegram.svg" alt="" width="18" height="18" class="dbtn__ico">Telegram</a>
+            <a href="#max-specialist" data-max-specialist class="dbtn dbtn--light" title="Написать специалисту в MAX по номеру +7 (921) 657-39-09"><img src="assets/soc/max.svg" alt="" width="18" height="18" class="dbtn__ico">MAX</a>
+          </div>
+        </aside>
       </div>
     </div>
   </div>
