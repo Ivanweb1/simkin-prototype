@@ -13,6 +13,7 @@
   --navy:#343D55;         /* текст: тёмно-графитовый с синим подтоном, на тон светлее чёрного */
   --navy-2:#5A6379;
   --navy-3:#98A0B2;
+  --navy-soft:#727B91;    /* вторая часть двухцветных заголовков (.dh2__soft): WCAG AA на #fff и --tint */
   --navy-nav:#3A4259;     /* текст верхнего меню: темнее основного серо-синего */
   --tint:#F2F5FB;         /* светлая подложка с оттенком бренда */
   --d-line:rgba(35,43,62,.12);
@@ -387,7 +388,7 @@ body.d{font-family:"Onest","Manrope","Segoe UI",system-ui,sans-serif;color:var(-
 .dh2{
   margin-top:22px;font-size:clamp(34px,3.9vw,60px);font-weight:600;line-height:1.06;letter-spacing:-.035em;color:var(--navy);
 }
-.dh2__soft{color:var(--navy-3)}
+.dh2__soft{color:var(--navy-soft)}
 /* ручной перенос в заголовках: на десктопе строка ломается там, где нужно,
    на узких экранах ломается сама */
 .dbr{display:inline}
