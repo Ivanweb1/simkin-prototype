@@ -182,9 +182,11 @@
 ```apache
 RewriteEngine On
 
-# 1. Зеркала: http и www -> https://simkin.ru за один шаг (исправляет двойной редирект https://www)
+# 1. Зеркала: http и www -> https://simkin.ru за один шаг (с защитой Let's Encrypt)
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
 RewriteCond %{HTTP_HOST} ^www\.simkin\.ru$ [NC,OR]
-RewriteCond %{HTTPS} off
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP:X-Forwarded-Proto} =http [NC]
 RewriteRule ^(.*)$ https://simkin.ru/$1 [R=301,L]
 
 # 2. Обязательные 301-редиректы разделов, страниц, статей и авторских изделий
@@ -201,7 +203,7 @@ RewriteRule ^faq/?$ /ergonomika-dlya-sebya/ [R=301,L]
 RewriteRule ^index/?$ / [R=301,L]
 RewriteRule ^kompyuternye-myishki-i-klaviatury/?$ /ergonomichnye-resheniya/ [R=301,L]
 RewriteRule ^kompyuternyie-aksessuary/?$ /ergonomichnye-resheniya/ [R=301,L]
-RewriteRule ^kontakty/?$ /kontakty/ [R=301,L]
+RewriteRule ^kontakty$ /kontakty/ [R=301,L]
 RewriteRule ^korrektoryi-osanki/?$ /ergonomichnye-resheniya/ [R=301,L]
 RewriteRule ^korsetyi-i-bandazhi/?$ /ergonomichnye-resheniya/ [R=301,L]
 RewriteRule ^kresla/?$ /ergonomichnye-resheniya/ [R=301,L]
@@ -228,10 +230,10 @@ RewriteRule ^podushki-pod-spinu/podushka-pod-spinu-universal/?$ /avtorskie-razra
 RewriteRule ^podushki-pod-spinu/poyasnichnaya-podushka-dlya-kresla/?$ /avtorskie-razrabotki/poyasnichnye-podushki/ [R=301,L]
 RewriteRule ^politika/?$ /politika-konfidenczialnosti/ [R=301,L]
 RewriteRule ^politika-ispolzovaniya-fajlov-kuki-\(cookie\)/?$ /politika-cookie/ [R=301,L]
-RewriteRule ^politika-konfidenczialnosti/?$ /politika-konfidenczialnosti/ [R=301,L]
+RewriteRule ^politika-konfidenczialnosti$ /politika-konfidenczialnosti/ [R=301,L]
 RewriteRule ^promyishlennaya-ergonomika/?$ /promyshlennaya-ergonomika/ [R=301,L]
-RewriteRule ^soglashenie/?$ /soglashenie/ [R=301,L]
-RewriteRule ^soglasie-na-obrabotku-personalnyix-dannyix/?$ /soglasie-na-obrabotku-personalnyix-dannyix/ [R=301,L]
+RewriteRule ^soglashenie$ /soglashenie/ [R=301,L]
+RewriteRule ^soglasie-na-obrabotku-personalnyix-dannyix$ /soglasie-na-obrabotku-personalnyix-dannyix/ [R=301,L]
 RewriteRule ^sportivnye-tovary/?$ /ergonomichnye-resheniya/ [R=301,L]
 RewriteRule ^stati/?$ /stati-po-ergonomike/ [R=301,L]
 RewriteRule ^stati/chto-takoe-ergonomika/?$ /stati-po-ergonomike/chto-takoe-ergonomika/ [R=301,L]
@@ -247,4 +249,118 @@ RewriteRule ^tovaryi-dlya-pozhilyx/?$ /ergonomichnye-resheniya/ [R=301,L]
 RewriteRule ^tovaryi-dlya-ucheby/?$ /ergonomichnye-resheniya/ [R=301,L]
 RewriteRule ^treningi-po-ergonomike/?$ /ergonomika-dlya-kompaniy/ [R=301,L]
 RewriteRule ^valiki/?$ /ergonomichnye-resheniya/ [R=301,L]
+
+# 3. 410 Gone для старой корзины MODX
+RewriteRule ^basket/?$ - [G,L]
+
+# 4. Gzip-сжатие
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# 5. Долгосрочное кэширование статики (PageSpeed)
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType image/x-icon "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 1 month"
+ExpiresByType application/javascript "access plus 1 month"
+ExpiresByType text/javascript "access plus 1 month"
+</IfModule>
+
+<IfModule mod_headers.c>
+<FilesMatch "\.(?:webp|jpe?g|png|svg|ico|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(?:css|js)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+</IfModule>
+```
+
+## 5. Готовые конфигурации для запуска WordPress (`robots.txt`, `functions.php`, Метрика)
+
+### Чистый `/robots.txt` (без старых правил MODX)
+```txt
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /wp-login.php
+Disallow: /spasibo/
+Disallow: /*?s=
+Disallow: /*?utm_
+Disallow: /*?yclid=
+Disallow: /*?etext=
+
+Sitemap: https://simkin.ru/sitemap.xml
+```
+
+### Очистка WordPress для PageSpeed и SEO (`functions.php`)
+```php
+// 1. Убираем лишние теги и скрипты из <head>
+remove_action('wp_head', 'print_emoji_detection_script', 7);
+remove_action('wp_print_styles', 'print_emoji_styles');
+remove_action('wp_head', 'wp_generator');
+remove_action('wp_head', 'wlwmanifest_link');
+remove_action('wp_head', 'rsd_link');
+remove_action('wp_head', 'wp_shortlink_wp_head');
+remove_action('wp_head', 'rest_output_link_wp_head');
+remove_action('wp_head', 'wp_oembed_add_discovery_links');
+remove_action('wp_head', 'feed_links', 2);
+remove_action('wp_head', 'feed_links_extra', 3);
+
+// 2. Отключаем стандартный wp-sitemap.xml (чтобы не светить архивы авторов)
+add_filter('wp_sitemaps_enabled', '__return_false');
+
+// 3. Отключаем неиспользуемые стили Gutenberg на фронтенде
+add_action('wp_enqueue_scripts', function () {
+    wp_dequeue_style('wp-block-library');
+    wp_dequeue_style('wp-block-library-theme');
+    wp_dequeue_style('global-styles');
+    wp_dequeue_style('classic-theme-styles');
+}, 20);
+
+// 4. Отдаём 404 для архивов авторов, поиска и RSS-лент
+add_action('template_redirect', function () {
+    if (is_admin()) return;
+    if (is_search() || is_author() || is_feed() || isset($_GET['author']) || isset($_GET['s'])) {
+        global $wp_query;
+        if ($wp_query) $wp_query->set_404();
+        status_header(404);
+        nocache_headers();
+        include locate_template('404.php');
+        exit;
+    }
+}, 1);
+
+// 5. Сохраняем 3 старых SEO-URL без принудительного редиректа на завершающий слеш
+add_filter('redirect_canonical', function ($redirect_url, $requested_url) {
+    $path = parse_url($requested_url, PHP_URL_PATH);
+    $keep_no_slash = array(
+        '/ortopedicheskaya-podushka-nochnaya-simfoniya',
+        '/stati/kak-vyibrat-ortopedicheskuyu-podushku',
+        '/reshenie-vozmozhnyix-problem',
+    );
+    if (in_array($path, $keep_no_slash, true)) {
+        return false;
+    }
+    return $redirect_url;
+}, 10, 2);
+```
+
+### Яндекс.Метрика `66824914` с защитой от стейджинга
+```html
+<script>
+(function(){
+  if (!/(^|\.)simkin\.ru$/i.test(window.location.hostname)) return;
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+  ym(66824914, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+})();
+</script>
 ```

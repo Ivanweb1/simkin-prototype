@@ -7,7 +7,10 @@
 <title>Страница не найдена (404) — Simkin.ru</title>
 <meta name="description" content="Страница не найдена — вернитесь на главную или выберите нужный раздел сайта Simkin.ru.">
 <meta name="yandex-verification" content="77f9a9d9dd767b26">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <!-- Техническая страница 404, в меню не выводится, закрыта от индексации (noindex), в sitemap не попадает -->
 <script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
@@ -75,6 +78,7 @@
 </style>
 </head>
 <body class="d dco">
+<a class="skip-link" href="#main">Перейти к основному содержанию</a>
 
 <!-- ============ ОБЩЕЕ: ШАПКА, ЗАКРЕПЛЕНА ПРИ ПРОКРУТКЕ ============ -->
 <header id="hdr">
@@ -109,7 +113,7 @@
     </nav>
 
     <div class="hdr__cta"><button type="button" class="btn btn--sm btn--fill btn--plain" data-open="discuss">Обсудить задачу</button></div>
-    <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i><i></i></button>
+    <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
   </div>
 
   <!-- мобильное меню -->
@@ -143,6 +147,7 @@
     </div>
   </nav>
 </header>
+<main id="main">
 
 <!-- ============ БЛОК 1. ОШИБКА 404 ============ -->
 <section class="d404-hero" id="not-found">
@@ -170,6 +175,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ============ ОБЩЕЕ: ПОДВАЛ ============ -->
 <footer id="contacts">

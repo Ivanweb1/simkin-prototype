@@ -7,7 +7,10 @@
 <title>Офисная эргономика для компаний — Доктор Симкин</title>
 <meta name="description" content="Офисная эргономика для компаний: тренинги, аудит и настройка рабочих мест, подбор мебели и снижение утомляемости сотрудников.">
 <meta name="yandex-verification" content="77f9a9d9dd767b26">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <!-- Рабочий URL: /ofisnaya-ergonomika/ -->
 <script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
@@ -676,8 +679,19 @@
   .dofexpert .dfacts__y{justify-self:start;min-width:0;height:30px}
 }
 </style>
+<link rel="preload" as="image" href="assets/photo/office-hero.webp" type="image/webp" fetchpriority="high">
+<link rel="canonical" href="https://simkin.ru/ofisnaya-ergonomika/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Simkin.ru — Система эргономики Доктора Симкина">
+<meta property="og:title" content="Офисная эргономика для компаний — Доктор Симкин">
+<meta property="og:description" content="Офисная эргономика для компаний: тренинги, аудит и настройка рабочих мест, подбор мебели и снижение утомляемости сотрудников.">
+<meta property="og:url" content="https://simkin.ru/ofisnaya-ergonomika/">
+<meta property="og:image" content="https://simkin.ru/assets/photo/office-hero.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://simkin.ru/"},{"@type":"ListItem","position":2,"name":"Эргономика для компаний","item":"https://simkin.ru/ergonomika-dlya-kompaniy/"},{"@type":"ListItem","position":3,"name":"Офисная эргономика","item":"https://simkin.ru/ofisnaya-ergonomika/"}]}]}</script>
 </head>
 <body class="d dco">
+<a class="skip-link" href="#main">Перейти к основному содержанию</a>
 
 <!-- ============ ОБЩЕЕ: ШАПКА ============ -->
 <header id="hdr">
@@ -712,7 +726,7 @@
     </nav>
 
     <div class="hdr__cta"><button type="button" class="btn btn--sm btn--fill btn--plain" data-open="discuss">Обсудить задачу</button></div>
-    <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i><i></i></button>
+    <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
   </div>
 
   <!-- мобильное меню -->
@@ -746,6 +760,7 @@
     </div>
   </nav>
 </header>
+<main id="main">
 
 <!-- ============ БЛОК 1. ПЕРВЫЙ ЭКРАН + КЛЮЧЕВЫЕ ПРЕИМУЩЕСТВА ============ -->
 <section class="dofhero" id="hero">
@@ -780,6 +795,7 @@
 
       <div class="dofhero__media" data-rv style="--d:.06s">
         <picture>
+          <source srcset="assets/photo/office-hero.webp" type="image/webp">
           <img src="assets/photo/office-hero.jpg" alt="Дмитрий Симкин — эксперт по офисной эргономике" width="1086" height="1448" fetchpriority="high">
         </picture>
       </div>
@@ -1182,7 +1198,7 @@
 
       <figure class="dofflow-photo" data-rv style="--d:.12s">
         <div class="dofflow-photo__img">
-          <img src="assets/photo/office-check.jpg?v=2" alt="Дмитрий Симкин оценивает и корректирует рабочее место сотрудницы за ноутбуком" width="931" height="985" loading="lazy" decoding="async">
+          <img src="assets/photo/office-check.webp?v=2" alt="Дмитрий Симкин оценивает и корректирует рабочее место сотрудницы за ноутбуком" width="931" height="985" loading="lazy" decoding="async">
         </div>
         <figcaption>
           <strong>Этап 05 · Индивидуальная проверка</strong>
@@ -1287,7 +1303,7 @@
 
     <figure class="dofexp-photo" data-rv>
       <div class="dofexp-photo__img">
-        <img src="assets/photo/office-rosnano.jpg?v=2" alt="Дмитрий Симкин. Корпоративный семинар по офисной эргономике в РОСНАНО" width="2560" height="1440" loading="lazy" decoding="async">
+        <img src="assets/photo/office-rosnano.webp?v=2" alt="Дмитрий Симкин. Корпоративный семинар по офисной эргономике в РОСНАНО" width="2560" height="1440" loading="lazy" decoding="async">
       </div>
       <figcaption>Дмитрий Симкин. Корпоративный семинар по&nbsp;офисной эргономике в&nbsp;РОСНАНО</figcaption>
     </figure>
@@ -1391,6 +1407,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ============ ОБЩЕЕ: ПОДВАЛ ============ -->
 <footer id="contacts">
