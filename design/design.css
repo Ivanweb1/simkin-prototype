@@ -1008,8 +1008,8 @@ a.dpost:hover{border-color:transparent;box-shadow:0 20px 54px rgba(35,43,62,.1);
   border-top:0;align-items:start;
 }
 .d .foot__about{margin-top:26px;font-size:16px;line-height:1.6;color:var(--navy-2);max-width:25em}
-.d .foot h4{
-  margin-bottom:20px;font-size:14px;font-weight:600;letter-spacing:-.01em;
+.d .foot h4,.d .foot__h{
+  margin:0 0 20px;font-size:14px;font-weight:600;letter-spacing:-.01em;
   text-transform:none;color:var(--navy);
 }
 .d .foot li{padding:6px 0;font-size:15px;line-height:1.45}
@@ -1071,11 +1071,16 @@ a.dpost:hover{border-color:transparent;box-shadow:0 20px 54px rgba(35,43,62,.1);
 .d .soc a:hover{background:#fff;border-color:var(--brand);color:var(--brand)}
 .d .foot__bottom{
   border-top:1px solid var(--d-line);
-  padding-top:24px;padding-bottom:clamp(32px,3.4vw,44px);
+  padding-top:24px;padding-bottom:14px;
   font-size:13.5px;font-weight:400;color:var(--navy-3);
 }
 .d .foot__bottom a{color:var(--navy-3);transition:color .2s var(--ease)}
 .d .foot__bottom a:hover{color:var(--brand)}
+.d .foot__note{
+  margin:0;padding-bottom:clamp(28px,3vw,40px);
+  font-size:12px;line-height:1.5;font-weight:400;
+  color:var(--navy-3);opacity:.82;
+}
 
 /* Нижняя полоса в одну строку: плашка слева, соцсети справа. Ряд соцсетей
    с подписями занимает 650px, плашке нужно 823px, а полоса шире 1328px не
@@ -1128,7 +1133,7 @@ a.dpost:hover{border-color:transparent;box-shadow:0 20px 54px rgba(35,43,62,.1);
 @media (max-width:374px){.d .foot{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){
   .d .foot{padding-top:44px;gap:28px 20px}
-  .d .foot h4{margin-bottom:14px}
+  .d .foot h4,.d .foot__h{margin-bottom:14px}
   .d .foot li{font-size:15px}
   .d .foot__cb{width:100%;justify-content:center}
   .d .soc a{height:40px;padding:0 15px 0 10px;gap:8px;font-size:14.5px}
