@@ -290,6 +290,17 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
 .ns-acc__notes p{font-size:14px;line-height:1.52;color:var(--navy-2)}
 .ns-acc__foot{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;gap:10px}
 .ns-acc__foot .dbtn{width:100%;justify-content:center}
+.ns-acc__foot .dbtn.is-disabled{opacity:.48;pointer-events:none;cursor:not-allowed;box-shadow:none}
+.ns-acc__status{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:#EDF4FF;border:1px solid rgba(21,94,239,.22);font-size:13.5px;line-height:1.35;color:var(--navy)}
+.ns-acc__status[hidden]{display:none}
+.ns-acc__status-txt{display:inline-flex;align-items:center;gap:7px;font-weight:600;min-width:0}
+.ns-acc__status-txt svg{width:15px;height:15px;color:var(--brand);flex:none}
+.ns-acc__clear{border:0;background:transparent;padding:2px 6px;border-radius:8px;font-family:inherit;font-size:13px;font-weight:700;color:var(--brand);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.ns-acc__clear:hover{background:rgba(21,94,239,.1);color:#0F48BD}
+.ns-acc__warn{padding:11px 14px;border-radius:14px;background:var(--tint);border:1px solid var(--d-line);font-size:13.5px;line-height:1.42;color:var(--navy-2)}
+.ns-acc__warn[hidden]{display:none}
+.ns-acc__warn a{color:var(--brand);font-weight:600;text-decoration:none;white-space:nowrap}
+.ns-acc__warn a:hover{text-decoration:underline}
 
 /* Мини-схема слоёв подложки внутри наволочки */
 .ns-pad-fig{border-radius:18px;background:var(--tint);border:1px solid var(--d-line);padding:14px 16px 12px}
@@ -300,7 +311,9 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
 .ns-colors__head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .ns-colors__lbl{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy-2)}
 .ns-colors__cur{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--navy)}
+.ns-colors__cur.is-empty{font-weight:500;color:var(--navy-2)}
 .ns-colors__cur i{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(17,33,59,.2)}
+.ns-colors__cur i[hidden]{display:none}
 .ns-swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .ns-sw{display:flex;align-items:center;gap:7px;height:36px;padding:0 9px;border-radius:11px;border:1.5px solid var(--d-line);background:#fff;font-size:13px;font-weight:500;color:var(--navy);cursor:pointer;min-width:0;transition:border-color .16s,box-shadow .16s,background .16s}
 .ns-sw span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -351,8 +364,13 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
 .ns-cta-sel{margin-top:22px;align-self:flex-start;display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:10px 16px;border-radius:14px;background:#fff;border:1px solid var(--d-line);font-size:14px;line-height:1.4;color:var(--navy-2);max-width:100%}
 .ns-cta-sel strong{color:var(--navy);font-weight:700}
 .ns-cta-sel__item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ns-cta-sel__item[hidden]{display:none}
 .ns-cta-sel__dot{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(17,33,59,.22)}
+.ns-cta-sel__dot[hidden]{display:none}
 .ns-cta-sel__sep{color:var(--d-line)}
+.ns-cta-sel__sep[hidden]{display:none}
+.ns-cta-sel__x{width:20px;height:20px;margin-left:2px;padding:0;border:0;border-radius:50%;background:rgba(17,33,59,.07);color:var(--navy-2);font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:background .15s,color .15s}
+.ns-cta-sel__x:hover{background:rgba(21,94,239,.14);color:var(--brand)}
 
 .ns-cta-card{background:#fff;border:1px solid var(--d-line);border-radius:24px;padding:clamp(24px,2.6vw,34px);box-shadow:0 12px 30px rgba(17,33,59,.05);display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-width:0}
 .ns-cta-card__top{display:flex;flex-direction:column}
@@ -404,13 +422,19 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
   .ns-hero__act{flex-direction:column;align-items:stretch}
   .ns-hero__act .dbtn--brand{width:100%;min-width:0}
   .ns-hero__quick{justify-content:center}
-  .ns-size-card__head{padding:18px 18px 0}
-  .ns-table-wrap{padding:12px 14px 16px}
-  .ns-table{font-size:14.5px}
-  .ns-table th{padding:10px 8px;font-size:11px;letter-spacing:.03em;line-height:1.3}
-  .ns-table td{padding:12px 8px}
-  .ns-table__tag{display:block;margin:6px 0 0;width:fit-content;font-size:11.5px}
-  .ns-size-notes{padding:16px 18px 20px}
+  .ns-size-card__head{padding:18px 16px 0}
+  .ns-table-wrap{overflow-x:visible;padding:10px 0 14px}
+  .ns-table{table-layout:fixed;width:100%;font-size:13.5px}
+  .ns-table th{padding:9px 5px;font-size:11px;letter-spacing:0;text-transform:none;line-height:1.25;vertical-align:bottom}
+  .ns-table td{padding:11px 5px;line-height:1.3}
+  .ns-table th:first-child,.ns-table td:first-child{width:31%;padding-left:12px;padding-right:4px}
+  .ns-table th:nth-child(2),.ns-table td:nth-child(2){width:41%;padding-left:4px;padding-right:4px}
+  .ns-table th:nth-child(3),.ns-table td:nth-child(3){width:28%;padding-left:4px;padding-right:12px}
+  .ns-table__sz{min-width:34px;height:28px;padding:0 8px;font-size:13.5px;border-radius:8px}
+  .ns-table__dim{gap:4px}
+  .ns-table__dim > span:first-child{white-space:nowrap}
+  .ns-table__tag{display:block;margin:5px 0 0;padding:2px 6px;width:fit-content;max-width:100%;font-size:10px;line-height:1.2;white-space:normal}
+  .ns-size-notes{padding:16px 16px 20px}
   .ns-help-strip{padding:18px}
   .ns-help-strip .dbtn{width:100%;justify-content:center}
   .ns-acc{padding:22px 20px 24px}
@@ -422,6 +446,9 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
   .ns-care-list{padding:4px 18px;border-radius:20px}
   .ns-care-list li{padding:14px 0;gap:13px;font-size:15px}
   .ns-travel{padding:22px 20px 24px;border-radius:20px}
+  .ns-cta-sel{width:100%;flex-direction:column;align-items:flex-start;padding:12px 14px;font-size:13.5px;gap:7px}
+  .ns-cta-sel__item{white-space:normal;flex-wrap:wrap}
+  .ns-cta-sel__sep{display:none}
   .ns-cta-card{padding:20px 18px;border-radius:20px}
   .ns-cta-messengers{gap:8px}
   .ns-cta-messengers .dbtn{padding:0 12px;font-size:14.5px}
@@ -530,12 +557,12 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
             <a href="#size-table" class="ns-pick__guide">Таблица подбора размеров ↓</a>
           </div>
           <div class="ns-pick__sizes" role="radiogroup" aria-label="Выбор размера подушки">
-            <button type="button" class="ns-size-btn" data-size="S" data-dims="56 × 32 × 8 см" data-cloth="38–42" data-note="" data-price="" aria-checked="false" role="radio"><b>S</b><small>38–42</small></button>
-            <button type="button" class="ns-size-btn is-on" data-size="M" data-dims="58 × 33 × 9 см" data-cloth="42–46" data-note="" data-price="" aria-checked="true" role="radio"><b>M</b><small>42–46</small></button>
+            <button type="button" class="ns-size-btn" data-size="S" data-dims="56 × 32 × 8 см" data-cloth="40–42" data-note="" data-price="" aria-checked="false" role="radio"><b>S</b><small>40–42</small></button>
+            <button type="button" class="ns-size-btn is-on" data-size="M" data-dims="58 × 33 × 9 см" data-cloth="44–46" data-note="" data-price="" aria-checked="true" role="radio"><b>M</b><small>44–46</small></button>
             <button type="button" class="ns-size-btn" data-size="L" data-dims="58 × 33 × 10 см" data-cloth="48–52" data-note="" data-price="" aria-checked="false" role="radio"><b>L</b><small>48–52</small></button>
             <button type="button" class="ns-size-btn" data-size="XL" data-dims="58 × 33 × 11 см" data-cloth="54 и более" data-note=" · формируется из L + подложка" data-price="" aria-checked="false" role="radio"><b>XL</b><small>54+</small></button>
           </div>
-          <p class="ns-pick__meta" id="nsSizeMeta">Ориентировочные габариты: <b>58 × 33 × 9&nbsp;см</b> · размер одежды 42–46</p>
+          <p class="ns-pick__meta" id="nsSizeMeta">Ориентировочные габариты: <b>58 × 33 × 9&nbsp;см</b> · размер одежды 44–46</p>
           <!-- Слот стоимости выбранного размера: на данном этапе скрыт (hidden). Чтобы показать цены, укажите data-price на кнопках размеров и уберите hidden. -->
           <div class="ns-price" id="nsPriceBox" hidden>
             <span class="ns-price__val" id="nsPriceVal"></span>
@@ -1166,16 +1193,16 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
             </tr>
           </thead>
           <tbody>
-            <tr data-row-size="S" tabindex="0" role="button" aria-pressed="false" aria-label="Выбрать размер S: 56 на 32 на 8 см, размер одежды 38–42">
+            <tr data-row-size="S" tabindex="0" role="button" aria-pressed="false" aria-label="Выбрать размер S: 56 на 32 на 8 см, размер одежды 40–42">
               <td><span class="ns-table__sz">S</span></td>
               <td><span class="ns-table__dim"><span>56 × 32 × <b>8&nbsp;см</b></span><span class="ns-hbar" aria-hidden="true"><i style="width:55%"></i></span></span></td>
-              <td>38–42</td>
+              <td>40–42</td>
               <td class="ns-table__act"><span class="ns-row-state"></span></td>
             </tr>
-            <tr data-row-size="M" class="is-on" tabindex="0" role="button" aria-pressed="true" aria-label="Выбрать размер M: 58 на 33 на 9 см, размер одежды 42–46">
+            <tr data-row-size="M" class="is-on" tabindex="0" role="button" aria-pressed="true" aria-label="Выбрать размер M: 58 на 33 на 9 см, размер одежды 44–46">
               <td><span class="ns-table__sz">M</span></td>
               <td><span class="ns-table__dim"><span>58 × 33 × <b>9&nbsp;см</b></span><span class="ns-hbar" aria-hidden="true"><i style="width:70%"></i></span></span></td>
-              <td>42–46</td>
+              <td>44–46</td>
               <td class="ns-table__act"><span class="ns-row-state"></span></td>
             </tr>
             <tr data-row-size="L" tabindex="0" role="button" aria-pressed="false" aria-label="Выбрать размер L: 58 на 33 на 10 см, размер одежды 48–52">
@@ -1296,10 +1323,10 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
         <div class="ns-colors">
           <div class="ns-colors__head">
             <span class="ns-colors__lbl">Варианты цветов (12)</span>
-            <span class="ns-colors__cur"><i id="nsColorDot" style="background:#FFFFFF"></i><span id="nsColorCur">Белый</span></span>
+            <span class="ns-colors__cur is-empty" id="nsColorCurWrap"><i id="nsColorDot" style="background:#FFFFFF" hidden></i><span id="nsColorCur">Не выбран</span></span>
           </div>
           <div class="ns-swatches" role="radiogroup" aria-label="Варианты цветов наволочек">
-            <button type="button" class="ns-sw is-on" style="--sw:#FFFFFF" data-color="Белый" data-hex="#FFFFFF" role="radio" aria-checked="true"><i></i><span>Белый</span></button>
+            <button type="button" class="ns-sw" style="--sw:#FFFFFF" data-color="Белый" data-hex="#FFFFFF" role="radio" aria-checked="false"><i></i><span>Белый</span></button>
             <button type="button" class="ns-sw" style="--sw:#EAB8C6" data-color="Розовый" data-hex="#EAB8C6" role="radio" aria-checked="false"><i></i><span>Розовый</span></button>
             <button type="button" class="ns-sw" style="--sw:#9BC4E2" data-color="Голубой" data-hex="#9BC4E2" role="radio" aria-checked="false"><i></i><span>Голубой</span></button>
             <button type="button" class="ns-sw" style="--sw:#2B5B9E" data-color="Синий" data-hex="#2B5B9E" role="radio" aria-checked="false"><i></i><span>Синий</span></button>
@@ -1318,6 +1345,10 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
         <p class="ns-acc__note">Наволочки приобретаются отдельно и&nbsp;не&nbsp;входят в&nbsp;стоимость подушки.</p>
         <div class="ns-price" hidden><span class="ns-price__val"></span></div>
         <div class="ns-acc__foot">
+          <div class="ns-acc__status" id="nsPillowcaseStatus" hidden>
+            <span class="ns-acc__status-txt"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 9.4 7.4 13l6.8-7.4"/></svg><span id="nsPillowcaseStatusTxt">Добавлены к&nbsp;запросу</span></span>
+            <button type="button" class="ns-acc__clear" data-clear-addon="pillowcases">Отменить</button>
+          </div>
           <a href="#cta" class="dbtn dbtn--light" data-cta-from="pillowcases">Уточнить стоимость и&nbsp;наличие<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
         </div>
       </article>
@@ -1369,7 +1400,12 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
 
         <div class="ns-price" hidden><span class="ns-price__val"></span></div>
         <div class="ns-acc__foot">
-          <a href="#cta" class="dbtn dbtn--light" data-cta-from="pad">Уточнить стоимость и&nbsp;наличие<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+          <div class="ns-acc__warn" id="nsPadWarn" hidden>Для выбранного размера&nbsp;S подложка не&nbsp;используется. <a href="#size-table">Выбрать размер M или&nbsp;L</a></div>
+          <div class="ns-acc__status" id="nsPadStatus" hidden>
+            <span class="ns-acc__status-txt"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 9.4 7.4 13l6.8-7.4"/></svg><span>Добавлена к&nbsp;запросу</span></span>
+            <button type="button" class="ns-acc__clear" data-clear-addon="pad">Отменить</button>
+          </div>
+          <a href="#cta" class="dbtn dbtn--light" id="nsPadCta" data-cta-from="pad">Уточнить стоимость и&nbsp;наличие<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
         </div>
       </article>
     </div>
@@ -1534,9 +1570,9 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
           <div class="ns-cta-sel" id="nsCtaSel" aria-live="polite">
             <span class="ns-cta-sel__item">Выбранный размер: <strong id="nsCtaSize">M (58 × 33 × 9&nbsp;см)</strong></span>
             <span class="ns-cta-sel__sep" id="nsCtaSep" aria-hidden="true" hidden>·</span>
-            <span class="ns-cta-sel__item" id="nsCtaColorWrap" hidden>Наволочки: <i class="ns-cta-sel__dot" id="nsCtaColorDot"></i><strong id="nsCtaColor">Белый</strong></span>
+            <span class="ns-cta-sel__item" id="nsCtaColorWrap" hidden><span id="nsCtaColorLbl">Наволочки:</span><i class="ns-cta-sel__dot" id="nsCtaColorDot"></i><strong id="nsCtaColor"></strong><button type="button" class="ns-cta-sel__x" data-clear-addon="pillowcases" aria-label="Убрать наволочки из выбора" title="Убрать наволочки">&times;</button></span>
             <span class="ns-cta-sel__sep" id="nsCtaPadSep" aria-hidden="true" hidden>·</span>
-            <span class="ns-cta-sel__item" id="nsCtaPadWrap" hidden><strong>Дополнительная подложка</strong></span>
+            <span class="ns-cta-sel__item" id="nsCtaPadWrap" hidden><strong>Дополнительная подложка</strong><button type="button" class="ns-cta-sel__x" data-clear-addon="pad" aria-label="Убрать дополнительную подложку из выбора" title="Убрать подложку">&times;</button></span>
           </div>
         </div>
 
@@ -1746,33 +1782,77 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
   var state = {
     size: 'M',
     dims: '58 × 33 × 9 см',
-    color: 'Белый',
-    colorHex: '#FFFFFF',
+    color: '',
+    colorHex: '',
     colorPicked: false,
     padPicked: false
   };
   var ctaSize = document.getElementById('nsCtaSize');
   var ctaSep = document.getElementById('nsCtaSep');
   var ctaColorWrap = document.getElementById('nsCtaColorWrap');
+  var ctaColorLbl = document.getElementById('nsCtaColorLbl');
   var ctaColor = document.getElementById('nsCtaColor');
   var ctaColorDot = document.getElementById('nsCtaColorDot');
   var ctaPadSep = document.getElementById('nsCtaPadSep');
   var ctaPadWrap = document.getElementById('nsCtaPadWrap');
+  var swatches = [].slice.call(document.querySelectorAll('.ns-sw'));
+  var colorCurWrap = document.getElementById('nsColorCurWrap');
+  var colorCur = document.getElementById('nsColorCur');
+  var colorDot = document.getElementById('nsColorDot');
+  var pillowcaseStatus = document.getElementById('nsPillowcaseStatus');
+  var pillowcaseStatusTxt = document.getElementById('nsPillowcaseStatusTxt');
+  var padStatus = document.getElementById('nsPadStatus');
+  var padWarn = document.getElementById('nsPadWarn');
+  var padCta = document.getElementById('nsPadCta');
 
   function syncCtaSelection(){
+    var padAllowed = state.size !== 'S';
+    if(!padAllowed) state.padPicked = false;
+
     if(ctaSize) ctaSize.textContent = state.size + ' (' + state.dims + ')';
     if(ctaColorWrap && ctaSep){
       ctaColorWrap.hidden = !state.colorPicked;
       ctaSep.hidden = !state.colorPicked;
-      if(ctaColor) ctaColor.textContent = state.color;
-      if(ctaColorDot) ctaColorDot.style.background = state.colorHex;
+      if(ctaColorLbl) ctaColorLbl.textContent = state.color ? 'Наволочки:' : 'Трикотажные наволочки';
+      if(ctaColor) ctaColor.textContent = state.color || '';
+      if(ctaColorDot){
+        ctaColorDot.hidden = !state.color;
+        if(state.colorHex) ctaColorDot.style.background = state.colorHex;
+      }
     }
     if(ctaPadWrap && ctaPadSep){
       ctaPadWrap.hidden = !state.padPicked;
       ctaPadSep.hidden = !state.padPicked;
     }
+
+    swatches.forEach(function(b){
+      var on = state.colorPicked && Boolean(state.color) && b.getAttribute('data-color') === state.color;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    if(colorCurWrap) colorCurWrap.classList.toggle('is-empty', !(state.colorPicked && state.color));
+    if(colorCur) colorCur.textContent = (state.colorPicked && state.color) ? state.color : 'Не выбран';
+    if(colorDot){
+      colorDot.hidden = !(state.colorPicked && state.color);
+      if(state.colorHex) colorDot.style.background = state.colorHex;
+    }
+    if(pillowcaseStatus){
+      pillowcaseStatus.hidden = !state.colorPicked;
+      if(pillowcaseStatusTxt){
+        pillowcaseStatusTxt.textContent = state.color ? ('Выбраны: ' + state.color) : 'Добавлены к запросу';
+      }
+    }
+    if(padWarn) padWarn.hidden = padAllowed;
+    if(padStatus) padStatus.hidden = !state.padPicked;
+    if(padCta){
+      padCta.classList.toggle('is-disabled', !padAllowed);
+      padCta.setAttribute('aria-disabled', padAllowed ? 'false' : 'true');
+      if(padAllowed) padCta.removeAttribute('tabindex');
+      else padCta.setAttribute('tabindex', '-1');
+    }
+
     var parts = ['подушка «Ночная Симфония», размер ' + state.size + ' (' + state.dims + ')'];
-    if(state.colorPicked) parts.push('наволочки — ' + state.color);
+    if(state.colorPicked) parts.push(state.color ? ('наволочки — ' + state.color) : 'трикотажные наволочки');
     if(state.padPicked) parts.push('дополнительная подложка');
     window.__nsSelectionText = parts.join(' · ');
   }
@@ -1918,32 +1998,47 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
     });
   });
 
-  /* 4. Выбор цвета трикотажных наволочек и переходы к блоку связи */
-  var swatches = [].slice.call(document.querySelectorAll('.ns-sw'));
-  var colorCur = document.getElementById('nsColorCur');
-  var colorDot = document.getElementById('nsColorDot');
+  /* 4. Выбор цвета трикотажных наволочек, доп. принадлежностей и отмена выбора */
   swatches.forEach(function(sw){
     sw.addEventListener('click', function(){
       var name = sw.getAttribute('data-color') || '';
       var hex = sw.getAttribute('data-hex') || '#FFFFFF';
-      swatches.forEach(function(b){
-        var on = b === sw;
-        b.classList.toggle('is-on', on);
-        b.setAttribute('aria-checked', on ? 'true' : 'false');
-      });
-      if(colorCur) colorCur.textContent = name;
-      if(colorDot) colorDot.style.background = hex;
-      state.color = name;
-      state.colorHex = hex;
-      state.colorPicked = true;
+      if(state.colorPicked && state.color === name){
+        state.colorPicked = false;
+        state.color = '';
+        state.colorHex = '';
+      } else {
+        state.color = name;
+        state.colorHex = hex;
+        state.colorPicked = true;
+      }
       syncCtaSelection();
     });
   });
   document.querySelectorAll('[data-cta-from]').forEach(function(a){
-    a.addEventListener('click', function(){
+    a.addEventListener('click', function(e){
       var from = a.getAttribute('data-cta-from');
       if(from === 'pillowcases') state.colorPicked = true;
-      if(from === 'pad') state.padPicked = true;
+      if(from === 'pad'){
+        if(state.size === 'S'){
+          e.preventDefault();
+          return;
+        }
+        state.padPicked = true;
+      }
+      syncCtaSelection();
+    });
+  });
+  document.querySelectorAll('[data-clear-addon]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var kind = btn.getAttribute('data-clear-addon');
+      if(kind === 'pillowcases'){
+        state.colorPicked = false;
+        state.color = '';
+        state.colorHex = '';
+      } else if(kind === 'pad'){
+        state.padPicked = false;
+      }
       syncCtaSelection();
     });
   });
@@ -1988,18 +2083,24 @@ section[id],.ns-fold[id],.ns-size-card[id]{scroll-margin-top:calc(var(--hdr-h,88
   var navSecs = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
   function syncNav(){
     var hdrH = hdrEl ? hdrEl.getBoundingClientRect().height : 88;
+    var subH = subnav ? subnav.getBoundingClientRect().height : 48;
     if(subnav){
       subnav.classList.toggle('is-stuck', subnav.getBoundingClientRect().top <= hdrH + 2);
     }
-    var y = window.scrollY + hdrH + 110;
-    var active = navSecs[0];
-    navSecs.forEach(function(s){ if(s.offsetTop <= y) active = s; });
+    var probe = hdrH + subH + 40;
+    var active = null;
+    navSecs.forEach(function(s){
+      var r = s.getBoundingClientRect();
+      if(r.top <= probe && r.bottom > probe) active = s;
+    });
     navLinks.forEach(function(a){
-      a.classList.toggle('is-on', active && a.getAttribute('href') === '#' + active.id);
+      a.classList.toggle('is-on', Boolean(active) && a.getAttribute('href') === '#' + active.id);
     });
   }
   if(navSecs.length){
     window.addEventListener('scroll', syncNav, {passive: true});
+    window.addEventListener('resize', syncNav, {passive: true});
+    document.querySelectorAll('.ns-fold').forEach(function(d){ d.addEventListener('toggle', syncNav); });
     syncNav();
   }
   function openFoldFromHash(){
